@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хронологія України — Віртуальний Музей</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== ГЛОБАЛЬНІ СТИЛІ В СТИЛІ ОСНОВНОГО САЙТУ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* Кастомні змінні */
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-display: 'Inter', sans-serif;
+            --font-mono: 'Inter', sans-serif;
+        }
+
+        /* ========== НАВІГАЦІЯ (ЯК НА ОСНОВНОМУ САЙТІ) ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 12px 24px;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Логотип */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue {
+            flex: 1;
+            background-color: var(--color-ukraine-blue);
+        }
+
+        .flag-yellow {
+            flex: 1;
+            background-color: var(--color-ukraine-yellow);
+        }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Кнопка назад */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Перемикач мови */
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        /* ========== ОСНОВНИЙ КОНТЕНТ ========== */
+        .main-content {
+            max-width: 1280px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* Hero секція */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Український прапор-роздільник */
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue {
+            flex: 1;
+            background: var(--color-ukraine-blue);
+        }
+
+        .flag-line .yellow {
+            flex: 1;
+            background: var(--color-ukraine-yellow);
+        }
+
+        /* ========== СІТКА ВІДЖЕТІВ (КАРТОК ПОДІЙ) ========== */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        /* Стиль картки-віджета (як на основному сайті) */
+        .event-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .event-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Кольорова смужка зверху картки (залежить від епохи) */
+        .card-accent {
+            height: 4px;
+            background: var(--color-ukraine-yellow);
+        }
+
+        .card-accent.kyivan-rus { background: #ffd700; }
+        .card-accent.cossack { background: #e85d04; }
+        .card-accent.xx-century { background: #94a3b8; }
+        .card-accent.modern { background: #0ea5e9; }
+        .card-accent.futuristic { background: #a855f7; }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-year {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card-description {
+            color: var(--color-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* ========== МОДАЛЬНЕ ВІКНО (ДЕТАЛЬНИЙ ОПИС) ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #0d0d0f;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 16px 16px 0 0;
+        }
+
+        .modal-close:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+            padding-top: 0;
+        }
+
+        .modal-year {
+            font-size: 12px;
+            color: var(--color-ukraine-yellow);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .modal-text {
+            color: var(--color-muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .modal-text p {
+            margin-bottom: 20px;
+        }
+
+        .modal-text h3 {
+            color: white;
+            margin: 28px 0 12px 0;
+            font-size: 20px;
+        }
+
+        /* ========== ФУТЕР ========== */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .widgets-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-body {
+                padding: 24px;
+            }
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- НАВІГАЦІЯ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+
+            <a href="javascript:history.back()" class="back-btn" id="backButton">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+            </a>
+
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="ua">UA</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ -->
+    <main class="main-content">
+        <div class="hero-section">
+            <div class="hero-badge">
+                <span data-en="Timeline Explorer" data-ua="Дослідник Хронології">Дослідник Хронології</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Ukraine" data-ua="Україна">Україна</span><br>
+                <span class="hero-title-gradient" data-en="Through Time" data-ua="Крізь Час">Крізь Час</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Explore key moments of Ukrainian history through detailed interactive cards" data-ua="Досліджуйте ключові моменти української історії через детальні інтерактивні картки">
+                Досліджуйте ключові моменти української історії через детальні інтерактивні картки
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- СІТКА ВІДЖЕТІВ (ТУТ ВИ ЗМОЖЕТЕ ДОДАВАТИ НОВІ) -->
+        <div class="widgets-grid" id="widgetsGrid">
+            <!-- ВІДЖЕТ №1: Заснування Київської Русі -->
+            <div class="event-card" data-event-id="kyivan-rus-882">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">882</div>
+                    <h3 class="card-title" data-en="Foundation of Kyivan Rus" data-ua="Заснування Київської Русі">Заснування Київської Русі</h3>
+                    <p class="card-description" data-en="Prince Oleg unites East Slavic tribes and establishes Kyiv as capital of the first great Slavic state." data-ua="Князь Олег об'єднує східнослов'янські племена та оголошує Київ столицею першої великої держави.">
+                        Князь Олег об'єднує східнослов'янські племена та оголошує Київ столицею першої великої держави.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВІДЖЕТ №2: Хрещення Русі -->
+            <div class="event-card" data-event-id="kyivan-rus-988">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">988</div>
+                    <h3 class="card-title" data-en="Baptism of Rus" data-ua="Хрещення Русі">Хрещення Русі</h3>
+                    <p class="card-description" data-en="Prince Volodymyr baptizes Kyivan Rus into Orthodox Christianity, adopting Byzantine culture and writing." data-ua="Князь Володимир хрещує Київську Русь у православ'я, запроваджуючи візантійську культуру та писемність.">
+                        Князь Володимир хрещує Київську Русь у православ'я, запроваджуючи візантійську культуру та писемність.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВІДЖЕТ №3: Козацька доба -->
+            <div class="event-card" data-event-id="cossack-1648">
+                <div class="card-accent cossack"></div>
+                <div class="card-content">
+                    <div class="card-year">1648</div>
+                    <h3 class="card-title" data-en="Cossack Hetmanate" data-ua="Козацький Гетьманат">Козацький Гетьманат</h3>
+                    <p class="card-description" data-en="Bohdan Khmelnytsky leads the uprising against Polish rule, founding the semi-autonomous Ukrainian Cossack state." data-ua="Богдан Хмельницький очолює повстання проти польського панування, засновуючи козацьку державу.">
+                        Богдан Хмельницький очолює повстання проти польського панування, засновуючи козацьку державу.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВІДЖЕТ №4: Голодомор -->
+            <div class="event-card" data-event-id="xx-century-1932">
+                <div class="card-accent xx-century"></div>
+                <div class="card-content">
+                    <div class="card-year">1932-1933</div>
+                    <h3 class="card-title" data-en="Holodomor" data-ua="Голодомор">Голодомор</h3>
+                    <p class="card-description" data-en="Soviet-engineered famine kills millions of Ukrainians — recognized as genocide by 33 countries." data-ua="Радянський голодомор вбиває мільйони українців — визнаний геноцидом у 33 країнах.">
+                        Радянський голодомор вбиває мільйони українців — визнаний геноцидом у 33 країнах.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВІДЖЕТ №5: Незалежність 1991 -->
+            <div class="event-card" data-event-id="modern-1991">
+                <div class="card-accent modern"></div>
+                <div class="card-content">
+                    <div class="card-year">1991</div>
+                    <h3 class="card-title" data-en="Independence Restored" data-ua="Відновлення Незалежності">Відновлення Незалежності</h3>
+                    <p class="card-description" data-en="Ukraine declares independence from the USSR with 92.3% referendum support — a new chapter begins." data-ua="Україна проголошує незалежність від СРСР з 92.3% підтримки на референдумі — починається нова глава.">
+                        Україна проголошує незалежність від СРСР з 92.3% підтримки на референдумі — починається нова глава.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВІДЖЕТ №6: Майдан 2014 -->
+            <div class="event-card" data-event-id="modern-2014">
+                <div class="card-accent modern"></div>
+                <div class="card-content">
+                    <div class="card-year">2014</div>
+                    <h3 class="card-title" data-en="Revolution of Dignity" data-ua="Революція Гідності">Революція Гідності</h3>
+                    <p class="card-description" data-en="The Maidan revolution reshapes Ukraine's course toward European integration and democratic values." data-ua="Революція Гідності змінює курс України на євроінтеграцію та демократичні цінності.">
+                        Революція Гідності змінює курс України на євроінтеграцію та демократичні цінності.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ІНСТРУКЦІЯ: Як додати новий віджет -->
+        <div style="margin-top: 40px; padding: 20px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 16px;">
+            <p style="color: #ffd700; font-size: 13px; margin-bottom: 8px;">📌 Як додати нову подію:</p>
+            <p style="color: #a0a0a5; font-size: 12px;">
+                Скопіюйте блок <code style="background: #1a1a1a; padding: 2px 6px; border-radius: 6px;">&lt;div class="event-card"&gt;...&lt;/div&gt;</code> 
+                і вставте всередину <code style="background: #1a1a1a; padding: 2px 6px; border-radius: 6px;">&lt;div class="widgets-grid" id="widgetsGrid"&gt;</code>.<br>
+                Змініть рік, заголовок, опис та клас <code style="background: #1a1a1a; padding: 2px 6px; border-radius: 6px;">card-accent</code> 
+                (доступні: kyivan-rus, cossack, xx-century, modern, futuristic).
+            </p>
+        </div>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum Experience" data-ua="© 2025 Україна Крізь Час — Досвід Віртуального Музею">
+            © 2025 Україна Крізь Час — Досвід Віртуального Музею
+        </p>
+    </footer>
+
+    <!-- МОДАЛЬНЕ ВІКНО (для детального опису) -->
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">×</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Динамічний контент підставляється через JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== ДАНІ ДЛЯ МОДАЛЬНИХ ВІКОН ==========
+        // Тут ви можете додавати ДЕТАЛЬНІ ТЕКСТИ для кожної події
+        const eventDetails = {
+            'kyivan-rus-882': {
+                year: '882',
+                titleUA: 'Заснування Київської Русі',
+                titleEN: 'Foundation of Kyivan Rus',
+                contentUA: `
+                    <div class="modal-year">882</div>
+                    <h2 class="modal-title">Заснування Київської Русі</h2>
+                    <div class="modal-text">
+                        <p>У 882 році князь Олег, якого називають Віщим, здійснив похід із Новгорода на південь, захопив Київ і проголосив його столицею об'єднаної держави — Київської Русі. Ця подія стала точкою відліку могутньої середньовічної держави, яка проіснувала понад 300 років.</p>
+                        <p>Олег об'єднав східнослов'янські племена — кривичів, сіверян, древлян та інших — під єдиною владою. Він встановив контроль над торговельним шляхом «із варяг у греки», що з'єднував Скандинавію з Візантією. Саме це забезпечило Київській Русі колосальне багатство та політичну вагу.</p>
+                        <p><strong>Цікавий факт:</strong> За легендою, Олег помер від укусу змії, що виповзла з черепа його улюбленого коня — ця історія надихнула Олександра Пушкіна на написання балади «Пісня про віщого Олега».</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">882</div>
+                    <h2 class="modal-title">Foundation of Kyivan Rus</h2>
+                    <div class="modal-text">
+                        <p>In 882, Prince Oleg (known as the Prophet) led a campaign from Novgorod southward, captured Kyiv, and proclaimed it the capital of a unified state — Kyivan Rus. This event marked the beginning of a powerful medieval state that lasted over 300 years.</p>
+                        <p>Oleg united the East Slavic tribes — Krivichs, Severians, Drevlians and others — under a single authority. He established control over the trade route "from the Varangians to the Greeks," connecting Scandinavia with Byzantium. This gave Kyivan Rus immense wealth and political power.</p>
+                        <p><strong>Interesting fact:</strong> According to legend, Oleg died from a snakebite that crawled out of his beloved horse's skull — this story inspired Alexander Pushkin to write the ballad "Song of the Wise Oleg."</p>
+                    </div>
+                `
+            },
+            'kyivan-rus-988': {
+                year: '988',
+                titleUA: 'Хрещення Русі',
+                titleEN: 'Baptism of Rus',
+                contentUA: `
+                    <div class="modal-year">988</div>
+                    <h2 class="modal-title">Хрещення Русі</h2>
+                    <div class="modal-text">
+                        <p>У 988 році князь Володимир Великий прийняв християнство візантійського обряду та охрестив Київську Русь. Ця подія стала цивілізаційним поворотом — Русь увійшла до кола європейських християнських держав.</p>
+                        <p>За літописом, Володимир спочатку досліджував різні релігії: іслам, юдаїзм, західне християнство, але обрав православ'я через красу візантійського богослужіння. Після хрещення в Корсуні (Херсонесі) він повернувся до Києва, де охрестив киян у водах Дніпра та Почайни.</p>
+                        <p><strong>Результати:</strong> писемність (кирилиця), кам'яне зодчество, іконопис, розвиток освіти, шлюби з європейськими династіями, а також канонізація Володимира як святого.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">988</div>
+                    <h2 class="modal-title">Baptism of Rus</h2>
+                    <div class="modal-text">
+                        <p>In 988, Grand Prince Volodymyr the Great adopted Christianity of the Byzantine rite and baptized Kyivan Rus. This event was a civilizational turning point — Rus entered the circle of European Christian states.</p>
+                        <p>According to the chronicle, Volodymyr first explored various religions: Islam, Judaism, Western Christianity, but chose Orthodoxy because of the beauty of Byzantine worship. After baptism in Korsun (Chersonesus), he returned to Kyiv and baptized the people of Kyiv in the waters of the Dnipro and Pochayna rivers.</p>
+                        <p><strong>Results:</strong> writing system (Cyrillic), stone architecture, icon painting, education development, marriages with European dynasties, and Volodymyr's canonization as a saint.</p>
+                    </div>
+                `
+            },
+            'cossack-1648': {
+                year: '1648',
+                titleUA: 'Козацький Гетьманат',
+                titleEN: 'Cossack Hetmanate',
+                contentUA: `
+                    <div class="modal-year">1648</div>
+                    <h2 class="modal-title">Козацький Гетьманат</h2>
+                    <div class="modal-text">
+                        <p>У 1648 році розпочалося повстання під проводом гетьмана Богдана Хмельницького проти польського панування. Це призвело до створення Української козацької держави — Гетьманщини, яка проіснувала понад століття.</p>
+                        <p>Козаки створили унікальну демократичну республіку — Запорозьку Січ, де всі рішення приймалися на загальній раді. Гетьман був виборним, а козацька старшина формувала уряд. Це була перша демократія в Східній Європі.</p>
+                        <p><strong>Визначні битви:</strong> Жовті Води, Корсунь, Пилявці, Зборів, Берестечко. Хмельницький уклав союз із Кримським ханством, що забезпечило козакам перемоги в 1648–1649 роках.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">1648</div>
+                    <h2 class="modal-title">Cossack Hetmanate</h2>
+                    <div class="modal-text">
+                        <p>In 1648, an uprising began led by Hetman Bohdan Khmelnytsky against Polish rule. This led to the creation of the Ukrainian Cossack state — the Hetmanate, which lasted over a century.</p>
+                        <p>The Cossacks created a unique democratic republic — the Zaporozhian Sich, where all decisions were made by a general council. The Hetman was elected, and the Cossack starshyna (officers) formed the government. This was the first democracy in Eastern Europe.</p>
+                        <p><strong>Major battles:</strong> Zhovti Vody, Korsun, Pylyavtsi, Zboriv, Berestechko. Khmelnytsky formed an alliance with the Crimean Khanate, which secured Cossack victories in 1648–1649.</p>
+                    </div>
+                `
+            },
+            'xx-century-1932': {
+                year: '1932-1933',
+                titleUA: 'Голодомор',
+                titleEN: 'Holodomor',
+                contentUA: `
+                    <div class="modal-year">1932-1933</div>
+                    <h2 class="modal-title">Голодомор</h2>
+                    <div class="modal-text">
+                        <p>Голодомор 1932–1933 років — геноцид українського народу, організований радянським режимом. За різними оцінками, загинуло від 3,5 до 7 мільйонів українців. Голод був штучним — селянам забирали врожай, не залишаючи навіть насіння.</p>
+                        <p>Сталін та його політбюро свідомо знищували українське село, яке вважали головним осередком національної свідомості. Люди їли кору дерев, траву, листя, кішок, собак — але вижити вдавалося небагатьом.</p>
+                        <p><strong>Визнання:</strong> 33 країни світу визнали Голодомор геноцидом українського народу, включно з Україною, Польщею, Литвою, США, Канадою, Австралією, Грузією та іншими.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">1932-1933</div>
+                    <h2 class="modal-title">Holodomor</h2>
+                    <div class="modal-text">
+                        <p>The Holodomor of 1932–1933 is the genocide of the Ukrainian people, organized by the Soviet regime. Estimates range from 3.5 to 7 million Ukrainians perished. The famine was artificial — peasants had their harvest confiscated, leaving not even seed for the next planting.</p>
+                        <p>Stalin and his politburo deliberately destroyed the Ukrainian village, which they considered the main center of national consciousness. People ate tree bark, grass, leaves, cats, dogs — but few survived.</p>
+                        <p><strong>Recognition:</strong> 33 countries have recognized the Holodomor as genocide of the Ukrainian people, including Ukraine, Poland, Lithuania, USA, Canada, Australia, Georgia and others.</p>
+                    </div>
+                `
+            },
+            'modern-1991': {
+                year: '1991',
+                titleUA: 'Відновлення Незалежності',
+                titleEN: 'Independence Restored',
+                contentUA: `
+                    <div class="modal-year">1991</div>
+                    <h2 class="modal-title">Відновлення Незалежності</h2>
+                    <div class="modal-text">
+                        <p>24 серпня 1991 року Верховна Рада України проголосила Акт незалежності. А 1 грудня на всеукраїнському референдумі 92,3% громадян підтримали незалежність. Це стало остаточним крахом СРСР.</p>
+                        <p>Україна повернула собі державність після 70 років радянської окупації. Були створені Збройні Сили, запроваджено національну валюту (гривню), прийнято Конституцію 1996 року, яка закріпила демократичний лад.</p>
+                        <p><strong>Символи:</strong> синьо-жовтий прапор (офіційно затверджений 1992 року) та тризуб (Малий Державний Герб), що походить від знаку Володимира Великого.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">1991</div>
+                    <h2 class="modal-title">Independence Restored</h2>
+                    <div class="modal-text">
+                        <p>On August 24, 1991, the Verkhovna Rada of Ukraine proclaimed the Act of Independence. On December 1, 92.3% of citizens voted for independence in a nationwide referendum. This marked the final collapse of the USSR.</p>
+                        <p>Ukraine regained statehood after 70 years of Soviet occupation. The Armed Forces were created, the national currency (hryvnia) was introduced, and the Constitution of 1996 was adopted, establishing democratic governance.</p>
+                        <p><strong>Symbols:</strong> blue-yellow flag (officially approved in 1992) and the trident (Small State Emblem), which originates from the symbol of Grand Prince Volodymyr the Great.</p>
+                    </div>
+                `
+            },
+            'modern-2014': {
+                year: '2014',
+                titleUA: 'Революція Гідності',
+                titleEN: 'Revolution of Dignity',
+                contentUA: `
+                    <div class="modal-year">2014</div>
+                    <h2 class="modal-title">Революція Гідності</h2>
+                    <div class="modal-text">
+                        <p>У листопаді 2013 року розпочався Євромайдан — протести проти відмови уряду підписувати Угоду про асоціацію з ЄС. Після жорстокого розгону студентів 30 листопада, на Майдан Незалежності вийшли сотні тисяч людей.</p>
+                        <p>Протистояння тривало місяцями. Найкривавіші події сталися 18–20 лютого 2014 року — розстріли на Інститутській. Загинуло понад 100 людей («Небесна Сотня»). 22 лютого президент Янукович втік, а влада перейшла до новообраного парламенту.</p>
+                        <p><strong>Результати:</strong> початок російсько-української війни (анексія Криму, вторгнення на Донбас), курс на євроінтеграцію, формування нової української ідентичності та армії.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">2014</div>
+                    <h2 class="modal-title">Revolution of Dignity</h2>
+                    <div class="modal-text">
+                        <p>In November 2013, Euromaidan began — protests against the government's refusal to sign the Association Agreement with the EU. After the brutal crackdown on students on November 30, hundreds of thousands of people gathered at Independence Square.</p>
+                        <p>The confrontation lasted months. The bloodiest events occurred on February 18–20, 2014 — shootings on Institutska Street. Over 100 people were killed (the "Heavenly Hundred"). On February 22, President Yanukovych fled, and power passed to the newly elected parliament.</p>
+                        <p><strong>Results:</strong> the beginning of the Russo-Ukrainian war (annexation of Crimea, invasion of Donbas), a course toward European integration, formation of a new Ukrainian identity and army.</p>
+                    </div>
+                `
+            }
+        };
+
+        // ========== ІНІЦІАЛІЗАЦІЯ ==========
+        let currentLang = 'ua';
+        const modal = document.getElementById('detailModal');
+        const modalBody = document.getElementById('modalBody');
+
+        // Функція відкриття модалки
+        function openModal(eventId) {
+            const details = eventDetails[eventId];
+            if (!details) return;
+            
+            const content = currentLang === 'ua' ? details.contentUA : details.contentEN;
+            modalBody.innerHTML = content;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закриття модалки
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Прив'язка кліків до карток
+        document.querySelectorAll('.event-card').forEach(card => {
+            const eventId = card.getAttribute('data-event-id');
+            if (eventId && eventDetails[eventId]) {
+                card.addEventListener('click', () => openModal(eventId));
+            }
+        });
+
+        // Кнопки закриття
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+        });
+
+        // ========== ПЕРЕКЛАД ==========
+        function updateLanguage(lang) {
+            currentLang = lang;
+            
+            // Оновлюємо всі елементи з data-en/data-ua
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else {
+                        el.innerText = text;
+                    }
+                }
+            });
+
+            // Оновлюємо заголовки та описи карток (вони містять окремі spans)
+            document.querySelectorAll('.card-title').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.card-description').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+
+            // Активна кнопка мови
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Перемикачі мови
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                if (lang === 'ua' || lang === 'en') {
+                    updateLanguage(lang);
+                }
+            });
+        });
+
+        // Кнопка назад (запасний варіант, якщо history.back не працює)
+        const backBtn = document.getElementById('backButton');
+        if (backBtn) {
+            backBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.history.back();
+            });
+        }
+
+        // Ініціалізація українською
+        updateLanguage('ua');
+    </script>
+</body>
+</html>

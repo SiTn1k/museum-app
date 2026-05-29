@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відгуки — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Кнопка входу для адміна */
+        .admin-login-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--color-ukraine-yellow);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: var(--color-ukraine-yellow);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-login-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .admin-badge {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Рейтинг */
+        .rating-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .average-rating {
+            text-align: center;
+        }
+
+        .average-score {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--color-ukraine-yellow);
+            font-family: var(--font-serif);
+        }
+
+        .stars {
+            font-size: 24px;
+            letter-spacing: 4px;
+            margin: 8px 0;
+        }
+
+        .stars span {
+            color: var(--color-ukraine-yellow);
+        }
+
+        .rating-bars {
+            flex: 1;
+        }
+
+        .rating-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .rating-star-label {
+            width: 40px;
+            font-size: 13px;
+        }
+
+        .rating-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: var(--color-ukraine-yellow);
+            border-radius: 4px;
+        }
+
+        .rating-count {
+            width: 40px;
+            font-size: 12px;
+            color: var(--color-muted);
+        }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: var(--color-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        .sort-select {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Сітка відгуків */
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .review-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0057b7, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .review-date {
+            font-size: 11px;
+            color: var(--color-muted);
+        }
+
+        .review-stars {
+            font-size: 16px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .review-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            color: var(--color-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .helpful-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .helpful-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-muted);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .helpful-btn:hover {
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Адмін-кнопки (видимі тільки для адміна) */
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .admin-delete-btn {
+            background: transparent;
+            border: none;
+            color: #ff6666;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        .admin-delete-btn:hover {
+            background: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+        }
+
+        .admin-reply-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-ukraine-yellow);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        .admin-reply-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        /* Форма відповіді адміна */
+        .reply-form {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            display: none;
+        }
+
+        .reply-form.active {
+            display: block;
+        }
+
+        .reply-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .reply-submit-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Існуюча відповідь адміна */
+        .admin-reply {
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 3px solid var(--color-ukraine-yellow);
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 12px;
+        }
+
+        .admin-reply p {
+            font-size: 13px;
+            color: var(--color-muted);
+        }
+
+        .admin-reply strong {
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Форма додавання відгуку */
+        .add-review-section {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        .add-review-title {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .rating-star {
+            font-size: 32px;
+            color: var(--color-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rating-star:hover, .rating-star.active {
+            color: var(--color-ukraine-yellow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .submit-review-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 32px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-review-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Модальне вікно входу адміна */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .admin-modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .admin-modal-content input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .admin-modal-content button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-modal-close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-muted);
+        }
+
+        /* Пагінація */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .page-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: var(--color-muted);
+            cursor: pointer;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Сповіщення */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00cc66;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .rating-summary { flex-direction: column; text-align: center; }
+            .rating-bars { width: 100%; }
+            .filters { flex-direction: column; align-items: stretch; }
+            .filter-buttons { justify-content: center; }
+            .review-header { flex-direction: column; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+                <button class="admin-login-btn" id="adminLoginBtn">
+                    👑 <span data-en="Admin" data-ua="Адмін">Адмін</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Testimonials" data-ua="Відгуки">Відгуки</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="What Our" data-ua="Що">Що</span><br>
+                <span class="hero-title-gradient" data-en="Visitors Say" data-ua="говорять відвідувачі">говорять відвідувачі</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Read reviews from visitors around the world and share your experience" data-ua="Читайте відгуки відвідувачів з усього світу та діліться своїм досвідом">
+                Читайте відгуки відвідувачів з усього світу та діліться своїм досвідом
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Рейтинг -->
+        <div class="rating-summary" id="ratingSummary"></div>
+
+        <!-- Фільтри -->
+        <div class="filters">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all" data-en="All" data-ua="Всі">Всі</button>
+                <button class="filter-btn" data-filter="5" data-en="5 stars" data-ua="5 зірок">5 зірок</button>
+                <button class="filter-btn" data-filter="4" data-en="4 stars" data-ua="4 зірки">4 зірки</button>
+                <button class="filter-btn" data-filter="3" data-en="3 stars" data-ua="3 зірки">3 зірки</button>
+                <button class="filter-btn" data-filter="2" data-en="2 stars" data-ua="2 зірки">2 зірки</button>
+                <button class="filter-btn" data-filter="1" data-en="1 star" data-ua="1 зірка">1 зірка</button>
+            </div>
+            <select class="sort-select" id="sortSelect">
+                <option value="newest" data-en="Newest first" data-ua="Спочатку нові">Спочатку нові</option>
+                <option value="oldest" data-en="Oldest first" data-ua="Спочатку старі">Спочатку старі</option>
+                <option value="highest" data-en="Highest rated" data-ua="Найвищий рейтинг">Найвищий рейтинг</option>
+                <option value="lowest" data-en="Lowest rated" data-ua="Найнижчий рейтинг">Найнижчий рейтинг</option>
+                <option value="helpful" data-en="Most helpful" data-ua="Найкорисніші">Найкорисніші</option>
+            </select>
+        </div>
+
+        <!-- Відгуки -->
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <!-- Пагінація -->
+        <div class="pagination" id="pagination"></div>
+
+        <!-- Форма додавання відгуку -->
+        <div class="add-review-section">
+            <h3 class="add-review-title" data-en="✍️ Share Your Experience" data-ua="✍️ Поділіться враженнями">✍️ Поділіться враженнями</h3>
+            <div class="rating-input" id="ratingInput">
+                <span class="rating-star" data-rating="1">☆</span>
+                <span class="rating-star" data-rating="2">☆</span>
+                <span class="rating-star" data-rating="3">☆</span>
+                <span class="rating-star" data-rating="4">☆</span>
+                <span class="rating-star" data-rating="5">☆</span>
+            </div>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <input type="text" id="reviewName" placeholder="Ваше ім'я" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="reviewTitle" placeholder="Заголовок відгуку" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="reviewText" rows="4" placeholder="Ваш відгук..." required></textarea>
+                </div>
+                <button type="submit" class="submit-review-btn" data-en="Submit Review" data-ua="Залишити відгук">Залишити відгук</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Модальне вікно входу адміна -->
+    <div id="adminModal" class="admin-modal">
+        <div class="admin-modal-content">
+            <span class="admin-modal-close" id="adminModalClose">×</span>
+            <h3 data-en="Admin Login" data-ua="Вхід для адміністратора">👑 Вхід для адміністратора</h3>
+            <input type="password" id="adminPassword" placeholder="Пароль" data-en-placeholder="Password" data-ua-placeholder="Пароль">
+            <button id="adminLoginSubmit" data-en="Login" data-ua="Увійти">Увійти</button>
+            <p style="font-size: 12px; color: var(--color-muted); margin-top: 16px; text-align: center;" data-en="Demo password: admin123" data-ua="Демо-пароль: admin123">Демо-пароль: admin123</p>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Visitor Reviews" data-ua="© 2025 Україна Крізь Час — Відгуки відвідувачів">
+            © 2025 Україна Крізь Час — Відгуки відвідувачів
+        </p>
+    </footer>
+
+    <script>
+        // ========== КЛЮЧ ДЛЯ LOCALSTORAGE ==========
+        const STORAGE_KEY = 'ukraine_museum_reviews';
+        const ADMIN_PASSWORD = 'admin123'; // Пароль для входу
+
+        // ========== СТАН АДМІНА ==========
+        let isAdmin = false;
+
+        // ========== ПОЧАТКОВІ ВІДГУКИ ==========
+        const defaultReviews = [
+            {
+                id: 1,
+                name: "Марія Шевченко",
+                rating: 5,
+                titleUA: "Неймовірна подорож у часі!",
+                titleEN: "An incredible journey through time!",
+                textUA: "Дуже цікавий проєкт! Віртуальні тури просто захоплюють. Особливо сподобався розділ про Київську Русь. Мозаїки Софії Київської — це щось неймовірне. Дякую за таку можливість!",
+                textEN: "A very interesting project! Virtual tours are captivating. I especially liked the section about Kyivan Rus. The mosaics of St. Sophia Cathedral are incredible!",
+                date: "2025-05-20",
+                helpful: 24,
+                hasReply: true,
+                replyUA: "Дякуємо, Маріє! Раді, що вам сподобалося. Запрошуємо також відвідати наші нові виставки!",
+                replyEN: "Thank you, Maria! We're glad you enjoyed it. We also invite you to visit our new exhibitions!"
+            },
+            {
+                id: 2,
+                name: "Андрій Мельник",
+                rating: 5,
+                titleUA: "Чудовий освітній ресурс",
+                titleEN: "Excellent educational resource",
+                textUA: "Використовую матеріали сайту для підготовки уроків історії. Учні в захваті від інтерактивних карт та 3D-моделей. Дуже якісний контент!",
+                textEN: "I use the site's materials to prepare history lessons. Students are delighted with interactive maps and 3D models. Very high-quality content!",
+                date: "2025-05-18",
+                helpful: 18,
+                hasReply: false
+            },
+            {
+                id: 3,
+                name: "Софія Коваленко",
+                rating: 5,
+                titleUA: "Люблю козацьку добу!",
+                titleEN: "I love the Cossack era!",
+                textUA: "Дуже цікаво розказано про козаків. Тепер я знаю, хто такі Богдан Хмельницький та Іван Мазепа. А рецепт кулішу вже спробували з татом!",
+                textEN: "Very interesting story about the Cossacks. Now I know who Bohdan Khmelnytsky and Ivan Mazepa are. My dad and I have already tried the kulish recipe!",
+                date: "2025-05-15",
+                helpful: 32,
+                hasReply: true,
+                replyUA: "Софійко, дякуємо за відгук! Раді, що вам сподобалося. Смачного! 💛💙",
+                replyEN: "Sophia, thank you for your review! We're glad you enjoyed it. Bon appétit! 💛💙"
+            },
+            {
+                id: 4,
+                name: "Олена Петренко",
+                rating: 4,
+                titleUA: "Чудова галерея",
+                titleEN: "Great gallery",
+                textUA: "Дуже гарна галерея з фотографіями. Єдине, що хотілося б більше 3D-моделей артефактів. Але загалом проєкт супер!",
+                textEN: "Very nice photo gallery. The only thing I'd like is more 3D models of artifacts. But overall the project is great!",
+                date: "2025-05-12",
+                helpful: 9,
+                hasReply: false
+            },
+            {
+                id: 5,
+                name: "Тарас Григорович",
+                rating: 5,
+                titleUA: "Зворушливо до сліз",
+                titleEN: "Touching to tears",
+                textUA: "Розділ про Голодомор вражає. Дякую, що зберігаєте пам'ять про тих страшних часів. Мої батьки пережили це лихо. Важливо, щоб діти знали правду.",
+                textEN: "The section about Holodomor is impressive. Thank you for preserving the memory of those terrible times. My parents survived this tragedy. It's important for children to know the truth.",
+                date: "2025-05-10",
+                helpful: 56,
+                hasReply: true,
+                replyUA: "Тарасе Григоровичу, дякуємо за теплі слова. Пам'ятаємо... Це найважливіше, що ми можемо зробити.",
+                replyEN: "Taras Hryhorovych, thank you for your kind words. We remember... This is the most important thing we can do."
+            },
+            {
+                id: 6,
+                name: "Дмитро Литвин",
+                rating: 5,
+                titleUA: "Відкрив для себе Україну заново",
+                titleEN: "Rediscovered Ukraine",
+                textUA: "Живу за кордоном 10 років. Цей сайт допоміг мені знову відчути зв'язок з батьківщиною. Особливо сподобались віртуальні тури Карпатами. Дуже реалістично!",
+                textEN: "I've been living abroad for 10 years. This site helped me feel a connection to my homeland again. I especially liked the virtual tours of the Carpathians. Very realistic!",
+                date: "2025-05-08",
+                helpful: 41,
+                hasReply: false
+            }
+        ];
+
+        // ========== ФУНКЦІЇ ДЛЯ РОБОТИ З LOCALSTORAGE ==========
+        
+        function getReviews() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultReviews));
+                return [...defaultReviews];
+            }
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+        }
+
+        function addReview(review) {
+            const reviews = getReviews();
+            const newId = Math.max(...reviews.map(r => r.id), 0) + 1;
+            const newReview = {
+                ...review,
+                id: newId,
+                helpful: 0,
+                hasReply: false,
+                date: new Date().toISOString().split('T')[0]
+            };
+            reviews.unshift(newReview);
+            saveReviews(reviews);
+            return newReview;
+        }
+
+        function deleteReview(id) {
+            if (!isAdmin) return;
+            let reviews = getReviews();
+            reviews = reviews.filter(r => r.id !== id);
+            saveReviews(reviews);
+        }
+
+        function addReply(id, replyUA, replyEN) {
+            if (!isAdmin) return;
+            const reviews = getReviews();
+            const review = reviews.find(r => r.id === id);
+            if (review) {
+                review.hasReply = true;
+                review.replyUA = replyUA;
+                review.replyEN = replyEN;
+                saveReviews(reviews);
+            }
+        }
+
+        function markHelpful(id) {
+            const reviews = getReviews();
+            const review = reviews.find(r => r.id === id);
+            if (review) {
+                review.helpful++;
+                saveReviews(reviews);
+            }
+        }
+
+        // ========== ЗМІННІ ==========
+        let currentLang = "ua";
+        let currentFilter = "all";
+        let currentSort = "newest";
+        let currentPage = 1;
+        const reviewsPerPage = 5;
+
+        function calculateRatingStats() {
+            const reviews = getReviews();
+            const total = reviews.length;
+            const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+            const average = total > 0 ? (sum / total).toFixed(1) : "0.0";
+            
+            const ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            reviews.forEach(r => ratingCounts[r.rating]++);
+            
+            return { total, average, ratingCounts };
+        }
+
+        function renderRatingSummary() {
+            const stats = calculateRatingStats();
+            const container = document.getElementById('ratingSummary');
+            
+            container.innerHTML = `
+                <div class="average-rating">
+                    <div class="average-score">${stats.average}</div>
+                    <div class="stars">${'★'.repeat(Math.round(stats.average))}${'☆'.repeat(5 - Math.round(stats.average))}</div>
+                    <div class="rating-count">${stats.total} ${currentLang === 'ua' ? 'відгуків' : 'reviews'}</div>
+                </div>
+                <div class="rating-bars">
+                    ${[5,4,3,2,1].map(star => `
+                        <div class="rating-bar-item">
+                            <div class="rating-star-label">${star} ★</div>
+                            <div class="rating-bar-bg">
+                                <div class="rating-bar-fill" style="width: ${stats.total > 0 ? (stats.ratingCounts[star] / stats.total) * 100 : 0}%"></div>
+                            </div>
+                            <div class="rating-count">${stats.ratingCounts[star]}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function filterAndSortReviews() {
+            let reviews = getReviews();
+            
+            if (currentFilter !== "all") {
+                reviews = reviews.filter(r => r.rating === parseInt(currentFilter));
+            }
+            
+            switch(currentSort) {
+                case "newest":
+                    reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case "oldest":
+                    reviews.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    break;
+                case "highest":
+                    reviews.sort((a, b) => b.rating - a.rating);
+                    break;
+                case "lowest":
+                    reviews.sort((a, b) => a.rating - b.rating);
+                    break;
+                case "helpful":
+                    reviews.sort((a, b) => b.helpful - a.helpful);
+                    break;
+            }
+            
+            return reviews;
+        }
+
+        function getAvatarByName(name) {
+            const femaleNames = ['Марія', 'Олена', 'Софія', 'Анна', 'Катерина', 'Оксана', 'Наталія'];
+            if (femaleNames.some(n => name.startsWith(n))) return '👩';
+            return '👨';
+        }
+
+        function renderReviews() {
+            const filtered = filterAndSortReviews();
+            const totalPages = Math.ceil(filtered.length / reviewsPerPage);
+            const start = (currentPage - 1) * reviewsPerPage;
+            const paginated = filtered.slice(start, start + reviewsPerPage);
+            
+            const grid = document.getElementById('reviewsGrid');
+            
+            if (paginated.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; padding: 60px; color: var(--color-muted);">
+                    ${currentLang === 'ua' ? 'Ще немає відгуків. Будьте першим!' : 'No reviews yet. Be the first!'}
+                </div>`;
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            grid.innerHTML = paginated.map(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const title = currentLang === 'ua' ? review.titleUA : review.titleEN;
+                const text = currentLang === 'ua' ? review.textUA : review.textEN;
+                const avatar = getAvatarByName(review.name);
+                
+                return `
+                    <div class="review-card" data-id="${review.id}">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">${avatar}</div>
+                                <div>
+                                    <div class="reviewer-name">${review.name}</div>
+                                    <div class="review-date">${review.date}</div>
+                                </div>
+                            </div>
+                            <div class="review-stars">${stars}</div>
+                        </div>
+                        <div class="review-title">${title}</div>
+                        <div class="review-text">${text}</div>
+                        <div class="review-footer">
+                            <div class="helpful-buttons">
+                                <button class="helpful-btn" onclick="handleMarkHelpful(${review.id})">
+                                    👍 ${review.helpful}
+                                </button>
+                            </div>
+                            ${isAdmin ? `
+                                <div class="admin-actions">
+                                    <button class="admin-reply-btn" onclick="toggleReplyForm(${review.id})">
+                                        💬 ${currentLang === 'ua' ? 'Відповісти' : 'Reply'}
+                                    </button>
+                                    <button class="admin-delete-btn" onclick="handleDeleteReview(${review.id})">
+                                        🗑️ ${currentLang === 'ua' ? 'Видалити' : 'Delete'}
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${review.hasReply ? `
+                            <div class="admin-reply">
+                                <p><strong>${currentLang === 'ua' ? '🏛️ Адміністрація музею:' : '🏛️ Museum Administration:'}</strong><br>
+                                ${currentLang === 'ua' ? review.replyUA : review.replyEN}</p>
+                            </div>
+                        ` : ''}
+                        
+                        ${isAdmin ? `
+                            <div class="reply-form" id="replyForm-${review.id}">
+                                <textarea class="reply-input" id="replyTextUA-${review.id}" placeholder="Відповідь українською..."></textarea>
+                                <textarea class="reply-input" id="replyTextEN-${review.id}" placeholder="Reply in English..."></textarea>
+                                <button class="reply-submit-btn" onclick="submitReply(${review.id})">
+                                    ${currentLang === 'ua' ? '📨 Опублікувати відповідь' : '📨 Publish reply'}
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination');
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            container.innerHTML = html;
+            
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPage = parseInt(btn.getAttribute('data-page'));
+                    renderReviews();
+                });
+            });
+        }
+
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = isError ? '#ff4444' : '#00cc66';
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        window.handleMarkHelpful = function(id) {
+            markHelpful(id);
+            renderRatingSummary();
+            renderReviews();
+            showNotification(currentLang === 'ua' ? 'Дякуємо за оцінку!' : 'Thank you for your feedback!');
+        };
+
+        window.handleDeleteReview = function(id) {
+            if (!isAdmin) return;
+            if (confirm(currentLang === 'ua' ? 'Ви впевнені, що хочете видалити цей відгук?' : 'Are you sure you want to delete this review?')) {
+                deleteReview(id);
+                renderRatingSummary();
+                renderReviews();
+                showNotification(currentLang === 'ua' ? 'Відгук видалено' : 'Review deleted');
+            }
+        };
+
+        window.toggleReplyForm = function(id) {
+            const form = document.getElementById(`replyForm-${id}`);
+            if (form) {
+                form.classList.toggle('active');
+            }
+        };
+
+        window.submitReply = function(id) {
+            if (!isAdmin) return;
+            const replyUA = document.getElementById(`replyTextUA-${id}`).value.trim();
+            const replyEN = document.getElementById(`replyTextEN-${id}`).value.trim();
+            
+            if (!replyUA || !replyEN) {
+                showNotification(currentLang === 'ua' ? 'Будь ласка, заповніть обидва поля для відповіді' : 'Please fill in both reply fields', true);
+                return;
+            }
+            
+            addReply(id, replyUA, replyEN);
+            renderReviews();
+            showNotification(currentLang === 'ua' ? 'Відповідь опубліковано!' : 'Reply published!');
+        };
+
+        // Форма додавання відгуку
+        let selectedRating = 0;
+        
+        document.querySelectorAll('.rating-star').forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-rating'));
+                document.querySelectorAll('.rating-star').forEach((s, idx) => {
+                    if (idx < selectedRating) {
+                        s.textContent = '★';
+                        s.classList.add('active');
+                    } else {
+                        s.textContent = '☆';
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('reviewForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (selectedRating === 0) {
+                showNotification(currentLang === 'ua' ? 'Будь ласка, оцініть наш музей' : 'Please rate our museum', true);
+                return;
+            }
+            
+            const name = document.getElementById('reviewName').value.trim();
+            const title = document.getElementById('reviewTitle').value.trim();
+            const text = document.getElementById('reviewText').value.trim();
+            
+            if (!name || !title || !text) {
+                showNotification(currentLang === 'ua' ? 'Будь ласка, заповніть всі поля' : 'Please fill in all fields', true);
+                return;
+            }
+            
+            const newReview = {
+                name: name,
+                rating: selectedRating,
+                titleUA: title,
+                titleEN: title,
+                textUA: text,
+                textEN: text
+            };
+            
+            addReview(newReview);
+            
+            document.getElementById('reviewForm').reset();
+            selectedRating = 0;
+            document.querySelectorAll('.rating-star').forEach(s => {
+                s.textContent = '☆';
+                s.classList.remove('active');
+            });
+            
+            renderRatingSummary();
+            currentPage = 1;
+            renderReviews();
+            showNotification(currentLang === 'ua' ? 'Дякуємо за ваш відгук!' : 'Thank you for your review!');
+        });
+
+        // Адмін-вхід
+        const adminModal = document.getElementById('adminModal');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminModalClose = document.getElementById('adminModalClose');
+        const adminLoginSubmit = document.getElementById('adminLoginSubmit');
+        const adminPassword = document.getElementById('adminPassword');
+
+        adminLoginBtn.addEventListener('click', () => {
+            adminModal.classList.add('active');
+        });
+
+        adminModalClose.addEventListener('click', () => {
+            adminModal.classList.remove('active');
+        });
+
+        adminLoginSubmit.addEventListener('click', () => {
+            const password = adminPassword.value;
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                adminModal.classList.remove('active');
+                adminPassword.value = '';
+                document.querySelector('.admin-login-btn').innerHTML = '👑 <span data-en="Admin mode" data-ua="Режим адміна">Режим адміна</span>';
+                showNotification(currentLang === 'ua' ? 'Вітаємо в панелі адміністратора!' : 'Welcome to admin panel!');
+                renderReviews();
+            } else {
+                showNotification(currentLang === 'ua' ? 'Невірний пароль!' : 'Wrong password!', true);
+            }
+        });
+
+        document.getElementById('adminModal').addEventListener('click', (e) => {
+            if (e.target === adminModal) {
+                adminModal.classList.remove('active');
+            }
+        });
+
+        // Фільтри
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                currentPage = 1;
+                renderReviews();
+            });
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            currentPage = 1;
+            renderReviews();
+        });
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('select option').forEach(opt => {
+                const text = opt.getAttribute(`data-${lang}`);
+                if (text) opt.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            const adminBtn = document.querySelector('.admin-login-btn');
+            if (isAdmin) {
+                adminBtn.innerHTML = '👑 <span>' + (lang === 'ua' ? 'Режим адміна' : 'Admin mode') + '</span>';
+            } else {
+                adminBtn.innerHTML = '👑 <span>' + (lang === 'ua' ? 'Адмін' : 'Admin') + '</span>';
+            }
+            
+            renderRatingSummary();
+            renderReviews();
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        renderRatingSummary();
+        renderReviews();
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

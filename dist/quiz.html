@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 900px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Вибір категорії */
+        .categories-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .category-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover, .category-card.active {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .category-name {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .category-count {
+            font-size: 11px;
+            color: var(--color-muted);
+        }
+
+        /* Картка вікторини */
+        .quiz-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 32px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        /* Прогрес */
+        .quiz-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0057b7, #ffd700);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--color-muted);
+            text-align: right;
+        }
+
+        /* Питання */
+        .question-text {
+            font-size: 24px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* Варіанти відповідей */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .option-prefix {
+            font-weight: 700;
+            color: var(--color-ukraine-yellow);
+            font-size: 18px;
+        }
+
+        .option-btn.correct {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .option-btn.wrong {
+            border-color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Кнопки навігації */
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 87, 183, 0.4);
+        }
+
+        /* Результати */
+        .results-container {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0057b7, #ffd700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .score-number {
+            font-size: 56px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .score-total {
+            font-size: 24px;
+            opacity: 0.8;
+        }
+
+        .result-message {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-details {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .result-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .result-item.correct .result-status { color: #00ff00; }
+        .result-item.wrong .result-status { color: #ff4444; }
+
+        .result-question {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 32px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 20px auto 0;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .quiz-card { padding: 24px; }
+            .question-text { font-size: 18px; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+            .category-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Quiz" data-ua="Вікторина">Вікторина</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Test Your" data-ua="Перевірте">Перевірте</span><br>
+                <span class="hero-title-gradient" data-en="Knowledge" data-ua="знання">знання</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Answer questions about Ukrainian history, culture, and traditions" data-ua="Дайте відповіді на питання з історії, культури та традицій України">
+                Дайте відповіді на питання з історії, культури та традицій України
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Вибір категорії -->
+        <div class="categories-section" id="categoriesSection">
+            <h2 class="category-title" data-en="📚 Choose a category" data-ua="📚 Оберіть категорію">📚 Оберіть категорію</h2>
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+
+        <!-- Вікторина -->
+        <div id="quizContainer" style="display: none;"></div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Quiz" data-ua="© 2025 Україна Крізь Час — Вікторина">
+            © 2025 Україна Крізь Час — Вікторина
+        </p>
+    </footer>
+
+    <script>
+        // ========== БАЗА ПИТАНЬ ==========
+        const questionsDatabase = {
+            history: {
+                nameUA: "📜 Історія України",
+                nameEN: "📜 History of Ukraine",
+                icon: "📜",
+                questions: [
+                    { textUA: "У якому році відбулося Хрещення Русі?", textEN: "In which year did the Baptism of Rus take place?", options: ["862", "882", "988", "1019"], correct: 2 },
+                    { textUA: "Хто був автором поеми «Енеїда»?", textEN: "Who wrote the poem 'Eneida'?", options: ["Тарас Шевченко", "Іван Котляревський", "Леся Українка", "Михайло Грушевський"], correct: 1 },
+                    { textUA: "Як називався уряд козаків?", textEN: "What was the Cossack government called?", options: ["Рада", "Віче", "Сейм", "Круг"], correct: 0 },
+                    { textUA: "Хто був першим президентом незалежної України?", textEN: "Who was the first president of independent Ukraine?", options: ["Віктор Ющенко", "Леонід Кучма", "Леонід Кравчук", "Петро Порошенко"], correct: 2 },
+                    { textUA: "У якому році було проголошено Акт незалежності України?", textEN: "In which year was the Act of Independence of Ukraine proclaimed?", options: ["1989", "1990", "1991", "1992"], correct: 2 }
+                ]
+            },
+            culture: {
+                nameUA: "🎨 Культура та традиції",
+                nameEN: "🎨 Culture & Traditions",
+                icon: "🎨",
+                questions: [
+                    { textUA: "Що таке вишиванка?", textEN: "What is vyshyvanka?", options: ["Традиційна страва", "Вишита сорочка", "Музичний інструмент", "Архітектурна пам'ятка"], correct: 1 },
+                    { textUA: "Який традиційний український напій роблять з меду?", textEN: "Which traditional Ukrainian drink is made from honey?", options: ["Квас", "Узвар", "Медовуха", "Горілка"], correct: 2 },
+                    { textUA: "Що символізує писанка?", textEN: "What does pysanka symbolize?", options: ["Війну", "Життя та відродження", "Багатство", "Владу"], correct: 1 },
+                    { textUA: "Яке місто називають «містом Лева»?", textEN: "Which city is called the 'City of the Lion'?", options: ["Київ", "Одеса", "Харків", "Львів"], correct: 3 },
+                    { textUA: "Який український народний інструмент має понад 60 струн?", textEN: "Which Ukrainian folk instrument has over 60 strings?", options: ["Сопілка", "Бандура", "Трембіта", "Цимбали"], correct: 1 }
+                ]
+            },
+            geography: {
+                nameUA: "🏔️ Географія",
+                nameEN: "🏔️ Geography",
+                icon: "🏔️",
+                questions: [
+                    { textUA: "Яка найдовша річка України?", textEN: "What is the longest river in Ukraine?", options: ["Дніпро", "Дністер", "Південний Буг", "Сіверський Донець"], correct: 0 },
+                    { textUA: "Які гори знаходяться на заході України?", textEN: "Which mountains are located in western Ukraine?", options: ["Кримські", "Карпати", "Уральські", "Алтай"], correct: 1 },
+                    { textUA: "Яке море омиває південь України?", textEN: "Which sea washes the south of Ukraine?", options: ["Балтійське", "Чорне", "Азовське", "Середземне"], correct: 1 },
+                    { textUA: "Яке озеро є найбільшим в Україні?", textEN: "Which is the largest lake in Ukraine?", options: ["Синевир", "Світязь", "Ялпуг", "Кагул"], correct: 2 },
+                    { textUA: "Яка область України межує з Угорщиною?", textEN: "Which region of Ukraine borders Hungary?", options: ["Львівська", "Івано-Франківська", "Закарпатська", "Чернівецька"], correct: 2 }
+                ]
+            },
+            famous: {
+                nameUA: "👤 Відомі українці",
+                nameEN: "👤 Famous Ukrainians",
+                icon: "👤",
+                questions: [
+                    { textUA: "Хто написав вірш «Заповіт»?", textEN: "Who wrote the poem 'Testament'?", options: ["Іван Франко", "Леся Українка", "Тарас Шевченко", "Михайло Коцюбинський"], correct: 2 },
+                    { textUA: "Хто був гетьманом України під час Полтавської битви?", textEN: "Who was the hetman of Ukraine during the Battle of Poltava?", options: ["Богдан Хмельницький", "Іван Мазепа", "Петро Сагайдачний", "Дмитро Вишневецький"], correct: 1 },
+                    { textUA: "Хто є автором «Кобзаря»?", textEN: "Who is the author of 'Kobzar'?", options: ["Леся Українка", "Іван Франко", "Тарас Шевченко", "Ліна Костенко"], correct: 2 },
+                    { textUA: "Яка українська співачка перемогла на Євробаченні 2016?", textEN: "Which Ukrainian singer won Eurovision 2016?", options: ["Джамала", "Руслана", "Оля Полякова", "Тіна Кароль"], correct: 0 },
+                    { textUA: "Хто заснував Києво-Могилянську академію?", textEN: "Who founded the Kyiv-Mohyla Academy?", options: ["Петро Могила", "Іван Мазепа", "Ярослав Мудрий", "Володимир Великий"], correct: 0 }
+                ]
+            },
+            cuisine: {
+                nameUA: "🍲 Кулінарія",
+                nameEN: "🍲 Cuisine",
+                icon: "🍲",
+                questions: [
+                    { textUA: "Яка страва внесена до списку ЮНЕСКО?", textEN: "Which dish is included in the UNESCO list?", options: ["Вареники", "Борщ", "Голубці", "Деруни"], correct: 1 },
+                    { textUA: "Що таке куліш?", textEN: "What is kulish?", options: ["Суп", "Каша", "Напій", "Десерт"], correct: 1 },
+                    { textUA: "Який інгредієнт є основним у борщі?", textEN: "Which ingredient is the main one in borscht?", options: ["Капуста", "Картопля", "Буряк", "Морква"], correct: 2 },
+                    { textUA: "Що традиційно подають до вареників?", textEN: "What is traditionally served with varenyky?", options: ["Кетчуп", "Сметана", "Майонез", "Гірчиця"], correct: 1 },
+                    { textUA: "Який напій роблять із сухофруктів?", textEN: "Which drink is made from dried fruits?", options: ["Квас", "Узвар", "Компот", "Морс"], correct: 1 }
+                ]
+            }
+        };
+
+        // ========== ЗМІННІ ==========
+        let currentLang = "ua";
+        let currentCategory = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let answered = false;
+        let quizStarted = false;
+
+        function renderCategories() {
+            const grid = document.getElementById('categoryGrid');
+            grid.innerHTML = Object.keys(questionsDatabase).map(key => {
+                const cat = questionsDatabase[key];
+                const name = currentLang === 'ua' ? cat.nameUA : cat.nameEN;
+                const count = cat.questions.length;
+                return `
+                    <div class="category-card" data-category="${key}">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${name}</div>
+                        <div class="category-count">${count} ${currentLang === 'ua' ? 'питань' : 'questions'}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.getAttribute('data-category');
+                    startQuiz(category);
+                });
+            });
+        }
+
+        function startQuiz(category) {
+            currentCategory = category;
+            currentQuestions = [...questionsDatabase[category].questions];
+            currentIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            answered = false;
+            quizStarted = true;
+
+            document.getElementById('categoriesSection').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const question = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+            const progress = ((currentIndex + 1) / total) * 100;
+            const isAnswered = userAnswers[currentIndex] !== null;
+            const selectedAnswer = userAnswers[currentIndex];
+            
+            container.innerHTML = `
+                <div class="quiz-card">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="progress-text">${currentIndex + 1} / ${total}</div>
+                    </div>
+                    
+                    <div class="question-text">
+                        ${currentLang === 'ua' ? question.textUA : question.textEN}
+                    </div>
+                    
+                    <div class="options-grid" id="optionsGrid">
+                        ${question.options.map((opt, idx) => {
+                            let additionalClass = '';
+                            if (isAnswered) {
+                                if (idx === question.correct) additionalClass = 'correct';
+                                else if (idx === selectedAnswer && idx !== question.correct) additionalClass = 'wrong';
+                            }
+                            return `
+                                <button class="option-btn ${additionalClass} ${isAnswered ? 'disabled' : ''}" data-opt-index="${idx}">
+                                    <span class="option-prefix">${String.fromCharCode(65 + idx)}.</span>
+                                    <span>${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="quiz-actions">
+                        <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>
+                            ← ${currentLang === 'ua' ? 'Попереднє' : 'Previous'}
+                        </button>
+                        <button class="nav-btn next-btn" id="nextBtn">
+                            ${currentIndex === total - 1 
+                                ? (currentLang === 'ua' ? 'Показати результат' : 'Show Result')
+                                : (currentLang === 'ua' ? 'Наступне →' : 'Next →')}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Обробники для варіантів відповідей
+            if (!isAnswered) {
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (userAnswers[currentIndex] !== null) return;
+                        const selected = parseInt(btn.getAttribute('data-opt-index'));
+                        userAnswers[currentIndex] = selected;
+                        renderQuiz();
+                    });
+                });
+            }
+            
+            // Кнопка "Назад"
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    answered = false;
+                    renderQuiz();
+                }
+            });
+            
+            // Кнопка "Далі"
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                if (userAnswers[currentIndex] === null) {
+                    alert(currentLang === 'ua' ? 'Будь ласка, оберіть відповідь' : 'Please select an answer');
+                    return;
+                }
+                
+                if (currentIndex === currentQuestions.length - 1) {
+                    showResults();
+                } else {
+                    currentIndex++;
+                    renderQuiz();
+                }
+            });
+        }
+
+        function showResults() {
+            let score = 0;
+            const results = [];
+            
+            currentQuestions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                if (isCorrect) score++;
+                results.push({
+                    question: currentLang === 'ua' ? q.textUA : q.textEN,
+                    isCorrect: isCorrect,
+                    correctAnswer: q.options[q.correct],
+                    userAnswer: userAnswers[idx] !== null ? q.options[userAnswers[idx]] : null
+                });
+            });
+            
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            let message = "";
+            if (percentage === 100) message = currentLang === 'ua' ? "🎉 Ідеально! Ви справжній експерт з України!" : "🎉 Perfect! You're a true Ukraine expert!";
+            else if (percentage >= 80) message = currentLang === 'ua' ? "🌟 Чудово! Ви дуже добре знаєте історію України!" : "🌟 Excellent! You know Ukrainian history very well!";
+            else if (percentage >= 60) message = currentLang === 'ua' ? "📚 Добре! Але є куди зростати!" : "📚 Good! But there's room to grow!";
+            else message = currentLang === 'ua' ? "💪 Не здавайтеся! Спробуйте ще раз!" : "💪 Don't give up! Try again!";
+            
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = `
+                <div class="quiz-card results-container">
+                    <div class="score-circle">
+                        <div class="score-number">${score}<span class="score-total">/${currentQuestions.length}</span></div>
+                    </div>
+                    <div class="result-message">${message}</div>
+                    <div class="score-text" style="color: var(--color-muted); margin-bottom: 20px;">
+                        ${percentage}% ${currentLang === 'ua' ? 'правильних відповідей' : 'correct answers'}
+                    </div>
+                    
+                    <div class="result-details">
+                        <h3 style="margin-bottom: 16px;">📋 ${currentLang === 'ua' ? 'Деталі' : 'Details'}</h3>
+                        ${results.map((r, idx) => `
+                            <div class="result-item ${r.isCorrect ? 'correct' : 'wrong'}">
+                                <div class="result-status">${r.isCorrect ? '✓' : '✗'}</div>
+                                <div class="result-question">
+                                    <strong>${idx + 1}. ${r.question}</strong><br>
+                                    <span style="font-size: 12px; color: var(--color-muted);">
+                                        ${currentLang === 'ua' ? 'Правильна відповідь' : 'Correct answer'}: ${r.correctAnswer}
+                                        ${!r.isCorrect ? `<br>${currentLang === 'ua' ? 'Ваша відповідь' : 'Your answer'}: ${r.userAnswer}` : ''}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <button class="restart-btn" id="restartBtn">
+                        🔄 ${currentLang === 'ua' ? 'Пройти ще раз' : 'Try Again'}
+                    </button>
+                    <button class="nav-btn" id="changeCategoryBtn" style="margin-top: 12px;">
+                        📚 ${currentLang === 'ua' ? 'Змінити категорію' : 'Change Category'}
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('restartBtn').addEventListener('click', () => {
+                startQuiz(currentCategory);
+            });
+            document.getElementById('changeCategoryBtn').addEventListener('click', () => {
+                quizStarted = false;
+                currentCategory = null;
+                document.getElementById('categoriesSection').style.display = 'block';
+                document.getElementById('quizContainer').style.display = 'none';
+            });
+        }
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            if (!quizStarted) {
+                renderCategories();
+            } else {
+                renderQuiz();
+            }
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        renderCategories();
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

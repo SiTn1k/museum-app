@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Віртуальний тур — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Панорамний плеєр */
+        .panorama-container {
+            margin-bottom: 60px;
+        }
+
+        .main-panorama {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            margin-bottom: 20px;
+        }
+
+        .panorama-viewer {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0c 100%);
+            position: relative;
+            cursor: grab;
+            overflow: hidden;
+        }
+
+        .panorama-viewer:active {
+            cursor: grabbing;
+        }
+
+        .panorama-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.1s linear;
+        }
+
+        /* Контроли панорами */
+        .panorama-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--color-border);
+            z-index: 10;
+        }
+
+        .panorama-controls button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .panorama-controls button:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .compass {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 1px solid var(--color-border);
+            z-index: 10;
+        }
+
+        /* Індикатор завантаження */
+        .panorama-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .panorama-loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--color-border);
+            border-top-color: var(--color-ukraine-yellow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Вибір локацій */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .location-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .location-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-5px);
+        }
+
+        .location-card.active {
+            border-color: var(--color-ukraine-yellow);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .location-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .location-info {
+            padding: 20px;
+        }
+
+        .location-era {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .location-title {
+            font-size: 18px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            margin-bottom: 8px;
+        }
+
+        .location-desc {
+            font-size: 13px;
+            color: var(--color-muted);
+            line-height: 1.5;
+        }
+
+        /* Інструкція */
+        .instruction-box {
+            background: rgba(0, 87, 183, 0.1);
+            border: 1px solid rgba(0, 87, 183, 0.3);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .instruction-text {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .instruction-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-muted);
+            font-size: 13px;
+        }
+
+        .instruction-icon {
+            font-size: 24px;
+        }
+
+        .fullscreen-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 10px 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-title { font-size: 36px; }
+            .panorama-viewer { height: 350px; }
+            .instruction-text { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+            .locations-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="360° Experience" data-ua="360° Досвід">360° Досвід</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Virtual" data-ua="Віртуальний">Віртуальний</span><br>
+                <span class="hero-title-gradient" data-en="Tour" data-ua="тур">тур</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Explore Ukraine's most iconic landmarks in immersive 360° panoramic views" data-ua="Досліджуйте найвідоміші пам'ятки України в захопливих 360° панорамних видах">
+                Досліджуйте найвідоміші пам'ятки України в захопливих 360° панорамних видах
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Панорамний плеєр -->
+        <div class="panorama-container">
+            <div class="main-panorama">
+                <div class="compass" id="compass">🧭</div>
+                <div class="panorama-viewer" id="panoramaViewer">
+                    <div class="panorama-image" id="panoramaImage"></div>
+                    <div class="panorama-loading" id="panoramaLoading">
+                        <div class="spinner"></div>
+                        <p data-en="Loading 360° panorama..." data-ua="Завантаження 360° панорами...">Завантаження 360° панорами...</p>
+                    </div>
+                </div>
+                <div class="panorama-controls">
+                    <button id="zoomInBtn" title="Zoom In">🔍+</button>
+                    <button id="zoomOutBtn" title="Zoom Out">🔍−</button>
+                    <button id="resetViewBtn" title="Reset View">⟳</button>
+                </div>
+            </div>
+
+            <!-- Інструкція -->
+            <div class="instruction-box">
+                <div class="instruction-text">
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🖱️</span>
+                        <span data-en="Drag to look around" data-ua="Тягніть для огляду">Тягніть для огляду</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🔍</span>
+                        <span data-en="Use + / - to zoom" data-ua="Використовуйте + / - для масштабу">Використовуйте + / - для масштабу</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🖱️</span>
+                        <span data-en="Or use mouse wheel" data-ua="Або коліщатко миші">Або коліщатко миші</span>
+                    </div>
+                </div>
+                <button class="fullscreen-btn" id="fullscreenBtn" data-en="Fullscreen" data-ua="Повноекранний режим">⛶ Повноекранний режим</button>
+            </div>
+        </div>
+
+        <!-- Вибір локацій -->
+        <h2 style="text-align: center; margin: 40px 0 20px; font-family: var(--font-serif); font-size: 32px;" data-en="Choose Your Destination" data-ua="Виберіть місце">Виберіть місце</h2>
+        <div class="locations-grid" id="locationsGrid"></div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum Experience" data-ua="© 2025 Україна Крізь Час — Досвід Віртуального Музею">
+            © 2025 Україна Крізь Час — Досвід Віртуального Музею
+        </p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ ЛОКАЦІЙ ДЛЯ 360° ТУРУ ==========
+        // Для реалістичних 360° зображень потрібні панорамні фото формату "sphere"
+        // Тут використовуються високоякісні зображення з Unsplash як заглушки
+        // Для справжнього 360° ефекту потрібні зображення з співвідношенням 2:1
+        
+        const locations = [
+            {
+                id: "sophia",
+                era: "kyivan-rus",
+                eraNameUA: "Київська Русь",
+                eraNameEN: "Kyivan Rus",
+                titleUA: "Собор Святої Софії",
+                titleEN: "St. Sophia Cathedral",
+                descUA: "Інтер'єр головного храму Київської Русі з унікальними мозаїками XI століття",
+                descEN: "Interior of the main church of Kyivan Rus with unique 11th-century mosaics",
+                image: "https://images.unsplash.com/photo-1590073242678-3f63e6a9f5d8?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1590073242678-3f63e6a9f5d8?w=1920&h=960&fit=crop&auto=format"
+            },
+            {
+                id: "sophia-ext",
+                era: "kyivan-rus",
+                eraNameUA: "Київська Русь",
+                eraNameEN: "Kyivan Rus",
+                titleUA: "Софійська площа",
+                titleEN: "Sophia Square",
+                descUA: "Панорама Софійської площі з дзвіницею собору",
+                descEN: "Panorama of Sophia Square with the cathedral bell tower",
+                image: "https://images.unsplash.com/photo-1561542320-ec5c88087ab4?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1561542320-ec5c88087ab4?w=1920&h=960&fit=crop&auto=format"
+            },
+            {
+                id: "pechersk-lavra",
+                era: "kyivan-rus",
+                eraNameUA: "Київська Русь",
+                eraNameEN: "Kyivan Rus",
+                titleUA: "Києво-Печерська Лавра",
+                titleEN: "Kyiv Pechersk Lavra",
+                descUA: "Золоті куполи Лаври над Дніпром",
+                descEN: "Golden domes of the Lavra above the Dnipro River",
+                image: "https://images.unsplash.com/photo-1605991362090-47188b84d40a?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1605991362090-47188b84d40a?w=1920&h=960&fit=crop&auto=format"
+            },
+            {
+                id: "dnipro-kyiv",
+                era: "modern",
+                eraNameUA: "Сучасна Україна",
+                eraNameEN: "Modern Ukraine",
+                titleUA: "Київський Поділ",
+                titleEN: "Kyiv Podil",
+                descUA: "Вид на річку Дніпро та історичний Поділ",
+                descEN: "View of the Dnipro River and historic Podil district",
+                image: "https://images.unsplash.com/photo-1683105436427-4bfd36b365b4?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1683105436427-4bfd36b365b4?w=1920&h=960&fit=crop&auto=format"
+            },
+            {
+                id: "dnister",
+                era: "modern",
+                eraNameUA: "Сучасна Україна",
+                eraNameEN: "Modern Ukraine",
+                titleUA: "Дністровський каньйон",
+                titleEN: "Dnister Canyon",
+                descUA: "Мальовничий каньйон на заході України",
+                descEN: "Picturesque canyon in western Ukraine",
+                image: "https://images.unsplash.com/photo-1700740198006-310b881f51b2?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1700740198006-310b881f51b2?w=1920&h=960&fit=crop&auto=format"
+            },
+            {
+                id: "carpathians",
+                era: "modern",
+                eraNameUA: "Сучасна Україна",
+                eraNameEN: "Modern Ukraine",
+                titleUA: "Українські Карпати",
+                titleEN: "Ukrainian Carpathians",
+                descUA: "Гірські вершини та полонини Карпат",
+                descEN: "Mountain peaks and meadows of the Carpathians",
+                image: "https://images.unsplash.com/photo-1655678204995-0e1eb3d2fdbc?w=1200&h=600&fit=crop&auto=format",
+                panorama: "https://images.unsplash.com/photo-1655678204995-0e1eb3d2fdbc?w=1920&h=960&fit=crop&auto=format"
+            }
+        ];
+
+        // ========== ЗМІННІ ТА СТАН ==========
+        let currentLang = "ua";
+        let currentLocation = locations[0];
+        let currentZoom = 1;
+        let currentRotation = { x: 0, y: 0 };
+        let isDragging = false;
+        let dragStart = { x: 0, y: 0 };
+        let rotationStart = { x: 0, y: 0 };
+        
+        const panoramaViewer = document.getElementById('panoramaViewer');
+        const panoramaImage = document.getElementById('panoramaImage');
+        const panoramaLoading = document.getElementById('panoramaLoading');
+        const compass = document.getElementById('compass');
+        
+        // Функція оновлення панорами
+        function updatePanoramaTransform() {
+            const rotateX = currentRotation.x;
+            const rotateY = currentRotation.y;
+            panoramaImage.style.transform = `scale(${currentZoom}) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            
+            // Оновлення компаса
+            let direction = '';
+            const angle = ((rotateY % 360) + 360) % 360;
+            if (angle < 45 || angle >= 315) direction = 'Пн ↑';
+            else if (angle < 135) direction = 'Сх →';
+            else if (angle < 225) direction = 'Пд ↓';
+            else direction = 'Зах ←';
+            compass.textContent = `🧭 ${direction}`;
+        }
+        
+        // Завантаження локації
+        function loadLocation(location) {
+            currentLocation = location;
+            currentZoom = 1;
+            currentRotation = { x: 0, y: 0 };
+            
+            // Показати завантаження
+            panoramaLoading.style.display = 'block';
+            panoramaImage.style.opacity = '0';
+            
+            // Завантажити зображення
+            const img = new Image();
+            img.onload = () => {
+                panoramaImage.style.backgroundImage = `url(${location.panorama})`;
+                panoramaImage.style.backgroundSize = 'cover';
+                panoramaImage.style.backgroundPosition = 'center';
+                panoramaLoading.style.display = 'none';
+                panoramaImage.style.opacity = '1';
+                updatePanoramaTransform();
+            };
+            img.onerror = () => {
+                panoramaImage.style.backgroundImage = `linear-gradient(135deg, #1a1a2e, #0a0a0c)`;
+                panoramaLoading.style.display = 'none';
+                panoramaImage.style.opacity = '1';
+            };
+            img.src = location.panorama;
+            
+            // Оновити активний стан карток
+            document.querySelectorAll('.location-card').forEach(card => {
+                if (card.getAttribute('data-id') === location.id) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+        }
+        
+        // Рендер списку локацій
+        function renderLocations() {
+            const grid = document.getElementById('locationsGrid');
+            grid.innerHTML = locations.map(loc => {
+                const eraName = currentLang === 'ua' ? loc.eraNameUA : loc.eraNameEN;
+                const title = currentLang === 'ua' ? loc.titleUA : loc.titleEN;
+                const desc = currentLang === 'ua' ? loc.descUA : loc.descEN;
+                return `
+                    <div class="location-card" data-id="${loc.id}">
+                        <img src="${loc.image}" alt="${title}" class="location-image" onerror="this.src='https://placehold.co/600x400/1a1a1a/ffd700?text=No+Image'">
+                        <div class="location-info">
+                            <div class="location-era">${eraName}</div>
+                            <div class="location-title">${title}</div>
+                            <div class="location-desc">${desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Додати обробники кліків
+            document.querySelectorAll('.location-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+                    const location = locations.find(l => l.id === id);
+                    if (location) loadLocation(location);
+                });
+            });
+            
+            // Активувати першу локацію
+            const firstCard = document.querySelector('.location-card');
+            if (firstCard) firstCard.classList.add('active');
+        }
+        
+        // ========== ПОДІЇ ДЛЯ ПАНОРАМИ ==========
+        
+        // Миша
+        panoramaViewer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            dragStart = { x: e.clientX, y: e.clientY };
+            rotationStart = { x: currentRotation.x, y: currentRotation.y };
+            panoramaViewer.style.cursor = 'grabbing';
+        });
+        
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - dragStart.x;
+            const deltaY = e.clientY - dragStart.y;
+            currentRotation.y = rotationStart.y + deltaX * 0.5;
+            currentRotation.x = rotationStart.x + deltaY * 0.3;
+            currentRotation.x = Math.max(-30, Math.min(30, currentRotation.x));
+            updatePanoramaTransform();
+        });
+        
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            panoramaViewer.style.cursor = 'grab';
+        });
+        
+        // Тач для мобільних
+        panoramaViewer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            const touch = e.touches[0];
+            dragStart = { x: touch.clientX, y: touch.clientY };
+            rotationStart = { x: currentRotation.x, y: currentRotation.y };
+        });
+        
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const touch = e.touches[0];
+            const deltaX = touch.clientX - dragStart.x;
+            const deltaY = touch.clientY - dragStart.y;
+            currentRotation.y = rotationStart.y + deltaX * 0.5;
+            currentRotation.x = rotationStart.x + deltaY * 0.3;
+            currentRotation.x = Math.max(-30, Math.min(30, currentRotation.x));
+            updatePanoramaTransform();
+        });
+        
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+        
+        // Колесо миші для зума
+        panoramaViewer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? -0.1 : 0.1;
+            currentZoom = Math.max(0.5, Math.min(2, currentZoom + delta));
+            updatePanoramaTransform();
+        });
+        
+        // Кнопки контролю
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+            currentZoom = Math.min(2, currentZoom + 0.1);
+            updatePanoramaTransform();
+        });
+        
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+            currentZoom = Math.max(0.5, currentZoom - 0.1);
+            updatePanoramaTransform();
+        });
+        
+        document.getElementById('resetViewBtn').addEventListener('click', () => {
+            currentZoom = 1;
+            currentRotation = { x: 0, y: 0 };
+            updatePanoramaTransform();
+        });
+        
+        // Повноекранний режим
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        fullscreenBtn.addEventListener('click', () => {
+            const container = document.querySelector('.main-panorama');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen();
+                fullscreenBtn.textContent = '✕ Вийти';
+            } else {
+                document.exitFullscreen();
+                fullscreenBtn.textContent = '⛶ Повноекранний режим';
+            }
+        });
+        
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                fullscreenBtn.textContent = currentLang === 'ua' ? '✕ Вийти' : '✕ Exit';
+            } else {
+                fullscreenBtn.textContent = currentLang === 'ua' ? '⛶ Повноекранний режим' : '⛶ Fullscreen';
+            }
+        });
+        
+        // ========== МОВА ==========
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            renderLocations();
+            
+            // Оновити текст кнопки fullscreen
+            if (!document.fullscreenElement) {
+                fullscreenBtn.textContent = lang === 'ua' ? '⛶ Повноекранний режим' : '⛶ Fullscreen';
+            } else {
+                fullscreenBtn.textContent = lang === 'ua' ? '✕ Вийти' : '✕ Exit';
+            }
+        }
+        
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+        
+        // Ініціалізація
+        panoramaViewer.style.cursor = 'grab';
+        renderLocations();
+        loadLocation(locations[0]);
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

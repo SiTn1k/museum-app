@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Часті запитання — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1000px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Категорії FAQ */
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: var(--color-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Акордеон FAQ */
+        .faq-container {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .faq-question-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            border-top-color: var(--color-border);
+        }
+
+        .faq-answer-content {
+            padding: 20px 24px;
+            color: var(--color-muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .faq-answer-content a {
+            color: var(--color-ukraine-yellow);
+            text-decoration: none;
+        }
+
+        .faq-answer-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Ще питання */
+        .more-questions {
+            background: linear-gradient(135deg, rgba(0, 87, 183, 0.1), rgba(0, 87, 183, 0.05));
+            border: 1px solid rgba(0, 87, 183, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .more-questions h3 {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 12px;
+        }
+
+        .more-questions p {
+            color: var(--color-muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--color-ukraine-yellow);
+            border-radius: 40px;
+            padding: 10px 24px;
+            color: var(--color-ukraine-yellow);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .faq-question { font-size: 14px; padding: 16px 20px; }
+            .faq-answer-content { padding: 16px 20px; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="FAQ" data-ua="FAQ">FAQ</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Frequently Asked" data-ua="Часті">Часті</span><br>
+                <span class="hero-title-gradient" data-en="Questions" data-ua="запитання">запитання</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Find answers to the most common questions about our virtual museum" data-ua="Знайдіть відповіді на найпоширеніші запитання про наш віртуальний музей">
+                Знайдіть відповіді на найпоширеніші запитання про наш віртуальний музей
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Категорії -->
+        <div class="faq-categories" id="faqCategories">
+            <button class="category-btn active" data-category="all" data-en="All" data-ua="Всі">Всі</button>
+            <button class="category-btn" data-category="general" data-en="General" data-ua="Загальні">Загальні</button>
+            <button class="category-btn" data-category="technical" data-en="Technical" data-ua="Технічні">Технічні</button>
+            <button class="category-btn" data-category="content" data-en="Content" data-ua="Контент">Контент</button>
+            <button class="category-btn" data-category="partnership" data-en="Partnership" data-ua="Партнерство">Партнерство</button>
+        </div>
+
+        <!-- FAQ контейнер -->
+        <div class="faq-container" id="faqContainer"></div>
+
+        <!-- Ще питання -->
+        <div class="more-questions">
+            <h3 data-en="Still have questions?" data-ua="Залишились питання?">Залишились питання?</h3>
+            <p data-en="Contact us directly and we'll get back to you as soon as possible" data-ua="Зв'яжіться з нами безпосередньо, і ми відповімо вам якомога швидше">
+                Зв'яжіться з нами безпосередньо, і ми відповімо вам якомога швидше
+            </p>
+            <a href="/contact.html" class="contact-link">
+                <span>📧</span>
+                <span data-en="Contact Us" data-ua="Зв'язатися з нами">Зв'язатися з нами</span>
+                <span>→</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum Experience" data-ua="© 2025 Україна Крізь Час — Досвід Віртуального Музею">
+            © 2025 Україна Крізь Час — Досвід Віртуального Музею
+        </p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ FAQ ==========
+        const faqData = [
+            // Загальні
+            {
+                id: 1,
+                category: "general",
+                questionUA: "Що таке «Україна Крізь Час»?",
+                questionEN: "What is 'Ukraine Through Time'?",
+                answerUA: "«Україна Крізь Час» — це віртуальний музейний проєкт, створений для збереження, популяризації та прославлення багатої культурної спадщини України. Ми пропонуємо інтерактивні експозиції, віртуальні тури, освітні матеріали та багато іншого.",
+                answerEN: "Ukraine Through Time is a virtual museum project created to preserve, promote, and celebrate Ukraine's rich cultural heritage. We offer interactive exhibitions, virtual tours, educational materials, and much more."
+            },
+            {
+                id: 2,
+                category: "general",
+                questionUA: "Чи безкоштовний доступ до музею?",
+                questionEN: "Is access to the museum free?",
+                answerUA: "Так, доступ до всіх матеріалів та експозицій віртуального музею є повністю безкоштовним. Наша місія — зробити українську культуру доступною для кожного.",
+                answerEN: "Yes, access to all materials and exhibitions of the virtual museum is completely free. Our mission is to make Ukrainian culture accessible to everyone."
+            },
+            {
+                id: 3,
+                category: "general",
+                questionUA: "Як часто оновлюється контент?",
+                questionEN: "How often is the content updated?",
+                answerUA: "Ми регулярно додаємо нові матеріали, експозиції та функції. Зазвичай оновлення відбуваються щомісяця. Слідкуйте за нашими новинами, щоб не пропустити новинки!",
+                answerEN: "We regularly add new materials, exhibitions, and features. Updates usually happen monthly. Follow our news to not miss new items!"
+            },
+            // Технічні
+            {
+                id: 4,
+                category: "technical",
+                questionUA: "Які пристрої підтримуються?",
+                questionEN: "Which devices are supported?",
+                answerUA: "Наш сайт оптимізований для роботи на всіх сучасних пристроях: комп'ютерах, планшетах та смартфонах. Для перегляду 360° турів рекомендуємо використовувати комп'ютер або сучасний смартфон.",
+                answerEN: "Our website is optimized for all modern devices: computers, tablets, and smartphones. For viewing 360° tours, we recommend using a computer or a modern smartphone."
+            },
+            {
+                id: 5,
+                category: "technical",
+                questionUA: "Чи потрібно встановлювати додаткове ПЗ?",
+                questionEN: "Do I need to install additional software?",
+                answerUA: "Ні, для перегляду контенту не потрібно встановлювати жодне додаткове програмне забезпечення. Все працює безпосередньо у вашому браузері.",
+                answerEN: "No, you don't need to install any additional software to view the content. Everything works directly in your browser."
+            },
+            {
+                id: 6,
+                category: "technical",
+                questionUA: "Не працює 360° тур. Що робити?",
+                questionEN: "The 360° tour is not working. What should I do?",
+                answerUA: "Переконайтеся, що ви використовуєте актуальну версію браузера (Chrome, Firefox, Safari, Edge). Спробуйте очистити кеш або перезавантажити сторінку. Якщо проблема залишається, зв'яжіться з нами через форму на сторінці «Контакти».",
+                answerEN: "Make sure you are using an up-to-date browser (Chrome, Firefox, Safari, Edge). Try clearing your cache or reloading the page. If the problem persists, contact us via the form on the 'Contact' page."
+            },
+            // Контент
+            {
+                id: 7,
+                category: "content",
+                questionUA: "Звідки беруться матеріали для експозицій?",
+                questionEN: "Where do the materials for the exhibitions come from?",
+                answerUA: "Матеріали надходять з відкритих джерел, музейних колекцій, архівів, а також надаються нашими партнерами. Ми ретельно перевіряємо достовірність інформації та дотримуємося авторських прав.",
+                answerEN: "Materials come from open sources, museum collections, archives, and are provided by our partners. We carefully verify the accuracy of information and respect copyrights."
+            },
+            {
+                id: 8,
+                category: "content",
+                questionUA: "Чи можна використовувати матеріали сайту для навчання?",
+                questionEN: "Can I use the site's materials for teaching?",
+                answerUA: "Так! Всі освітні матеріали (плани уроків, робочі аркуші, презентації) можна безкоштовно використовувати в навчальних цілях. Ми навіть заохочуємо це!",
+                answerEN: "Yes! All educational materials (lesson plans, worksheets, presentations) can be freely used for educational purposes. We even encourage it!"
+            },
+            {
+                id: 9,
+                category: "content",
+                questionUA: "Чи є у вас матеріали для дітей?",
+                questionEN: "Do you have materials for children?",
+                answerUA: "Так, у розділі «Освітні матеріали» ви знайдете спеціальні робочі аркуші, вікторини та інтерактивні завдання для дітей різного віку.",
+                answerEN: "Yes, in the 'Educational Materials' section you will find special worksheets, quizzes, and interactive tasks for children of different ages."
+            },
+            // Партнерство
+            {
+                id: 10,
+                category: "partnership",
+                questionUA: "Як стати партнером проєкту?",
+                questionEN: "How to become a project partner?",
+                answerUA: "Ми завжди відкриті до співпраці з музеями, освітніми установами, культурними організаціями та IT-компаніями. Зв'яжіться з нами через сторінку «Контакти» і оберіть тему «Партнерство».",
+                answerEN: "We are always open to cooperation with museums, educational institutions, cultural organizations, and IT companies. Contact us via the 'Contact' page and select 'Partnership' as the subject."
+            },
+            {
+                id: 11,
+                category: "partnership",
+                questionUA: "Чи можна підтримати проєкт фінансово?",
+                questionEN: "Can I financially support the project?",
+                answerUA: "Так, ми приймаємо пожертви для розвитку проєкту. Детальну інформацію ви знайдете на сторінці «Підтримати» (незабаром).",
+                answerEN: "Yes, we accept donations for the development of the project. Detailed information can be found on the 'Support' page (coming soon)."
+            },
+            {
+                id: 12,
+                category: "partnership",
+                questionUA: "Чи можу я запропонувати свою ідею для експозиції?",
+                questionEN: "Can I suggest my idea for an exhibition?",
+                answerUA: "Абсолютно! Ми завжди раді новим ідеям. Напишіть нам через форму на сторінці «Контакти», і ми обов'язково розглянемо вашу пропозицію.",
+                answerEN: "Absolutely! We are always open to new ideas. Write to us via the form on the 'Contact' page, and we will definitely consider your suggestion."
+            }
+        ];
+
+        // ========== ЗМІННІ ==========
+        let currentLang = "ua";
+        let currentCategory = "all";
+
+        function renderFaq() {
+            const container = document.getElementById('faqContainer');
+            const filtered = faqData.filter(item => currentCategory === "all" || item.category === currentCategory);
+            
+            container.innerHTML = filtered.map((item, index) => {
+                const question = currentLang === "ua" ? item.questionUA : item.questionEN;
+                const answer = currentLang === "ua" ? item.answerUA : item.answerEN;
+                return `
+                    <div class="faq-item" data-id="${item.id}">
+                        <div class="faq-question">
+                            <span>${question}</span>
+                            <span class="faq-question-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">${answer}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Додаємо обробники для акордеону
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Закриваємо всі інші
+                    document.querySelectorAll('.faq-item').forEach(other => {
+                        if (other !== item && other.classList.contains('active')) {
+                            other.classList.remove('active');
+                        }
+                    });
+                    item.classList.toggle('active');
+                });
+            });
+        }
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const text = btn.getAttribute(`data-${lang}`);
+                if (text && btn.getAttribute('data-category') !== 'all') btn.innerText = text;
+            });
+            
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            renderFaq();
+        }
+
+        // Події
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-category');
+                renderFaq();
+            });
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        // Ініціалізація
+        renderFaq();
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта сайту — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Сітка карти сайту */
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .sitemap-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .sitemap-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-3px);
+        }
+
+        .sitemap-card h2 {
+            font-size: 20px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-ukraine-yellow);
+        }
+
+        .sitemap-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sitemap-list li {
+            margin-bottom: 12px;
+        }
+
+        .sitemap-list a {
+            color: var(--color-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sitemap-list a:hover {
+            color: var(--color-ukraine-yellow);
+            transform: translateX(5px);
+        }
+
+        .sitemap-list .sub-links {
+            margin-left: 24px;
+            margin-top: 8px;
+            list-style: none;
+        }
+
+        .sitemap-list .sub-links li {
+            margin-bottom: 8px;
+        }
+
+        .sitemap-list .sub-links a {
+            font-size: 12px;
+            color: var(--color-muted);
+            opacity: 0.8;
+        }
+
+        .sitemap-list .sub-links a:hover {
+            opacity: 1;
+            transform: translateX(3px);
+        }
+
+        /* XML Sitemap секція */
+        .xml-section {
+            background: rgba(0, 87, 183, 0.1);
+            border: 1px solid rgba(0, 87, 183, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .xml-section p {
+            color: var(--color-muted);
+            margin-bottom: 16px;
+        }
+
+        .xml-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--color-ukraine-yellow);
+            border-radius: 40px;
+            padding: 10px 24px;
+            color: var(--color-ukraine-yellow);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .xml-link:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .sitemap-grid { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Navigation" data-ua="Навігація">Навігація</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Site" data-ua="Карта">Карта</span><br>
+                <span class="hero-title-gradient" data-en="Map" data-ua="сайту">сайту</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Find your way around Ukraine Through Time — complete sitemap of all pages" data-ua="Орієнтуйтеся на сайті «Україна Крізь Час» — повна карта всіх сторінок">
+                Орієнтуйтеся на сайті «Україна Крізь Час» — повна карта всіх сторінок
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <div class="sitemap-grid">
+            <!-- Головна навігація -->
+            <div class="sitemap-card">
+                <h2 data-en="🏠 Main Navigation" data-ua="🏠 Головна навігація">🏠 Головна навігація</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/">🏠 <span data-en="Home" data-ua="Головна">Головна</span></a></li>
+                    <li><a href="/#era-kyivan-rus">📜 <span data-en="Kyivan Rus" data-ua="Київська Русь">Київська Русь</span></a></li>
+                    <li><a href="/#era-cossack">⚔️ <span data-en="Cossack Era" data-ua="Козацька Доба">Козацька Доба</span></a></li>
+                    <li><a href="/#era-xx-century">📖 <span data-en="XX Century" data-ua="XX Сторіччя">XX Сторіччя</span></a></li>
+                    <li><a href="/#era-modern">🏙️ <span data-en="Modern Ukraine" data-ua="Сучасна Україна">Сучасна Україна</span></a></li>
+                    <li><a href="/#era-futuristic">🚀 <span data-en="Future Vision" data-ua="Майбутнє">Майбутнє</span></a></li>
+                    <li><a href="/#timeline-section">⏳ <span data-en="Timeline" data-ua="Хронологія">Хронологія</span></a></li>
+                    <li><a href="/#gallery-section">🖼️ <span data-en="Gallery" data-ua="Галерея">Галерея</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Освітній розділ -->
+            <div class="sitemap-card">
+                <h2 data-en="📚 Education" data-ua="📚 Освіта">📚 Освіта</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/education.html">📖 <span data-en="Educational Materials" data-ua="Освітні матеріали">Освітні матеріали</span></a>
+                        <ul class="sub-links">
+                            <li><a href="/education.html#category-lesson">📋 <span data-en="Lesson Plans" data-ua="Плани уроків">Плани уроків</span></a></li>
+                            <li><a href="/education.html#category-worksheet">📝 <span data-en="Worksheets" data-ua="Робочі аркуші">Робочі аркуші</span></a></li>
+                            <li><a href="/education.html#category-presentation">🎨 <span data-en="Presentations" data-ua="Презентації">Презентації</span></a></li>
+                            <li><a href="/education.html#category-poster">🖼️ <span data-en="Posters" data-ua="Плакати">Плакати</span></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Кулінарія -->
+            <div class="sitemap-card">
+                <h2 data-en="🍲 Culinary Heritage" data-ua="🍲 Кулінарна спадщина">🍲 Кулінарна спадщина</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/recipe-page2.html">🍽️ <span data-en="All Recipes" data-ua="Всі рецепти">Всі рецепти</span></a>
+                        <ul class="sub-links">
+                            <li><a href="/recipe-page2.html#kyivan-rus">🏛️ <span data-en="Kyivan Rus Cuisine" data-ua="Кухня Київської Русі">Кухня Київської Русі</span></a></li>
+                            <li><a href="/recipe-page2.html#cossack">⚔️ <span data-en="Cossack Cuisine" data-ua="Козацька кухня">Козацька кухня</span></a></li>
+                            <li><a href="/recipe-page2.html#modern">🏙️ <span data-en="Modern Cuisine" data-ua="Сучасна кухня">Сучасна кухня</span></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Інтерактив -->
+            <div class="sitemap-card">
+                <h2 data-en="🎮 Interactive" data-ua="🎮 Інтерактив">🎮 Інтерактив</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/virtual-tour.html">🌍 <span data-en="360° Virtual Tour" data-ua="360° Віртуальний тур">360° Віртуальний тур</span></a></li>
+                    <li><a href="/timeline-detail0.1.html">📅 <span data-en="Timeline Explorer" data-ua="Детальна хронологія">Детальна хронологія</span></a></li>
+                    <li><a href="/gallery-page.html">🖼️ <span data-en="Photo Gallery" data-ua="Фотогалерея">Фотогалерея</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Новини -->
+            <div class="sitemap-card">
+                <h2 data-en="📰 News" data-ua="📰 Новини">📰 Новини</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/news.html">📰 <span data-en="All News" data-ua="Всі новини">Всі новини</span></a>
+                        <ul class="sub-links">
+                            <li><a href="/news.html#category-announcement">📢 <span data-en="Announcements" data-ua="Анонси">Анонси</span></a></li>
+                            <li><a href="/news.html#category-event">🎪 <span data-en="Events" data-ua="Події">Події</span></a></li>
+                            <li><a href="/news.html#category-update">🔄 <span data-en="Updates" data-ua="Оновлення">Оновлення</span></a></li>
+                            <li><a href="/news.html#category-article">📖 <span data-en="Articles" data-ua="Статті">Статті</span></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Інформація -->
+            <div class="sitemap-card">
+                <h2 data-en="ℹ️ Information" data-ua="ℹ️ Інформація">ℹ️ Інформація</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/about.html">📖 <span data-en="About Us" data-ua="Про музей">Про музей</span></a></li>
+                    <li><a href="/contact.html">📧 <span data-en="Contact" data-ua="Контакти">Контакти</span></a></li>
+                    <li><a href="/faq.html">❓ <span data-en="FAQ" data-ua="Часті запитання">Часті запитання</span></a></li>
+                    <li><a href="/donate.html">💛 <span data-en="Support" data-ua="Підтримати">Підтримати</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Юридичне -->
+            <div class="sitemap-card">
+                <h2 data-en="⚖️ Legal" data-ua="⚖️ Юридична інформація">⚖️ Юридична інформація</h2>
+                <ul class="sitemap-list">
+                    <li><a href="/privacy.html">🔒 <span data-en="Privacy Policy" data-ua="Політика конфіденційності">Політика конфіденційності</span></a></li>
+                    <li><a href="/terms.html">📜 <span data-en="Terms of Use" data-ua="Умови використання">Умови використання</span></a></li>
+                    <li><a href="/sitemap.html">🗺️ <span data-en="Sitemap" data-ua="Карта сайту">Карта сайту</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- XML Sitemap -->
+        <div class="xml-section">
+            <p data-en="📡 For search engines — XML Sitemap" data-ua="📡 Для пошукових систем — XML Sitemap">📡 Для пошукових систем — XML Sitemap</p>
+            <a href="/sitemap.xml" class="xml-link">
+                <span>🗺️</span>
+                <span data-en="View XML Sitemap" data-ua="Переглянути XML Sitemap">Переглянути XML Sitemap</span>
+                <span>→</span>
+            </a>
+        </div>
+
+        <!-- Статистика сторінок -->
+        <div style="margin-top: 40px; text-align: center; color: var(--color-muted); font-size: 13px;">
+            <p data-en="Total pages: 15+ — All content is available in both Ukrainian and English" data-ua="Всього сторінок: 15+ — Весь контент доступний українською та англійською мовами">
+                Всього сторінок: 15+ — Весь контент доступний українською та англійською мовами
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Sitemap" data-ua="© 2025 Україна Крізь Час — Карта сайту">
+            © 2025 Україна Крізь Час — Карта сайту
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

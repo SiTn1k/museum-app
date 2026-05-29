@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулінарна спадщина — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+            font-family: var(--font-serif);
+        }
+
+        .hero p {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 24px;
+            color: var(--color-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Сітка рецептів */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .recipe-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.05);
+        }
+
+        .recipe-info {
+            padding: 20px;
+        }
+
+        .recipe-era {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .recipe-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: var(--font-serif);
+        }
+
+        .recipe-desc {
+            font-size: 13px;
+            color: var(--color-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .recipe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            color: var(--color-muted);
+        }
+
+        /* Модальне вікно з рецептом */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 16px 16px 0 0;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 32px;
+            padding-top: 0;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        .modal-era {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin: 20px 0 8px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 16px;
+        }
+
+        .modal-section {
+            margin: 24px 0;
+        }
+
+        .modal-section h3 {
+            color: var(--color-ukraine-yellow);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-family: var(--font-serif);
+        }
+
+        .ingredients-list, .steps-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ingredients-list li, .steps-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .ingredients-list li:before {
+            content: "🍽️";
+            color: var(--color-ukraine-yellow);
+        }
+
+        .steps-list li:before {
+            content: "🍳";
+            color: var(--color-ukraine-yellow);
+        }
+
+        .steps-list li {
+            counter-increment: step;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--color-border);
+            margin-top: 60px;
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .recipes-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 20px; }
+            .modal-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1>Україна Крізь Час</h1>
+                    <p>Кулінарна Спадщина</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="history.back()">
+                <span>←</span> Назад до музею
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>🍲 Кулінарна спадщина України</h1>
+            <p>Традиційні страви, які готували наші предки — від Київської Русі до сучасності</p>
+        </div>
+
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-era="all">Всі страви</button>
+            <button class="filter-btn" data-era="kyivan-rus">Київська Русь</button>
+            <button class="filter-btn" data-era="cossack">Козацька Доба</button>
+            <button class="filter-btn" data-era="modern">Сучасна Україна</button>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid">
+            <!-- Рецепти будуть додані через JavaScript -->
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Україна Крізь Час — Кулінарна спадщина України</p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ ПРО СТРАВИ ==========
+        // ПОКЛАДІТЬ ВАШІ ФОТО В ПАПКУ /images/recipes/
+        
+        const recipesData = [
+            // ========== КИЇВСЬКА РУСЬ ==========
+            {
+                id: "kasha",
+                era: "kyivan-rus",
+                eraName: "Київська Русь",
+                title: "Гречана каша з грибами",
+                shortDesc: "Традиційна пісна страва, яку готували в кожній хаті",
+                image: "/images/recipes/kasha.jpg",
+                tags: ["Основна страва", "Пісна", "Давня"],
+                ingredients: [
+                    "Гречана крупа — 200 г",
+                    "Сушені гриби — 50 г",
+                    "Цибуля — 1 шт",
+                    "Часник — 2 зубчики",
+                    "Рослинна олія — 2 ст.л",
+                    "Сіль, перець — за смаком",
+                    "Зелень кропу — для подачі"
+                ],
+                steps: [
+                    "Гриби замочити в теплій воді на 2 години",
+                    "Гречану крупу перебрати, промити і підсушити на сухій сковороді 3-5 хвилин",
+                    "Гриби відварити в тій же воді 30 хвилин, воду не виливати",
+                    "У каструлю викласти гречку, залити грибним бульйоном (співвідношення 1:2), варити 20 хвилин",
+                    "Цибулю та часник дрібно нарізати, обсмажити на олії до золотавого кольору",
+                    "Додати до цибулі варені гриби, обсмажити 5 хвилин",
+                    "Змішати кашу з грибами, посолити, поперчити",
+                    "Подавати гарячою, посипавши зеленню кропу"
+                ]
+            },
+            {
+                id: "medovukha",
+                era: "kyivan-rus",
+                eraName: "Київська Русь",
+                title: "Медовуха",
+                shortDesc: "Хмільний медовий напій, яким славилася Київська Русь",
+                image: "/images/recipes/medovukha.jpg",
+                tags: ["Напій", "Традиційний", "Святковий"],
+                ingredients: [
+                    "Мед — 500 г",
+                    "Вода — 2 л",
+                    "Дріжджі — 10 г",
+                    "Хміль — 10 г",
+                    "Імбир — 10 г",
+                    "Кориця — паличка"
+                ],
+                steps: [
+                    "Мед розчинити у воді, довести до кипіння",
+                    "Зняти піну, додати хміль та спеції",
+                    "Варити на повільному вогні 1 годину",
+                    "Охолодити до 40°C, додати дріжджі",
+                    "Залишити блукати на 5-7 днів",
+                    "Розлити в пляшки, залишити на 2-3 тижні для дозрівання",
+                    "Подавати охолодженим до святкових страв"
+                ]
+            },
+            {
+                id: "uzvar",
+                era: "kyivan-rus",
+                eraName: "Київська Русь",
+                title: "Узвар",
+                shortDesc: "Компот із сухофруктів — один з найдавніших напоїв Русі",
+                image: "/images/recipes/uzvar.jpg",
+                tags: ["Напій", "Пісний", "Різдвяний"],
+                ingredients: [
+                    "Сушені яблука — 100 г",
+                    "Сушені груші — 100 г",
+                    "Чорнослив — 50 г",
+                    "Родзинки — 50 г",
+                    "Мед — 3 ст.л",
+                    "Вода — 3 л",
+                    "Кориця — за смаком"
+                ],
+                steps: [
+                    "Сухофрукти промити, залити холодною водою",
+                    "Довести до кипіння, варити 15-20 хвилин",
+                    "Додати мед та корицю за смаком",
+                    "Зняти з вогню, накрити кришкою",
+                    "Настоювати 4-6 годин",
+                    "Подавати охолодженим або теплим"
+                ]
+            },
+
+            // ========== КОЗАЦЬКА ДОБА ==========
+            {
+                id: "kulish",
+                era: "cossack",
+                eraName: "Козацька Доба",
+                title: "Козацький куліш",
+                shortDesc: "Польова каша, яку готували козаки в походах",
+                image: "/images/recipes/kulish.jpg",
+                tags: ["Основна страва", "Польова кухня", "Козацька"],
+                ingredients: [
+                    "Пшоно — 200 г",
+                    "Сало — 100 г",
+                    "Цибуля — 2 шт",
+                    "Картопля — 3 шт",
+                    "Часник — 3 зубчики",
+                    "Сіль, перець — за смаком",
+                    "Зелень петрушки та кропу"
+                ],
+                steps: [
+                    "Пшоно перебрати, промити гарячою водою",
+                    "Картоплю очистити, нарізати кубиками",
+                    "У казані розігріти шматочки сала",
+                    "Додати дрібно нарізану цибулю, обсмажити",
+                    "Залити водою (2 л), довести до кипіння",
+                    "Додати пшоно та картоплю, варити 20 хвилин",
+                    "Посолити, поперчити, додати часник",
+                    "Зняти з вогню, дати настоятися 10 хвилин",
+                    "Подавати з зеленню та шкварками"
+                ]
+            },
+            {
+                id: "dumplings",
+                era: "cossack",
+                eraName: "Козацька Доба",
+                title: "Вареники з вишнями",
+                shortDesc: "Солодкі вареники — улюблена страва козаків на свята",
+                image: "/images/recipes/dumplings.jpg",
+                tags: ["Десерт", "Святковий", "Традиційний"],
+                ingredients: [
+                    "Борошно — 500 г",
+                    "Яйце — 1 шт",
+                    "Вода — 200 мл",
+                    "Сіль — 1 ч.л",
+                    "Вишні — 400 г (без кісточок)",
+                    "Цукор — 100 г",
+                    "Сметана — для подачі"
+                ],
+                steps: [
+                    "Замісити тісто з борошна, яйця, води та солі",
+                    "Розкачати тісто, вирізати кружечки",
+                    "На середину кожного кружечка покласти 2-3 вишні, посипати цукром",
+                    "Защипати краї вареників",
+                    "Варити в підсоленій воді 3-5 хвилин після спливання",
+                    "Подавати гарячими зі сметаною"
+                ]
+            },
+            {
+                id: "salo",
+                era: "cossack",
+                eraName: "Козацька Доба",
+                title: "Сало по-козацьки",
+                shortDesc: "Головна страва козацького столу, засолене з часником та перцем",
+                image: "/images/recipes/salo.jpg",
+                tags: ["Закуска", "Козацька", "Традиційна"],
+                ingredients: [
+                    "Сало — 1 кг",
+                    "Сіль — 200 г",
+                    "Часник — 1 головка",
+                    "Чорний перець горошком — 1 ст.л",
+                    "Лавровий лист — 3 шт",
+                    "Паприка — за смаком"
+                ],
+                steps: [
+                    "Сало нарізати брусками (не дрібно)",
+                    "Часник подрібнити, змішати з сіллю та спеціями",
+                    "Натерти сало отриманою сумішшю",
+                    "Викласти в емальовану миску, перекладаючи лавровим листом",
+                    "Накрити кришкою, поставити в холодильник на 5-7 днів",
+                    "Перед подачею очистити від зайвої солі",
+                    "Подавати з житнім хлібом та зеленим луком"
+                ]
+            },
+
+            // ========== СУЧАСНА УКРАЇНА ==========
+            {
+                id: "borscht",
+                era: "modern",
+                eraName: "Сучасна Україна",
+                title: "Червоний борщ",
+                shortDesc: "Візитівка української кухні, внесена до списку ЮНЕСКО",
+                image: "/images/recipes/borscht.jpg",
+                tags: ["Основна страва", "ЮНЕСКО", "Символ України"],
+                ingredients: [
+                    "Яловичина — 500 г",
+                    "Буряк — 2 шт",
+                    "Капуста — 300 г",
+                    "Картопля — 4 шт",
+                    "Морква — 1 шт",
+                    "Цибуля — 2 шт",
+                    "Томатна паста — 2 ст.л",
+                    "Часник — 3 зубчики",
+                    "Сало — 50 г",
+                    "Сіль, перець, лавровий лист",
+                    "Сметана та зелень — для подачі"
+                ],
+                steps: [
+                    "Зварити бульйон з яловичини (2 години)",
+                    "Буряк натерти, тушкувати з оцтом 15 хвилин",
+                    "Цибулю та моркву дрібно нарізати, обсмажити з томатною пастою",
+                    "У бульйон додати нарізану капусту, варити 10 хвилин",
+                    "Додати картоплю, варити ще 10 хвилин",
+                    "Додати засмажку та тушкований буряк, варити 5 хвилин",
+                    "Часник натерти з салом, додати в борщ",
+                    "Посолити, поперчити, додати лавровий лист",
+                    "Дати настоятися 30 хвилин",
+                    "Подавати зі сметаною, зеленню та пампушками"
+                ]
+            },
+            {
+    id: "plyatsok",
+    era: "modern",
+    eraName: "Сучасна Україна",
+    title: "Пляцок",
+    shortDesc: "Традиційна багатошарова випічка західноукраїнської (галицької) кухні. Прямокутний пиріг, що поєднує декілька видів коржів, креми та різноманітні начинки (мак, горіхи, вишні).",
+    image: "/images/recipes/plyatsok.jpg",
+    tags: ["Випічка", "Традиційний", "Святковий", "Західна Україна"],
+    ingredients: [
+        "=== ДЛЯ ПІСОЧНИХ КОРЖІВ ===",
+        "Борошно — 350-400 г",
+        "Масло вершкове (холодне) — 200 г",
+        "Жовтки — 4 шт",
+        "Цукор — 100 г",
+        "Розпушувач тіста — 1,5 ч.л",
+        "",
+        "=== ДЛЯ НАЧИНКИ ТА БЕЗЕ ===",
+        "Вишня (без кісточки) — 400 г",
+        "Білки — 4 шт",
+        "Цукор — 200 г",
+        "Крохмаль кукурудзяний — 2 ст.л",
+        "Мигдалеві пластівці — 50-70 г",
+        "",
+        "=== ДЛЯ КРЕМУ ===",
+        "Молоко — 400 мл",
+        "Жовтки — 2 шт",
+        "Цукор — 3 ст.л",
+        "Борошно або крохмаль — 2 ст.л",
+        "Масло вершкове — 200 г",
+        "Ванільний цукор — 10 г"
+    ],
+    steps: [
+        "=== ПРИГОТУВАННЯ ПІСОЧНИХ КОРЖІВ ===",
+        "Холодне масло натерти на тертці або порубати ножем з борошном до стану крихти",
+        "Додати жовтки, цукор та розпушувач, швидко замісити тісто",
+        "Розділити тісто на 2 рівні частини, загорнути в плівку і поставити в холодильник на 30 хвилин",
+        "Кожну частину розкачати у прямокутний пласт за розміром форми (близько 30×20 см)",
+        "Виликати при 180°C до золотистого кольору (12-15 хвилин). Остудити",
+        "",
+        "=== ПРИГОТУВАННЯ НАЧИНКИ ТА БЕЗЕ ===",
+        "Вишню розморозити (якщо заморожена), злити зайвий сік",
+        "Змішати вишню з крохмалем",
+        "Білки збити з цукром до стійких піків (щоб безе тримало форму)",
+        "",
+        "=== ПРИГОТУВАННЯ КРЕМУ ===",
+        "У каструлі змішати жовтки, цукор, ванільний цукор та борошно",
+        "Влити молоко, перемішати до однорідності",
+        "Варити на повільному вогні, постійно помішуючи, до загустіння",
+        "Охолодити крем до кімнатної температури",
+        "Масло кімнатної температури збити до пишності, поступово додаючи охолоджену заварну основу",
+        "",
+        "=== ЗБИРАННЯ ПЛЯЦКА ===",
+        "На перший корж викласти половину крему, розрівняти",
+        "Викласти половину вишні, зверху — шар безе",
+        "Накрити другим коржем",
+        "Повторити шари: крем → вишня → безе",
+        "Верх прикрасити мигдалевими пластівцями",
+        "Поставити в холодильник на 3-4 години (краще на ніч) для просочування",
+        "",
+        "=== ПОДАЧА ===",
+        "Нарізати на порційні квадратні шматочки",
+        "Подавати охолодженим до кави або чаю"
+    ]
+}
+        ];
+
+        // Функції
+        let currentFilter = "all";
+
+        function renderRecipes() {
+            const grid = document.getElementById("recipesGrid");
+            const filtered = recipesData.filter(item => 
+                currentFilter === "all" || item.era === currentFilter
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; grid-column: 1/-1; padding: 60px; color: var(--color-muted);">
+                    Немає страв для цієї епохи. Додайте свої рецепти!
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((recipe, index) => `
+                <div class="recipe-card" data-id="${recipe.id}">
+                    <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img" onerror="this.src='https://placehold.co/600x400/1a1a1a/ffd700?text=No+Image'">
+                    <div class="recipe-info">
+                        <div class="recipe-era">${recipe.eraName}</div>
+                        <div class="recipe-title">${recipe.title}</div>
+                        <div class="recipe-desc">${recipe.shortDesc}</div>
+                        <div class="recipe-tags">
+                            ${recipe.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Додаємо обробники кліків
+            document.querySelectorAll(".recipe-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    const id = card.getAttribute("data-id");
+                    const recipe = recipesData.find(r => r.id === id);
+                    if (recipe) openModal(recipe);
+                });
+            });
+        }
+
+        function openModal(recipe) {
+            const modalBody = document.getElementById("modalBody");
+            modalBody.innerHTML = `
+                <img src="${recipe.image}" alt="${recipe.title}" class="modal-img" onerror="this.src='https://placehold.co/800x400/1a1a1a/ffd700?text=No+Image'">
+                <div class="modal-era">${recipe.eraName}</div>
+                <h2 class="modal-title">${recipe.title}</h2>
+                <p style="color: var(--color-muted); margin-bottom: 20px;">${recipe.shortDesc}</p>
+                
+                <div class="modal-section">
+                    <h3>📝 Інгредієнти</h3>
+                    <ul class="ingredients-list">
+                        ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join("")}
+                    </ul>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>👩‍🍳 Метод приготування</h3>
+                    <ul class="steps-list">
+                        ${recipe.steps.map(step => `<li>${step}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+            document.getElementById("modalOverlay").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            document.getElementById("modalOverlay").classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Події
+        document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+        document.getElementById("modalOverlay").addEventListener("click", (e) => {
+            if (e.target === document.getElementById("modalOverlay")) closeModal();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-era");
+                renderRecipes();
+            });
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && document.getElementById("modalOverlay").classList.contains("active")) closeModal();
+        });
+
+        // Запуск
+        renderRecipes();
+    </script>
+</body>
+</html>

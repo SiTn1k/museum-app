@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підтримати — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Секція впливу */
+        .impact-section {
+            background: linear-gradient(135deg, rgba(0, 87, 183, 0.1), rgba(0, 87, 183, 0.05));
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .impact-stat {
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-ukraine-yellow);
+            font-family: var(--font-serif);
+        }
+
+        .impact-label {
+            font-size: 12px;
+            color: var(--color-muted);
+        }
+
+        /* Картки сум */
+        .donation-amounts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .amount-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 60px;
+            padding: 14px 28px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .amount-btn:hover, .amount-btn.active {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Користувацька сума */
+        .custom-amount {
+            margin-bottom: 30px;
+        }
+
+        .custom-input {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--color-border);
+            border-radius: 60px;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .custom-input:focus {
+            outline: none;
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        /* Кнопка донату */
+        .donate-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 48px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 30px rgba(0, 87, 183, 0.5);
+        }
+
+        /* Секція використання коштів */
+        .use-section {
+            margin: 60px 0;
+        }
+
+        .use-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .use-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .use-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .use-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .use-card p {
+            color: var(--color-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Спонсори */
+        .sponsors-section {
+            margin: 60px 0;
+        }
+
+        .sponsors-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .sponsor-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-title { font-size: 36px; }
+            .impact-stats { grid-template-columns: repeat(2, 1fr); }
+            .donation-amounts { gap: 10px; }
+            .amount-btn { padding: 10px 20px; font-size: 14px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+            .use-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Support Us" data-ua="Підтримати">Підтримати</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Support the" data-ua="Підтримайте">Підтримайте</span><br>
+                <span class="hero-title-gradient" data-en="Virtual Museum" data-ua="Віртуальний музей">Віртуальний музей</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Your donation helps us preserve Ukrainian heritage and make it accessible to everyone" data-ua="Ваша пожертва допомагає нам зберігати українську спадщину та робити її доступною для кожного">
+                Ваша пожертва допомагає нам зберігати українську спадщину та робити її доступною для кожного
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Вплив -->
+        <div class="impact-section">
+            <h2 style="font-family: var(--font-serif); margin-bottom: 20px;" data-en="Our Impact So Far" data-ua="Наш вплив">Наш вплив</h2>
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="impact-number">500K+</div>
+                    <div class="impact-label" data-en="Visitors" data-ua="Відвідувачів">Відвідувачів</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">50+</div>
+                    <div class="impact-label" data-en="Exhibitions" data-ua="Експозицій">Експозицій</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">15+</div>
+                    <div class="impact-label" data-en="Partners" data-ua="Партнерів">Партнерів</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">100%</div>
+                    <div class="impact-label" data-en="Free Access" data-ua="Безкоштовний доступ">Безкоштовний доступ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Донат форма -->
+        <div style="background: var(--color-card-bg); border-radius: 32px; padding: 40px; text-align: center; margin-bottom: 60px;">
+            <h2 style="font-family: var(--font-serif); margin-bottom: 30px;" data-en="Choose an Amount" data-ua="Оберіть суму">Оберіть суму</h2>
+            
+            <div class="donation-amounts">
+                <button class="amount-btn" data-amount="10">10$</button>
+                <button class="amount-btn" data-amount="20">20$</button>
+                <button class="amount-btn" data-amount="50">50$</button>
+                <button class="amount-btn" data-amount="100">100$</button>
+                <button class="amount-btn" data-amount="500">500$</button>
+            </div>
+
+            <div class="custom-amount">
+                <input type="number" id="customAmount" class="custom-input" placeholder="₴ Інша сума" data-en-placeholder="₴ Other amount" data-ua-placeholder="₴ Інша сума">
+            </div>
+
+            <button class="donate-btn" id="donateBtn" data-en="Donate Now" data-ua="Підтримати зараз">Підтримати зараз</button>
+            
+            <p style="color: var(--color-muted); font-size: 12px;" data-en="Secure payment. All donations are used to develop the museum." data-ua="Безпечна оплата. Всі пожертви йдуть на розвиток музею.">
+                Безпечна оплата. Всі пожертви йдуть на розвиток музею.
+            </p>
+        </div>
+
+        <!-- Як використовуються кошти -->
+        <div class="use-section">
+            <h2 style="text-align: center; font-family: var(--font-serif);" data-en="How Your Donation Helps" data-ua="Як допомагають ваші пожертви">Як допомагають ваші пожертви</h2>
+            <div class="use-grid">
+                <div class="use-card">
+                    <div class="use-icon">🏛️</div>
+                    <h3 data-en="New Exhibitions" data-ua="Нові експозиції">Нові експозиції</h3>
+                    <p data-en="Creating immersive virtual exhibitions about Ukrainian history and culture" data-ua="Створення захопливих віртуальних експозицій про історію та культуру України">
+                        Створення захопливих віртуальних експозицій про історію та культуру України
+                    </p>
+                </div>
+                <div class="use-card">
+                    <div class="use-icon">📚</div>
+                    <h3 data-en="Educational Materials" data-ua="Освітні матеріали">Освітні матеріали</h3>
+                    <p data-en="Developing free resources for teachers and students" data-ua="Розробка безкоштовних ресурсів для вчителів та учнів">
+                        Розробка безкоштовних ресурсів для вчителів та учнів
+                    </p>
+                </div>
+                <div class="use-card">
+                    <div class="use-icon">🎨</div>
+                    <h3 data-en="Digitization" data-ua="Оцифрування">Оцифрування</h3>
+                    <p data-en="Preserving historical artifacts in high-quality 3D scans" data-ua="Збереження історичних артефактів у високоякісних 3D-сканах">
+                        Збереження історичних артефактів у високоякісних 3D-сканах
+                    </p>
+                </div>
+                <div class="use-card">
+                    <div class="use-icon">💻</div>
+                    <h3 data-en="Platform Development" data-ua="Розвиток платформи">Розвиток платформи</h3>
+                    <p data-en="Improving user experience and adding new features" data-ua="Покращення користувацького досвіду та додавання нових функцій">
+                        Покращення користувацького досвіду та додавання нових функцій
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Поточні спонсори -->
+        <div class="sponsors-section">
+            <h2 style="text-align: center; font-family: var(--font-serif); margin-bottom: 20px;" data-en="Our Supporters" data-ua="Наші прихильники">Наші прихильники</h2>
+            <div class="sponsors-grid">
+                <div class="sponsor-card">🏛️ Український культурний фонд</div>
+                <div class="sponsor-card">🌍 UNESCO Ukraine</div>
+                <div class="sponsor-card">💙💛 Ukrainian diaspora</div>
+                <div class="sponsor-card">🤝 Наші меценати</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Support Ukrainian Heritage" data-ua="© 2025 Україна Крізь Час — Підтримайте українську спадщину">
+            © 2025 Україна Крізь Час — Підтримайте українську спадщину
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+        let selectedAmount = null;
+
+        // Вибір суми
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedAmount = btn.getAttribute('data-amount');
+                document.getElementById('customAmount').value = '';
+            });
+        });
+
+        // Користувацька сума
+        const customInput = document.getElementById('customAmount');
+        customInput.addEventListener('input', () => {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+            selectedAmount = null;
+        });
+
+        // Кнопка донату
+        document.getElementById('donateBtn').addEventListener('click', () => {
+            let amount = selectedAmount;
+            if (!amount && customInput.value) {
+                amount = customInput.value;
+            }
+            if (!amount) {
+                alert(currentLang === "ua" ? "Будь ласка, оберіть або введіть суму пожертви" : "Please select or enter a donation amount");
+                return;
+            }
+            alert(currentLang === "ua" 
+                ? `🙏 Дякуємо за вашу підтримку!\n\nСума: ${amount}$\n\n(У реальному проєкті тут буде підключена платіжна система)` 
+                : `🙏 Thank you for your support!\n\nAmount: ${amount}$\n\n(In a real project, a payment system would be integrated here)`);
+        });
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            const placeholder = customInput.getAttribute(`data-${lang}-placeholder`);
+            if (placeholder) customInput.placeholder = placeholder;
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

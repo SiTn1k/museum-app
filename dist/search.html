@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пошук — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Пошукова форма */
+        .search-form {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 12px;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 60px;
+            padding: 6px 6px 6px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--color-ukraine-yellow);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 14px 0;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--color-muted);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Фільтри */
+        .search-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-chip {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: var(--color-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Результати */
+        .results-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .results-count {
+            color: var(--color-muted);
+            font-size: 14px;
+        }
+
+        .results-count strong {
+            color: var(--color-ukraine-yellow);
+        }
+
+        .sort-select {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Сітка результатів */
+        .results-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .result-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(5px);
+        }
+
+        .result-type {
+            display: inline-block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 8px;
+        }
+
+        .result-url {
+            font-size: 12px;
+            color: var(--color-muted);
+            margin-bottom: 12px;
+        }
+
+        .result-excerpt {
+            font-size: 13px;
+            color: var(--color-muted);
+            line-height: 1.6;
+        }
+
+        .result-excerpt mark {
+            background: rgba(255, 215, 0, 0.3);
+            color: var(--color-ukraine-yellow);
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+
+        /* Пагінація */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            color: var(--color-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Нічого не знайдено */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: var(--color-card-bg);
+            border-radius: 24px;
+        }
+
+        .no-results-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .no-results p {
+            color: var(--color-muted);
+            margin-bottom: 24px;
+        }
+
+        .suggestions-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .suggestion-tag {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .search-container { padding-left: 16px; }
+            .search-btn { padding: 10px 20px; }
+            .results-header { flex-direction: column; align-items: flex-start; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Search" data-ua="Пошук">Пошук</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Search the" data-ua="Пошук по">Пошук по</span><br>
+                <span class="hero-title-gradient" data-en="Museum" data-ua="музею">музею</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Find historical events, artifacts, recipes, and educational materials" data-ua="Знайдіть історичні події, артефакти, рецепти та освітні матеріали">
+                Знайдіть історичні події, артефакти, рецепти та освітні матеріали
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Форма пошуку -->
+        <div class="search-form">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Пошук..." data-en-placeholder="🔍 Search..." data-ua-placeholder="🔍 Пошук...">
+                <button id="searchButton" class="search-btn" data-en="Search" data-ua="Шукати">Шукати</button>
+            </div>
+        </div>
+
+        <!-- Фільтри -->
+        <div class="search-filters" id="filterContainer">
+            <button class="filter-chip active" data-filter="all" data-en="All" data-ua="Всі">Всі</button>
+            <button class="filter-chip" data-filter="era" data-en="Eras" data-ua="Епохи">Епохи</button>
+            <button class="filter-chip" data-filter="artifact" data-en="Artifacts" data-ua="Артефакти">Артефакти</button>
+            <button class="filter-chip" data-filter="recipe" data-en="Recipes" data-ua="Рецепти">Рецепти</button>
+            <button class="filter-chip" data-filter="education" data-en="Education" data-ua="Освіта">Освіта</button>
+            <button class="filter-chip" data-filter="news" data-en="News" data-ua="Новини">Новини</button>
+        </div>
+
+        <!-- Результати -->
+        <div id="resultsContainer"></div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Search" data-ua="© 2025 Україна Крізь Час — Пошук">
+            © 2025 Україна Крізь Час — Пошук
+        </p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ ДЛЯ ПОШУКУ ==========
+        const searchData = [
+            // Епохи
+            { type: "era", id: "kyivan-rus", titleUA: "Київська Русь", titleEN: "Kyivan Rus", descUA: "Перша золота доба української державності", descEN: "The first golden age of Ukrainian statehood", url: "/#era-kyivan-rus", tags: ["rus", "київська", "volodymyr", "yaroslav"] },
+            { type: "era", id: "cossack", titleUA: "Козацька доба", titleEN: "Cossack Era", descUA: "Дух свободи та козацької демократії", descEN: "Spirit of freedom and Cossack democracy", url: "/#era-cossack", tags: ["cossack", "козак", "sich", "мазепа", "хмельницький"] },
+            { type: "era", id: "modern", titleUA: "Сучасна Україна", titleEN: "Modern Ukraine", descUA: "Незалежна та незламна Україна", descEN: "Independent and invincible Ukraine", url: "/#era-modern", tags: ["modern", "сучасна", "independent", "майдан"] },
+            // Артефакти
+            { type: "artifact", id: "sophia", titleUA: "Собор Святої Софії", titleEN: "St. Sophia Cathedral", descUA: "Головний храм Київської Русі, пам'ятка ЮНЕСКО", descEN: "Main church of Kyivan Rus, UNESCO heritage", url: "/gallery-page.html", tags: ["sophia", "софія", "cathedral", "собор", "yaroslav"] },
+            { type: "artifact", id: "vyshyvanka", titleUA: "Вишиванка", titleEN: "Vyshyvanka", descUA: "Традиційна українська вишита сорочка", descEN: "Traditional Ukrainian embroidered shirt", url: "/gallery-page.html", tags: ["vyshyvanka", "вишиванка", "embroidery", "вишивка"] },
+            { type: "artifact", id: "bandura", titleUA: "Бандура", titleEN: "Bandura", descUA: "Український народний інструмент", descEN: "Ukrainian folk instrument", url: "/gallery-page.html", tags: ["bandura", "бандура", "music", "кобзар"] },
+            // Рецепти
+            { type: "recipe", id: "borscht", titleUA: "Борщ", titleEN: "Borscht", descUA: "Червоний борщ — візитівка української кухні, внесена до ЮНЕСКО", descEN: "Red borscht — the hallmark of Ukrainian cuisine, UNESCO listed", url: "/recipe-page2.html", tags: ["borscht", "борщ", "soup", "суп", "буряк"] },
+            { type: "recipe", id: "varenyky", titleUA: "Вареники", titleEN: "Varenyky", descUA: "Традиційні вареники з картоплею, вишнями, сиром", descEN: "Traditional dumplings with potatoes, cherries, cheese", url: "/recipe-page2.html", tags: ["varenyky", "вареники", "dumplings", "пельмені"] },
+            { type: "recipe", id: "kulish", titleUA: "Козацький куліш", titleEN: "Cossack Kulish", descUA: "Польова каша, яку готували козаки в походах", descEN: "Field porridge that Cossacks cooked on campaigns", url: "/recipe-page2.html", tags: ["kulish", "куліш", "cossack", "козацький", "porridge"] },
+            // Освіта
+            { type: "education", id: "lesson-kyivan-rus", titleUA: "План уроку: Київська Русь", titleEN: "Lesson Plan: Kyivan Rus", descUA: "Детальний план уроку для 7-го класу", descEN: "Detailed lesson plan for 7th grade", url: "/education.html", tags: ["lesson", "урок", "kyivan", "rus", "план"] },
+            { type: "education", id: "worksheet-culture", titleUA: "Робочий аркуш: Культурна спадщина", titleEN: "Worksheet: Cultural Heritage", descUA: "Завдання про українські традиції", descEN: "Tasks about Ukrainian traditions", url: "/education.html", tags: ["worksheet", "аркуш", "культура", "традиції"] },
+            // Новини
+            { type: "news", id: "exhibition-opening", titleUA: "Відкриття виставки «Київська Русь»", titleEN: "Opening of 'Kyivan Rus' Exhibition", descUA: "Нова віртуальна виставка про золоту добу Київської Русі", descEN: "New virtual exhibition about the golden age of Kyivan Rus", url: "/news.html", tags: ["exhibition", "виставка", "opening", "відкриття"] },
+            { type: "news", id: "lecture-cossack", titleUA: "Лекція про козацьку добу", titleEN: "Lecture about Cossack Era", descUA: "Онлайн-лекція відомого історика", descEN: "Online lecture by a renowned historian", url: "/news.html", tags: ["lecture", "лекція", "cossack", "козак"] }
+        ];
+
+        // ========== ЗМІННІ ==========
+        let currentLang = "ua";
+        let currentQuery = "";
+        let currentFilter = "all";
+        let currentPage = 1;
+        const resultsPerPage = 6;
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<mark>$1</mark>');
+        }
+
+        function searchItems() {
+            if (!currentQuery.trim()) {
+                return searchData;
+            }
+            const query = currentQuery.toLowerCase().trim();
+            return searchData.filter(item => {
+                const title = currentLang === "ua" ? item.titleUA : item.titleEN;
+                const desc = currentLang === "ua" ? item.descUA : item.descEN;
+                const tagsMatch = item.tags.some(tag => tag.toLowerCase().includes(query));
+                return title.toLowerCase().includes(query) || 
+                       desc.toLowerCase().includes(query) || 
+                       tagsMatch;
+            });
+        }
+
+        function filterByType(results) {
+            if (currentFilter === "all") return results;
+            return results.filter(item => item.type === currentFilter);
+        }
+
+        function getTypeName(type) {
+            const names = {
+                era: currentLang === "ua" ? "📜 Історична епоха" : "📜 Historical Era",
+                artifact: currentLang === "ua" ? "🏺 Артефакт" : "🏺 Artifact",
+                recipe: currentLang === "ua" ? "🍲 Рецепт" : "🍲 Recipe",
+                education: currentLang === "ua" ? "📚 Освітній матеріал" : "📚 Educational Material",
+                news: currentLang === "ua" ? "📰 Новина" : "📰 News"
+            };
+            return names[type] || type;
+        }
+
+        function renderResults() {
+            let results = searchItems();
+            results = filterByType(results);
+            
+            const totalResults = results.length;
+            const totalPages = Math.ceil(totalResults / resultsPerPage);
+            const start = (currentPage - 1) * resultsPerPage;
+            const paginatedResults = results.slice(start, start + resultsPerPage);
+            
+            const container = document.getElementById('resultsContainer');
+            
+            if (totalResults === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <h3 data-en="No results found" data-ua="Нічого не знайдено">Нічого не знайдено</h3>
+                        <p data-en="We couldn't find any matches for your search. Try different keywords or browse our sitemap." data-ua="Ми не знайшли жодних збігів за вашим запитом. Спробуйте інші ключові слова або перегляньте карту сайту.">
+                            Ми не знайшли жодних збігів за вашим запитом. Спробуйте інші ключові слова або перегляньте карту сайту.
+                        </p>
+                        <div class="suggestions-list">
+                            <span class="suggestion-tag" data-suggest="Київська Русь">Київська Русь</span>
+                            <span class="suggestion-tag" data-suggest="Козаки">Козаки</span>
+                            <span class="suggestion-tag" data-suggest="Борщ">Борщ</span>
+                            <span class="suggestion-tag" data-suggest="Вишиванка">Вишиванка</span>
+                            <span class="suggestion-tag" data-suggest="Софія Київська">Софія Київська</span>
+                        </div>
+                    </div>
+                `;
+                
+                document.querySelectorAll('.suggestion-tag').forEach(tag => {
+                    tag.addEventListener('click', () => {
+                        document.getElementById('searchInput').value = tag.getAttribute('data-suggest');
+                        performSearch();
+                    });
+                });
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="results-header">
+                    <div class="results-count">
+                        <span data-en="Found" data-ua="Знайдено">Знайдено</span> <strong>${totalResults}</strong> <span data-en="results" data-ua="результатів">результатів</span>
+                    </div>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="relevance" data-en="By relevance" data-ua="За релевантністю">За релевантністю</option>
+                        <option value="title" data-en="By title" data-ua="За назвою">За назвою</option>
+                    </select>
+                </div>
+                <div class="results-grid" id="resultsGrid"></div>
+                ${totalPages > 1 ? `<div class="pagination" id="pagination"></div>` : ''}
+            `;
+            
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = paginatedResults.map(item => {
+                const title = currentLang === "ua" ? item.titleUA : item.titleEN;
+                const desc = currentLang === "ua" ? item.descUA : item.descEN;
+                const typeName = getTypeName(item.type);
+                const highlightedTitle = highlightText(title, currentQuery);
+                const highlightedDesc = highlightText(desc, currentQuery);
+                
+                return `
+                    <div class="result-card" onclick="window.location.href='${item.url}'">
+                        <div class="result-type">${typeName}</div>
+                        <div class="result-title">${highlightedTitle}</div>
+                        <div class="result-url">${item.url}</div>
+                        <div class="result-excerpt">${highlightedDesc}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            if (totalPages > 1) {
+                const pagination = document.getElementById('pagination');
+                let pagesHtml = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    pagesHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+                }
+                pagination.innerHTML = pagesHtml;
+                document.querySelectorAll('.page-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        currentPage = parseInt(btn.getAttribute('data-page'));
+                        renderResults();
+                    });
+                });
+            }
+        }
+        
+        function performSearch() {
+            currentQuery = document.getElementById('searchInput').value;
+            currentPage = 1;
+            renderResults();
+        }
+        
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            const searchInput = document.getElementById('searchInput');
+            const placeholder = searchInput.getAttribute(`data-${lang}-placeholder`);
+            if (placeholder) searchInput.placeholder = placeholder;
+            
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                const text = btn.getAttribute(`data-${lang}`);
+                if (text && btn.getAttribute('data-filter') !== 'all') btn.innerText = text;
+                if (btn.getAttribute('data-filter') === 'all') btn.innerText = lang === 'ua' ? "Всі" : "All";
+            });
+            
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            renderResults();
+        }
+        
+        // Події
+        document.getElementById('searchButton').addEventListener('click', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+        
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                currentPage = 1;
+                renderResults();
+            });
+        });
+        
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+        
+        // Перевірка параметра ?q= в URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryParam = urlParams.get('q');
+        if (queryParam) {
+            document.getElementById('searchInput').value = queryParam;
+            performSearch();
+        } else {
+            renderResults();
+        }
+        
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

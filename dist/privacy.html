@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Політика конфіденційності — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1000px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Зміст (Table of Contents) */
+        .toc {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .toc-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .toc-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toc-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Секції контенту */
+        .policy-section {
+            margin-bottom: 40px;
+            scroll-margin-top: 100px;
+        }
+
+        .policy-section h2 {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            color: var(--color-ukraine-yellow);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .policy-section h3 {
+            font-size: 18px;
+            margin: 20px 0 12px;
+            font-weight: 600;
+        }
+
+        .policy-section p {
+            color: var(--color-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .policy-section ul {
+            margin: 16px 0 16px 24px;
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+
+        .policy-section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: rgba(0, 87, 183, 0.1);
+            border-left: 3px solid var(--color-ukraine-yellow);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .last-updated {
+            text-align: right;
+            color: var(--color-muted);
+            font-size: 12px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+            .policy-section h2 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Legal" data-ua="Юридична інформація">Юридична інформація</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Privacy" data-ua="Політика">Політика</span><br>
+                <span class="hero-title-gradient" data-en="Policy" data-ua="конфіденційності">конфіденційності</span>
+            </h1>
+            <p class="hero-subtitle" data-en="How we collect, use, and protect your information" data-ua="Як ми збираємо, використовуємо та захищаємо вашу інформацію">
+                Як ми збираємо, використовуємо та захищаємо вашу інформацію
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Зміст -->
+        <div class="toc">
+            <h3 data-en="📑 Table of Contents" data-ua="📑 Зміст">📑 Зміст</h3>
+            <div class="toc-list">
+                <span class="toc-item" data-target="intro" data-en="Introduction" data-ua="Вступ">Вступ</span>
+                <span class="toc-item" data-target="collect" data-en="Information We Collect" data-ua="Інформація, яку ми збираємо">Інформація, яку ми збираємо</span>
+                <span class="toc-item" data-target="use" data-en="How We Use Your Information" data-ua="Як ми використовуємо інформацію">Як ми використовуємо інформацію</span>
+                <span class="toc-item" data-target="cookies" data-en="Cookies" data-ua="Cookies">Cookies</span>
+                <span class="toc-item" data-target="share" data-en="Information Sharing" data-ua="Передача інформації">Передача інформації</span>
+                <span class="toc-item" data-target="rights" data-en="Your Rights" data-ua="Ваші права">Ваші права</span>
+                <span class="toc-item" data-target="security" data-en="Security" data-ua="Безпека">Безпека</span>
+                <span class="toc-item" data-target="contact" data-en="Contact Us" data-ua="Контакти">Контакти</span>
+            </div>
+        </div>
+
+        <!-- Секції -->
+        <div id="intro" class="policy-section">
+            <h2 data-en="1. Introduction" data-ua="1. Вступ">1. Вступ</h2>
+            <p data-en="Welcome to Ukraine Through Time (hereinafter referred to as 'we', 'us', 'our'). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website." data-ua="Ласкаво просимо до «Україна Крізь Час» (далі — «ми», «нас», «наш»). Ми прагнемо захищати вашу особисту інформацію та ваше право на конфіденційність. Ця Політика конфіденційності пояснює, як ми збираємо, використовуємо, розкриваємо та захищаємо вашу інформацію, коли ви відвідуєте наш веб-сайт.">
+                Ласкаво просимо до «Україна Крізь Час» (далі — «ми», «нас», «наш»). Ми прагнемо захищати вашу особисту інформацію та ваше право на конфіденційність. Ця Політика конфіденційності пояснює, як ми збираємо, використовуємо, розкриваємо та захищаємо вашу інформацію, коли ви відвідуєте наш веб-сайт.
+            </p>
+            <div class="highlight-box">
+                <strong data-en="Last Updated:" data-ua="Останнє оновлення:">Останнє оновлення:</strong> 28 травня 2025 року
+            </div>
+        </div>
+
+        <div id="collect" class="policy-section">
+            <h2 data-en="2. Information We Collect" data-ua="2. Інформація, яку ми збираємо">2. Інформація, яку ми збираємо</h2>
+            <p data-en="We collect information that you voluntarily provide to us when you:" data-ua="Ми збираємо інформацію, яку ви добровільно надаєте нам, коли:">
+                Ми збираємо інформацію, яку ви добровільно надаєте нам, коли:
+            </p>
+            <ul>
+                <li data-en="Subscribe to our newsletter" data-ua="Підписуєтеся на нашу розсилку">Підписуєтеся на нашу розсилку</li>
+                <li data-en="Contact us via the contact form" data-ua="Зв'язуєтеся з нами через форму контакту">Зв'язуєтеся з нами через форму контакту</li>
+                <li data-en="Make a donation" data-ua="Робите пожертву">Робите пожертву</li>
+                <li data-en="Participate in quizzes or surveys" data-ua="Берете участь у вікторинах або опитуваннях">Берете участь у вікторинах або опитуваннях</li>
+            </ul>
+            <p data-en="The personal information we may collect includes: name, email address, IP address, browser type, and usage data." data-ua="Особиста інформація, яку ми можемо збирати, включає: ім'я, електронну пошту, IP-адресу, тип браузера та дані про використання.">
+                Особиста інформація, яку ми можемо збирати, включає: ім'я, електронну пошту, IP-адресу, тип браузера та дані про використання.
+            </p>
+        </div>
+
+        <div id="use" class="policy-section">
+            <h2 data-en="3. How We Use Your Information" data-ua="3. Як ми використовуємо вашу інформацію">3. Як ми використовуємо вашу інформацію</h2>
+            <p data-en="We use the information we collect to:" data-ua="Ми використовуємо зібрану інформацію для:">
+                Ми використовуємо зібрану інформацію для:
+            </p>
+            <ul>
+                <li data-en="Operate and maintain our website" data-ua="Роботи та підтримки нашого веб-сайту">Роботи та підтримки нашого веб-сайту</li>
+                <li data-en="Respond to your inquiries and requests" data-ua="Відповіді на ваші запити та звернення">Відповіді на ваші запити та звернення</li>
+                <li data-en="Send you updates and newsletters (with your consent)" data-ua="Надсилання оновлень та розсилок (за вашої згоди)">Надсилання оновлень та розсилок (за вашої згоди)</li>
+                <li data-en="Improve user experience and analyze website usage" data-ua="Покращення користувацького досвіду та аналізу використання сайту">Покращення користувацького досвіду та аналізу використання сайту</li>
+                <li data-en="Process donations securely" data-ua="Безпечної обробки пожертв">Безпечної обробки пожертв</li>
+            </ul>
+        </div>
+
+        <div id="cookies" class="policy-section">
+            <h2 data-en="4. Cookies and Tracking Technologies" data-ua="4. Cookies та технології відстеження">4. Cookies та технології відстеження</h2>
+            <p data-en="We use cookies and similar tracking technologies to enhance your browsing experience. Cookies are small text files stored on your device that help us understand how you use our website." data-ua="Ми використовуємо cookies та подібні технології відстеження для покращення вашого досвіду перегляду. Cookies — це невеликі текстові файли, що зберігаються на вашому пристрої та допомагають нам зрозуміти, як ви використовуєте наш веб-сайт.">
+                Ми використовуємо cookies та подібні технології відстеження для покращення вашого досвіду перегляду. Cookies — це невеликі текстові файли, що зберігаються на вашому пристрої та допомагають нам зрозуміти, як ви використовуєте наш веб-сайт.
+            </p>
+            <p data-en="You can control cookies through your browser settings. However, disabling cookies may affect certain features of our website." data-ua="Ви можете керувати cookies через налаштування вашого браузера. Однак вимкнення cookies може вплинути на деякі функції нашого веб-сайту.">
+                Ви можете керувати cookies через налаштування вашого браузера. Однак вимкнення cookies може вплинути на деякі функції нашого веб-сайту.
+            </p>
+        </div>
+
+        <div id="share" class="policy-section">
+            <h2 data-en="5. Information Sharing" data-ua="5. Передача інформації третім особам">5. Передача інформації третім особам</h2>
+            <p data-en="We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following cases:" data-ua="Ми не продаємо, не обмінюємо та не передаємо вашу особисту інформацію третім особам. Ми можемо ділитися вашою інформацією лише в наступних випадках:">
+                Ми не продаємо, не обмінюємо та не передаємо вашу особисту інформацію третім особам. Ми можемо ділитися вашою інформацією лише в наступних випадках:
+            </p>
+            <ul>
+                <li data-en="With your explicit consent" data-ua="За вашої явної згоди">За вашої явної згоди</li>
+                <li data-en="To comply with legal obligations" data-ua="Для виконання юридичних зобов'язань">Для виконання юридичних зобов'язань</li>
+                <li data-en="With service providers who assist us (e.g., payment processing, email delivery)" data-ua="З постачальниками послуг, які допомагають нам (наприклад, обробка платежів, доставка електронної пошти)">З постачальниками послуг, які допомагають нам (наприклад, обробка платежів, доставка електронної пошти)</li>
+            </ul>
+        </div>
+
+        <div id="rights" class="policy-section">
+            <h2 data-en="6. Your Rights" data-ua="6. Ваші права">6. Ваші права</h2>
+            <p data-en="Depending on your location, you may have the following rights regarding your personal information:" data-ua="Залежно від вашого місцезнаходження, ви можете мати наступні права щодо вашої особистої інформації:">
+                Залежно від вашого місцезнаходження, ви можете мати наступні права щодо вашої особистої інформації:
+            </p>
+            <ul>
+                <li data-en="Right to access your data" data-ua="Право на доступ до ваших даних">Право на доступ до ваших даних</li>
+                <li data-en="Right to rectify inaccurate data" data-ua="Право на виправлення неточної інформації">Право на виправлення неточної інформації</li>
+                <li data-en="Right to request deletion of your data" data-ua="Право на видалення ваших даних">Право на видалення ваших даних</li>
+                <li data-en="Right to withdraw consent at any time" data-ua="Право відкликати згоду в будь-який час">Право відкликати згоду в будь-який час</li>
+                <li data-en="Right to data portability" data-ua="Право на перенесення даних">Право на перенесення даних</li>
+            </ul>
+            <p data-en="To exercise any of these rights, please contact us using the information in the 'Contact Us' section below." data-ua="Для реалізації будь-якого з цих прав, будь ласка, зв'яжіться з нами, використовуючи інформацію в розділі «Контакти» нижче.">
+                Для реалізації будь-якого з цих прав, будь ласка, зв'яжіться з нами, використовуючи інформацію в розділі «Контакти» нижче.
+            </p>
+        </div>
+
+        <div id="security" class="policy-section">
+            <h2 data-en="7. Data Security" data-ua="7. Безпека даних">7. Безпека даних</h2>
+            <p data-en="We implement appropriate technical and organizational measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction. However, no method of transmission over the Internet is 100% secure." data-ua="Ми впроваджуємо відповідні технічні та організаційні заходи для захисту вашої особистої інформації від несанкціонованого доступу, розголошення, зміни або знищення. Однак жоден метод передачі через Інтернет не є на 100% безпечним.">
+                Ми впроваджуємо відповідні технічні та організаційні заходи для захисту вашої особистої інформації від несанкціонованого доступу, розголошення, зміни або знищення. Однак жоден метод передачі через Інтернет не є на 100% безпечним.
+            </p>
+        </div>
+
+        <div id="contact" class="policy-section">
+            <h2 data-en="8. Contact Us" data-ua="8. Контакти">8. Контакти</h2>
+            <p data-en="If you have any questions about this Privacy Policy, please contact us:" data-ua="Якщо у вас є будь-які питання щодо цієї Політики конфіденційності, будь ласка, зв'яжіться з нами:">
+                Якщо у вас є будь-які питання щодо цієї Політики конфіденційності, будь ласка, зв'яжіться з нами:
+            </p>
+            <ul>
+                <li data-en="Email: privacy@ukrainethroughtime.org" data-ua="Електронна пошта: privacy@ukrainethroughtime.org">Електронна пошта: privacy@ukrainethroughtime.org</li>
+                <li data-en="Through our contact form: /contact.html" data-ua="Через форму контакту: /contact.html">Через форму контакту: <a href="/contact.html" style="color: var(--color-ukraine-yellow);">contact.html</a></li>
+                <li data-en="Address: Kyiv, Ukraine" data-ua="Адреса: Київ, Україна">Адреса: Київ, Україна</li>
+            </ul>
+        </div>
+
+        <div class="last-updated" data-en="This policy was last updated on May 28, 2025" data-ua="Цю політику востаннє оновлено 28 травня 2025 року">
+            Цю політику востаннє оновлено 28 травня 2025 року
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Privacy Policy" data-ua="© 2025 Україна Крізь Час — Політика конфіденційності">
+            © 2025 Україна Крізь Час — Політика конфіденційності
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+
+        // Плавний скрол до секції
+        document.querySelectorAll('.toc-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const targetId = item.getAttribute('data-target');
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — Україна Крізь Час</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: #0057b7; }
+        .flag-yellow { flex: 1; background: #ffd700; }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: #a0a0a5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0057b7, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #a0a0a5;
+            font-size: 16px;
+        }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 8px 24px;
+            color: #a0a0a5;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        /* Галерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            background: rgba(20, 20, 22, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            padding: 16px;
+        }
+
+        .gallery-era {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gallery-desc {
+            font-size: 13px;
+            color: #a0a0a5;
+            line-height: 1.4;
+        }
+
+        /* Модальне вікно для перегляду фото */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover {
+            color: #ffd700;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+            color: #a0a0a5;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1>Україна Крізь Час</h1>
+                    <p>Віртуальний Музей</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="history.back()">
+                <span>←</span> Назад до музею
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>Галерея України</h1>
+            <p>Досліджуйте історичні та культурні світлини крізь віки</p>
+        </div>
+
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-era="all">Всі Епохи</button>
+            <button class="filter-btn" data-era="kyivan-rus">Київська Русь</button>
+            <button class="filter-btn" data-era="cossack">Козацька Доба</button>
+            <button class="filter-btn" data-era="modern">Сучасна Україна</button>
+            <button class="filter-btn" data-era="future">Майбутнє</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Фото будуть додані через JavaScript -->
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <button class="modal-close" id="modalCloseBtn">×</button>
+        <img id="modalImg" class="modal-img" alt="Повноекранний перегляд">
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Україна Крізь Час — Віртуальний Музей</p>
+    </footer>
+
+    <script>
+        // ========== ВАШІ ФОТО З ПАПКИ ==========
+        // ПОКЛАДІТЬ ВАШІ ФОТО В ПАПКУ public/images/gallery/
+        // І ВКАЖІТЬ ШЛЯХИ НИЖЧЕ
+        
+        const galleryData = [
+            // ========== КИЇВСЬКА РУСЬ ==========
+            {
+                era: "kyivan-rus",
+                title: "Собор Святої Софії",
+                description: "Величний собор, закладений Ярославом Мудрим у 1037 році",
+                image: "/images/st-sophia-construction/st-sophia-construction_01.jpg",
+                thumbnail: "/images/st-sophia-construction/st-sophia-construction_01.jpg"
+            },
+            {
+                era: "kyivan-rus",
+                title: "Золоті Ворота",
+                description: "Головна брама Києва часів Ярослава Мудрого",
+                image: "/images/golden-gate/golden-gate-1.jpg",
+                thumbnail: "/images/golden-gate/golden-gate-1.jpg",
+            },
+            {
+                era: "kyivan-rus",
+                title: "Золоті Ворота",
+                description: "Головна брама Києва часів Ярослава Мудрого",
+                image: "/images/golden-gate/golden-gate-2.jpg",
+                thumbnail: "/images/golden-gate/golden-gate-2.jpg"
+            },
+            {
+                era: "kyivan-rus",
+                title: "Давній Київ",
+                description: "Реконструкція давньоруського міста на Дніпрі",
+                image: "/images/gallery/ancient-kyiv.jpg",
+                thumbnail: "/images/gallery/ancient-kyiv.jpg"
+            },
+            {
+                era: "kyivan-rus",
+                title: "Мозаїка Оранти",
+                description: "Нерушима стіна — головна святиня Софії Київської",
+                image: "/images/gallery/oranta-mosaic.jpg",
+                thumbnail: "/images/gallery/oranta-mosaic.jpg"
+            },
+
+            // ========== КОЗАЦЬКА ДОБА ==========
+            {
+                era: "cossack",
+                title: "Запорозька Січ",
+                description: "Козацька фортеця на острові Хортиця",
+                image: "/images/gallery/zaporizhian-sich.jpg",
+                thumbnail: "/images/gallery/zaporizhian-sich.jpg"
+            },
+            {
+                era: "cossack",
+                title: "Козак Мамай",
+                description: "Легендарний образ українського козака в народних картинах",
+                image: "/images/gallery/cossack-mamai.jpg",
+                thumbnail: "/images/gallery/cossack-mamai.jpg"
+            },
+            {
+                era: "cossack",
+                title: "Гетьман Іван Мазепа",
+                description: "Портрет видатного гетьмана України",
+                image: "/images/gallery/mazepa-portrait.jpg",
+                thumbnail: "/images/gallery/mazepa-portrait.jpg"
+            },
+            {
+                era: "cossack",
+                title: "Битва під Полтавою",
+                description: "Вирішальна битва 1709 року",
+                image: "/images/gallery/poltava-battle1.jpg",
+                thumbnail: "/images/gallery/poltava-battle1.jpg"
+            },
+
+            // ========== СУЧАСНА УКРАЇНА ==========
+            {
+                era: "modern",
+                title: "Київ сьогодні",
+                description: "Сучасний мегаполіс на Дніпрі",
+                image: "/images/gallery/kyiv-today.jpg",
+                thumbnail: "/images/gallery/kyiv-today.jpg"
+            },
+            {
+                era: "modern",
+                title: "Вишиванка",
+                description: "Традиційна українська вишита сорочка",
+                image: "/images/gallery/vyshyvanka.jpg",
+                thumbnail: "/images/gallery/vyshyvanka.jpg"
+            },
+            {
+                era: "modern",
+                title: "Львівська Ратуша",
+                description: "Історичний центр Львова — спадщина ЮНЕСКО",
+                image: "/images/gallery/lviv-ratusha.jpg",
+                thumbnail: "/images/gallery/lviv-ratusha.jpg"
+            },
+            {
+                era: "modern",
+                title: "Український борщ",
+                description: "Національна страва, внесена до ЮНЕСКО",
+                image: "/images/gallery/borscht.jpg",
+                thumbnail: "/images/gallery/borscht.jpg"
+            },
+
+            // ========== МАЙБУТНЄ ==========
+            {
+                era: "future",
+                title: "Хмарочоси Києва 2050",
+                description: "Футуристичний погляд на столицю майбутнього",
+                image: "/images/gallery/kyiv-future.jpg",
+                thumbnail: "/images/gallery/kyiv-future.jpg"
+            },
+            {
+                era: "future",
+                title: "Зелені технології",
+                description: "Вітряки та сонячні електростанції в степу",
+                image: "/images/gallery/green-energy.jpg",
+                thumbnail: "/images/gallery/green-energy.jpg"
+            },
+            {
+                era: "future",
+                title: "Український космос",
+                description: "Перша українська місія на Місяць",
+                image: "/images/gallery/ukraine-space.jpg",
+                thumbnail: "/images/gallery/ukraine-space.jpg"
+            }
+        ];
+
+        // Функція для відображення галереї
+        let currentFilter = "all";
+
+        function renderGallery() {
+            const grid = document.getElementById("galleryGrid");
+            const filtered = galleryData.filter(item => 
+                currentFilter === "all" || item.era === currentFilter
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; grid-column: 1/-1; padding: 60px; color: #a0a0a5;">
+                    Немає фото для цієї епохи. Додайте свої фото в папку /images/gallery/
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, index) => `
+                <div class="gallery-item" data-index="${index}" data-fullimage="${item.image}">
+                    <img src="${item.thumbnail}" alt="${item.title}" class="gallery-img" onerror="this.src='https://placehold.co/600x400/1a1a1a/ffd700?text=No+Image'">
+                    <div class="gallery-info">
+                        <div class="gallery-era">${getEraName(item.era)}</div>
+                        <div class="gallery-title">${item.title}</div>
+                        <div class="gallery-desc">${item.description}</div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Додаємо обробники кліків для відкриття модального вікна
+            document.querySelectorAll(".gallery-item").forEach(item => {
+                item.addEventListener("click", (e) => {
+                    const fullImage = item.getAttribute("data-fullimage");
+                    openModal(fullImage);
+                });
+            });
+        }
+
+        function getEraName(era) {
+            const eras = {
+                "kyivan-rus": "Київська Русь",
+                "cossack": "Козацька Доба",
+                "modern": "Сучасна Україна",
+                "future": "Майбутнє"
+            };
+            return eras[era] || era;
+        }
+
+        // Модальне вікно
+        const modal = document.getElementById("modalOverlay");
+        const modalImg = document.getElementById("modalImg");
+
+        function openModal(src) {
+            modalImg.src = src;
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+        });
+
+        // Фільтри
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-era");
+                renderGallery();
+            });
+        });
+
+        // Запуск
+        renderGallery();
+    </script>
+</body>
+</html>

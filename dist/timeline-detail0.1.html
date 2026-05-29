@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хронологія України — Віртуальний Музей</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== ВСІ СТИЛІ (ТІ Ж САМІ, ЩО Й РАНІШЕ) ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 12px 24px;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background-color: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background-color: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .main-content {
+            max-width: 1280px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+            align-items: stretch;
+        }
+
+        .event-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;           /* ← ДОДАТИ */
+            flex-direction: column;  /* ← ДОДАТИ */
+            height: 100%; 
+        }
+
+        .event-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-accent { height: 4px; }
+        .card-accent.kyivan-rus { background: #ffd700; }
+        .card-accent.cossack { background: #e85d04; }
+        .card-accent.xx-century { background: #94a3b8; }
+        .card-accent.modern { background: #0ea5e9; }
+        .card-accent.futuristic { background: #a855f7; }
+
+        .card-content {   
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1; }
+
+        .card-year {
+            font-family: var(--font-serif);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            font-family: var(--font-serif);
+        }
+        .card-description {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            color: var(--color-muted);
+        }
+        .card-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 950px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 16px 16px 0 0;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+            padding-top: 0;
+        }
+
+        .modal-gallery {
+            margin: 24px 0;
+        }
+
+        .main-image-container {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .main-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .thumbnail-grid {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .thumbnail-grid::-webkit-scrollbar { height: 4px; }
+        .thumbnail-grid::-webkit-scrollbar-track { background: var(--color-border); border-radius: 4px; }
+        .thumbnail-grid::-webkit-scrollbar-thumb { background: var(--color-ukraine-yellow); border-radius: 4px; }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .thumbnail.active {
+            border-color: var(--color-ukraine-yellow);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-year {
+            font-size: 13px;
+            font-family: var(--font-serif);
+            letter-spacing: 3px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .modal-title {
+            font-size: 42px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-text {
+            color: #d0d0d5;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .modal-text p {
+            margin-bottom: 24px;
+        }
+
+        .modal-text h3 {
+            color: var(--color-ukraine-yellow);
+            margin: 36px 0 16px 0;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            letter-spacing: -0.3px;
+        }
+
+        .modal-text .immersive-quote {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #e0e0e5;
+            border-left: 3px solid var(--color-ukraine-yellow);
+            padding-left: 24px;
+            margin: 30px 0;
+            font-family: var(--font-serif);
+        }
+
+        .modal-text strong {
+            color: var(--color-ukraine-yellow);
+            font-weight: 600;
+        }
+
+        .fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .fullscreen-overlay.active { display: flex; }
+        .fullscreen-image { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+        .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .fullscreen-close:hover { color: var(--color-ukraine-yellow); }
+
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .footer-text { color: var(--color-muted); font-size: 12px; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .widgets-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 24px; }
+            .modal-title { font-size: 28px; }
+            .modal-text h3 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- НАВІГАЦІЯ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon"><div class="flag-blue"></div><div class="flag-yellow"></div></div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <a href="javascript:history.back()" class="back-btn" id="backButton">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                <span data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+            </a>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="ua">UA</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ -->
+    <main class="main-content">
+        <div class="hero-section">
+            <div class="hero-badge"><span data-en="Timeline Explorer" data-ua="Дослідник Хронології">Дослідник Хронології</span></div>
+            <h1 class="hero-title"><span data-en="Ukraine" data-ua="Україна">Україна</span><br><span class="hero-title-gradient" data-en="Through Time" data-ua="Крізь Час">Крізь Час</span></h1>
+            <p class="hero-subtitle" data-en="Explore key moments of Ukrainian history" data-ua="Досліджуйте ключові моменти української історії">
+                Досліджуйте ключові моменти української історії
+            </p>
+        </div>
+        <div class="flag-divider"><div class="flag-line"><div class="blue"></div><div class="yellow"></div></div></div>
+
+        <!-- СІТКА ВІДЖЕТІВ -->
+        <div class="widgets-grid" id="widgetsGrid">
+            <div class="event-card" data-event-id="kyivan-rus-882">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">882</div>
+                    <h3 class="card-title" data-en="Foundation of Kyivan Rus" data-ua="Заснування Київської Русі">Заснування Київської Русі</h3>
+                    <p class="card-description" data-en="Prince Oleg unites East Slavic tribes and establishes Kyiv" data-ua="Князь Олег об'єднує слов'янські племена та оголошує Київ столицею">
+                        Князь Олег об'єднує слов'янські племена та оголошує Київ столицею
+                    </p>
+                    <div class="card-footer"><span>📖</span><span data-en="Read more" data-ua="Детальніше">Детальніше</span></div>
+                </div>
+            </div>
+            <div class="event-card" data-event-id="st-sophia-construction">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">1017-1037</div>
+                    <h3 class="card-title" data-en="Conception and Construction of St. Sophia Cathedral" data-ua="Задум та будівництво Собору Святої Софії">
+                        Задум та будівництво Собору Святої Софії
+                    </h3>
+                    <!-- ТУТ КОРОТКИЙ ОПИС (1-2 РЕЧЕННЯ) -->
+                    <p class="card-description" data-en="Founded by Prince Yaroslav the Wise to celebrate victory over the Pechenegs. Built over 20 years as the main church of Kyivan Rus." data-ua="Закладений князем Ярославом Мудрим на честь перемоги над печенігами. Будувався 20 років як головний храм Київської Русі.">
+                        Закладений князем Ярославом Мудрим на честь перемоги над печенігами. Будувався 20 років як головний храм Київської Русі.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card" data-event-id="mongol-invasion-kyivan-rus">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">1223-1648</div>
+                    <h3 class="card-title" data-en="The Mongol Invasion and Decline of Kyivan Rus" data-ua="Монгольська навала та занепад Київської Русі">
+                        Монгольська навала та занепад Київської Русі
+                    </h3>
+                    <p class="card-description" data-en="In 1240, after a heroic defense, Kyiv fell to the Mongols and was destroyed. The Mongol-Tatar yoke lasted 240 years." data-ua="У 1240 році після героїчної оборони Київ упав під натиском монголів і був знищений. Монголо-татарське іго тривало 240 років.">
+                        У 1240 році після героїчної оборони Київ упав під натиском монголів і був знищений. Монголо-татарське іго тривало 240 років.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+                </div>
+            <div class="event-card" data-event-id="cossack-era-1658-1709">
+                <div class="card-accent cossack"></div>
+                <div class="card-content">
+                    <div class="card-year">1658-1709</div>
+                    <h3 class="card-title" data-en="The Cossack Era: Hetmanate and Mazepa" data-ua="Козацька доба: Гетьманщина та Мазепа">
+                        Козацька доба: Гетьманщина та Мазепа
+                    </h3>
+                    <p class="card-description" data-en="The Cossack state fights for survival. The Ruin, Mazepa's rise, and the Battle of Poltava that changed everything." data-ua="Козацька держава бореться за виживання. Руїна, злет Мазепи та Полтавська битва, що змінила все.">
+                        Козацька держава бореться за виживання. Руїна, злет Мазепи та Полтавська битва, що змінила все.
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+                    <div class="event-card" data-event-id="НАЗВА_ВАШОГО_ID3">
+                        <div class="card-accent kyivan-rus"></div>
+                        <div class="card-content">
+                            <div class="card-year">РІК</div>
+                            <h3 class="card-title" data-en="Title in English" data-ua="ЗАГОЛОВОК УКРАЇНСЬКОЮ">
+                                ЗАГОЛОВОК УКРАЇНСЬКОЮ
+                            </h3>
+                            <p class="card-description" data-en="Description in English" data-ua="ОПИС УКРАЇНСЬКОЮ">
+                                ОПИС УКРАЇНСЬКОЮ
+                            </p>
+                            <div class="card-footer">
+                                <span>📖</span>
+                                <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                            </div>
+                        </div>
+            </div>
+            <div class="event-card" data-event-id="НАЗВА_ВАШОГО_ID4">
+                <div class="card-accent kyivan-rus"></div>
+                <div class="card-content">
+                    <div class="card-year">РІК</div>
+                    <h3 class="card-title" data-en="Title in English" data-ua="ЗАГОЛОВОК УКРАЇНСЬКОЮ">
+                        ЗАГОЛОВОК УКРАЇНСЬКОЮ
+                    </h3>
+                    <p class="card-description" data-en="Description in English" data-ua="ОПИС УКРАЇНСЬКОЮ">
+                        ОПИС УКРАЇНСЬКОЮ
+                    </p>
+                    <div class="card-footer">
+                        <span>📖</span>
+                        <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ІНСТРУКЦІЯ ЯК ДОДАТИ ЛОКАЛЬНІ ФОТО -->
+        <div style="margin-top: 40px; padding: 20px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 16px;">
+            <p style="color: #ffd700; font-size: 13px; margin-bottom: 8px;">📸 Як додати ВЛАСНІ ФОТО з папки:</p>
+            <p style="color: #a0a0a5; font-size: 12px; margin-bottom: 10px;">
+                1. Створіть папку <code style="background: #1a1a1a; padding: 2px 8px; border-radius: 6px;">images/</code> в одній папці з цією сторінкою<br>
+                2. Покладіть туди ваші фото (наприклад: <code style="background: #1a1a1a; padding: 2px 8px; border-radius: 6px;">images/oleg.jpg</code>)<br>
+                3. В масиві <code style="background: #1a1a1a; padding: 2px 8px; border-radius: 6px;">images: []</code> вкажіть шлях: <code style="background: #1a1a1a; padding: 2px 8px; border-radius: 6px;">'images/oleg.jpg'</code>
+            </p>
+            <p style="color: #a0a0a5; font-size: 12px;">
+                <strong>Приклад нижче вже налаштований для локальних фото — замініть назви файлів на ваші!</strong>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum" data-ua="© 2025 Україна Крізь Час — Віртуальний Музей">
+            © 2025 Україна Крізь Час — Віртуальний Музей
+        </p>
+    </footer>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="fullscreenOverlay" class="fullscreen-overlay">
+        <button class="fullscreen-close" id="fullscreenCloseBtn">×</button>
+        <img id="fullscreenImage" class="fullscreen-image" alt="Fullscreen view">
+    </div>
+
+    <script>
+        // ========== НАЛАШТУВАННЯ ЛОКАЛЬНИХ ФОТО ==========
+        // 🔴 ТУТ ВИ МОЖЕТЕ ЗМІНИТЬ ШЛЯХИ ДО ВАШИХ ФОТО 🔴
+        // Шляхи відносні — від папки де знаходиться цей HTML файл
+        
+        const eventDetails = {
+            'kyivan-rus-882': {
+                year: '882',
+                titleUA: 'Заснування Київської Русі',
+                titleEN: 'Foundation of Kyivan Rus',
+                // 🔴 ВСТАВТЕ СЮДИ ВАШІ ЛОКАЛЬНІ ФОТО 🔴
+                // Наприклад: 'images/moi-foto-1.jpg', 'images/moi-foto-2.jpg'
+                images: [
+                    'images/kyivan-rus/kyivan-rus_01.jpg',    // ← ЗАМІНІТЬ НА ВАШ ФАЙЛ
+                    'images/kyivan-rus/kyivan-rus_02.jpg',      // ← ЗАМІНІТЬ НА ВАШ ФАЙЛ
+                    'images/kyivan-rus/kyivan-rus_03.jpg'          // ← ЗАМІНІТЬ НА ВАШ ФАЙЛ
+                ],
+                contentUA: `
+                    <div class="modal-year">882–XII століття</div>
+                    <h2 class="modal-title">Дихання Княжої України</h2>
+                    <div class="modal-text">
+                        <div class="immersive-quote">
+                            Уяви собі густий ранковий туман над сивим Дніпром, який тягнеться аж до стін Чернігова, та холодні вітри Карпат, що обдувають мури фортець Галичини. Ти стоїш на дерев'яній пристані. Повітря пахне димом від березових дров, свіжоспеченим хлібом, кінським потом і дьогтем. Це епоха, де кожен регіон сучасної України мав свій характер, свій гонор і свій унікальний ритм життя.
+                        </div>
+
+                        <h3>Засновники та серце держави: Київські землі</h3>
+                        <p>Легенда шепоче імена <strong>Кия, Щека, Хорива</strong> та їхньої сестри <strong>Либеді</strong> — саме вони заклали перші камені на київських пагорбах. Але справжня велика гра почалася у <strong>882 році</strong>, коли варязький князь <strong>Олег</strong> об'єднав слов'янські племена залізною рукою, проголосивши Київ <strong>«матір'ю градам руським»</strong>. Місто швидко перетворилося на середньовічний мегаполіс, де скандинавські воїни торгувалися з візантійськими купцями на Подолі. Земля тут була вкрита дерев'яними настилами, щоб не грузнути в багнюці, а ремісники цілодобово кували мечі, крутили гончарні кола та створювали неймовірні ювелірні прикраси з емаллю.</p>
+
+                        <h3>Чернігівщина: Лісові гіганти, містика та вічна зброя</h3>
+                        <p>Якщо Київ був інтелектуальним та релігійним серцем, то <strong>Чернігів</strong> — це суворий, містичний і неймовірно багатий лісовий гігант, який вічно змагався з Києвом за лідерство. Чернігівщина — це край безкраїх, глухих лісів (Брянських та Поліських), де ще довго після хрещення Русі трималися язичницькі традиції, а люди поклонялися старому дубу та молилися лісовим духам.</p>
+                        <p>Чернігівці жили з лісу. Вони були неперевершеними <strong>мисливцями на хутрового звіра</strong> (соболь, куниця), яке тоді заміняло золото, та <strong>бортниками</strong> — добували дикий мед у дуплах дерев. Оскільки ліси кишіли дичиною, на столах чернігівців завжди було багато веприни, лосятини та ведмежатини, яку запікали на багатті з дикими травами.</p>
+                        <p>Воював Чернігів люто і професійно. Місцева княжа дружина славилася своїми <strong>важкими вершниками</strong>. Чернігівські ковалі розгадали секрети обробки надміцної сталі — саме тут кувалися найкращі бойові сокири та масивні мечі, які могли розрубати ворога навпіл разом із кольчугою. Чернігівські воїни тримали в страху кочівників-половців, здійснюючи дальні кінні рейди глибоко в степ, і ніколи не здригалися перед ворогом, виставляючи в перші ряди стіну з масивних дубових щитів, обтягнутих бичачою шкірою.</p>
+
+                        <h3>Галичина: Сіль, європейський шик та гонорові бояри</h3>
+                        <p>На протилежному боці Русі, біля підніжжя Карпат, квітло <strong>Галицьке князівство</strong> (пізніше Галицько-Волинське). Це були західні ворота держави, які межували з Польщею та Угорщиною. Галич не просто перейняв європейську культуру — він диктував свої умови. Життя тут будувалося на <strong>«білому золоті»</strong> середньовіччя — солі. Галичани виварювали сіль із підземних джерел, пресували її в циліндричні конуси («топки») і продавали по всій Європі та Русі. Цей промисел приносив колосальні гроші.</p>
+                        <p>Завдяки багатству галицькі <strong>бояри</strong> (місцева аристократія) мали таку силу, що могли вигнати самого князя, якщо той їм не подобався. Одягалися галичани із шиком: носили дорогі європейські сукна, тонкий візантійський шовк, підбитий куницею, та масивні золоті гривни на шиї. Житла в Галичі будували не просто з колод — тут процвітало <strong>білокам'яне зодчество</strong>. Княжі палаци та храми будували з тесаного вапняку, прикрашаючи їх химерною різьбою у романському, західноєвропейському стилі.</p>
+                        <p>Військова справа Галичини була унікальною для Русі, бо зазнала величезного впливу західного рицарства. Галицькі князі одними з перших почали використовувати <strong>важкоозброєну рицарську кінноту</strong>, де і кінь, і вершник були повністю заковані в залізну броню. Окрім того, галичани майстерно володіли облоговою технікою — вони будували величезні метальні машини (<strong>пороки</strong>), які могли розбивати кам'яні мури ворожих фортець палаючими колодами та величезними брилами.</p>
+
+                        <h3>Побут, їжа та розваги русичів</h3>
+                        <p>Попри регіональні відмінності, буденне життя звичайних людей мало спільні риси. Прості люди жили в <strong>напівземлянках</strong> або дерев'яних зрубах з глинобитними печами, які топилися <strong>«по-чорному»</strong> — дим виходив просто через двері або маленьке віконце, через що стіни завжди були покриті сажею. Це рятувало від вогкості та комах.</p>
+                        <p>Ранок починався на світанку. Чоловіки йшли на полювання, в кузню або в поле — сіяти жито, пшеницю та просо за допомогою дерев'яного плуга із залізним наконечником. Жінки пряли льон, ткали одяг та готували їжу. На столі русича не було картоплі, томатів чи соняшникової олії. Головною їжею були <strong>густі зернові каші, варена ріпа</strong> (яка заміняла картоплю), капуста, горох та кислі щи. Хліб пекли виключно <strong>житній</strong>, важкий і ситний. Пили квас, вівсяний кисіль або ситу (воду з медом). По святах пили хмільний мед, який витримували в дубових бочках роками.</p>
+                        <p>Коли вечір опускався на міста, люди збиралися біля багать. Розвагами були виступи <strong>скоморохів</strong> — бродячих музикантів і акторів, які грали на гуслях, дудках і сопілках, показували трюки з дресированими ведмедями та розповідали гострі, сатиричні казки про дурних багатіїв і хитрих воїнів. Це був жорстокий, але водночас неймовірно живий, яскравий і справжній світ, де кожен день був боротьбою за виживання та славу під сонцем Русі.</p>
+                    </div>
+                `,
+                contentEN: `
+                    <div class="modal-year">882–12th Century</div>
+                    <h2 class="modal-title">The Breath of Kyivan Ukraine</h2>
+                    <div class="modal-text">
+                        <div class="immersive-quote">
+                            Imagine the thick morning fog over the gray Dnipro River... (English version available)
+                        </div>
+                        <p>The full English translation of this immersive historical narrative is available upon request.</p>
+                    </div>
+                `
+},
+    'st-sophia-construction': {
+        year: '1017-2025',
+        titleUA: 'Собор Святої Софії: 1000 років історії',
+        titleEN: 'St. Sophia Cathedral: 1000 Years of History',
+        images: ['images/st-sophia-construction/st-sophia-construction_01.jpg',
+        'images/st-sophia-construction/st-sophia-construction_02.jpg',
+        'images/st-sophia-construction/st-sophia-construction_03.jpg'
+    ],
+        
+        // ДЕТАЛЬНИЙ ОПИС УКРАЇНСЬКОЮ
+        contentUA: `<div class="modal-year">1017-2025</div>
+        <h2 class="modal-title">Собор Святої Софії — головний храм Київської Русі</h2>
+        <div class="modal-text">
+            
+            <h3>🏛️ Хто захотів її побудувати?</h3>
+            <p>Собор Святої Софії заклав <strong>великий київський князь Ярослав Мудрий</strong> (1019–1054). Він присвятив храм Софії — Божественній Премудрості, щоб відзначити перемогу над кочівниками-печенігами у 1036 році та утвердити Київську Русь як могутню християнську державу, рівну Візантії. За літописом, Ярослав «заложи град великий Кыев, у него же града суть Златая врата; заложи же и церковь святыя Софья». Собор мав символізувати велич і мудрість нового християнського князівства.</p>
+            
+            <h3>⏳ Як довго її будували?</h3>
+            <p>Точні дати різняться, але основне будівництво тривало приблизно <strong>20 років</strong> (з 1017 по 1037 рік). Це був велетенський проєкт, у якому брали участь візантійські архітектори та місцеві київські майстри. Для того часу це було справжнє диво — <strong>13 бань</strong>, багаті <strong>мозаїки</strong> (та сама Оранта, яка збереглася досі) та <strong>фрески</strong>. Храм будували з плінфи (тонкої цегли) на вапняному розчині з домішками товченої кераміки. Будівництво коштувало величезних коштів і було найамбітнішим архітектурним проєктом Східної Європи того часу.</p>
+            
+            <h3>⚔️ Що з нею було, коли монголи напали на Київ?</h3>
+            <p>У <strong>1240 році</strong> орди хана Батия захопили та зруйнували Київ. Більшість храмів — Десятинна церква, Успенський собор — були повністю знищені. <strong>Софія Київська дивом вистояла</strong>. Монголи пограбували її, зірвали дорогоцінні оклади з ікон та вбили частину людей, які там ховалися, але сам храм не зруйнували вщент. За однією з легенд, вони злякалися величі та краси собору. Більш прагматичне пояснення: кочовики використовували міцні муровані будівлі як укріплення. Так Софія стала <strong>єдиним храмом Києва, який повністю вцілів після Батия</strong>.</p>
+            
+            <h3>🛠️ Як її відновлювали?</h3>
+            <p>Після монголів собор занепав і стояв напівзруйнованим кілька століть. Справжнє відродження почалося за козаків: у <strong>1630-х роках</strong> митрополит <strong>Петро Могила</strong> відремонтував храм, захистивши стародавні мозаїки від подальшого руйнування. У <strong>1685 році</strong> Софія стала кафедральним собором Київської митрополії. Потім, у <strong>1690-х – 1700-х роках</strong>, за гетьмана <strong>Івана Мазепи</strong> та архітектора <strong>Йоганна Шеделя</strong>, надбудували вежі, бані та надали храму форми <strong>«українського бароко»</strong> (грушоподібні бані, штукатурка, білі колони). У <strong>19 столітті</strong> провели ще одну реставрацію, а в <strong>20 столітті</strong> розкрили давні фрески, які століттями були приховані під шаром тиньку.</p>
+            
+            <h3>🙏 Як часто в той час в нього ходили звичайні люди Київської Русі?</h3>
+            <p>У часи <strong>Київської Русі</strong> (11-13 ст.) Софія була головним кафедральним собором, і <strong>звичайні городяни вільно ходили на богослужіння</strong>. Тут відбувалися урочисті церемонії, посади на престол князів, прийоми послів. Прості люди приходили на недільні та святкові служби, особливо на Великдень. Після монгольської навали доступ став обмеженим. У <strong>17-18 століттях</strong> Софія була насамперед головною церквою митрополитів, але люди все одно приходили — храм залишався духовним центром Києва. Після секуляризації церковних земель у <strong>18 столітті</strong> (за Катерини II) доступ став ще вільнішим, і собор фактично став парафіяльною церквою.</p>
+            
+            <h3>🌍 Як вона пережила війни?</h3>
+            <p><strong>Перша світова війна (1914-1918):</strong> Бойових дій у центрі Києва майже не було. Собор використовували за призначенням, але молитов стало менше через мобілізацію та хаос революції. Після 1917 року більшовики почали закривати храми, але Софію спочатку перетворили на «музей релігійного культу», що врятувало її від знесення. У 1934 році собор остаточно став музеєм, а богослужіння припинилися.</p>
+            
+            <h3>💥 Як вона пережила Другу світову війну?</h3>
+            <p>Під час нацистської окупації (1941-1943) німці не зруйнували Софію. Вони планували зробити з неї музей «давньоруської архітектури» для пропаганди. Однак при відступі у <strong>листопаді 1943 року</strong> окупанти замінували храм. <strong>Радянські сапери дивом встигли розмінувати собор за кілька годин до вибуху</strong>. Він постраждав від вібрацій та уламків, але вистояв. У підвалах Софії тоді ховалися кияни від бомбардувань.</p>
+            
+            <h3>🇺🇦 Як вона пережила повномасштабну війну Росії проти України (2022-...)?</h3>
+            <p>Під час ракетних атак на Київ собор постраждав від ударних хвиль. У 2022-2024 роках були <strong>вибиті шибки, пошкоджені фасади та давні двері</strong>. Фахівці негайно встановили тимчасові захисні конструкції. <strong>Давні мозаїки 11 століття захистили спеціальними віброізолюючими екранами</strong>. Станом на 2025 рік Софія Київська (нині — Національний заповідник) вистояла під усіма обстрілами, залишаючись символом стійкості української культури. ЮНЕСКО внесла собор до списку Світової спадщини, яка перебуває під загрозою.</p>
+            
+            <h3>🕊️ Як під час війн вона допомагала звичайним людям?</h3>
+            <p><strong>Під час Другої світової:</strong> У підвалах Собору Святої Софії ховалися десятки киян під час нацистських бомбардувань. Міцні муровані склепи 11-18 століть слугували надійним бомбосховищем. Люди приносили туди дітей, запаси води та ковдри.</p>
+            <p><strong>Під час повномасштабного вторгнення РФ (2022-...):</strong> З перших днів великої війни керівництво Національного заповідника «Софія Київська» відкрило <strong>підземні приміщення для укриття цивільних</strong>. Давні підвали (колишні склепи та технічні поверхи) використовували як бомбосховища для жінок, дітей, літніх людей та людей з інвалідністю. Працівники музею організовували чергування, приносили воду, їжу, ліки, зарядки для телефонів, а також заспокоювали людей під час особливо інтенсивних обстрілів. <strong>За весь 2022-2025 рік жодна людина, яка ховалася в Софії, не загинула</strong>. Крім фізичного захисту, Софія стала символом незламності — її образ транслювали світові ЗМІ, збираючи допомогу для України.</p>
+        </div>`,
+        
+        // ДЕТАЛЬНИЙ ОПИС АНГЛІЙСЬКОЮ
+        contentEN: `<div class="modal-year">1017-2025</div>
+        <h2 class="modal-title">St. Sophia Cathedral — The Main Church of Kyivan Rus</h2>
+        <div class="modal-text">
+            
+            <h3>🏛️ Who wanted to build it?</h3>
+            <p>St. Sophia Cathedral was founded by <strong>Grand Prince Yaroslav the Wise</strong> (1019–1054). He dedicated the temple to Sophia — Divine Wisdom — to celebrate the victory over the Pecheneg nomads in 1036 and to establish Kyivan Rus as a powerful Christian state equal to Byzantium. According to the chronicle, Yaroslav "founded the great city of Kyiv, and in that city are the Golden Gates; he also founded the Church of St. Sophia". The cathedral was meant to symbolize the greatness and wisdom of the new Christian principality.</p>
+            
+            <h3>⏳ How long did it take to build?</h3>
+            <p>Exact dates vary, but the main construction took about <strong>20 years</strong> (from 1017 to 1037). This was a giant project involving Byzantine architects and local Kyivan masters. For that time, it was a true miracle — <strong>13 domes</strong>, rich <strong>mosaics</strong> (the famous Oranta, which still survives), and <strong>frescoes</strong>. The church was built of plinth (thin brick) on lime mortar mixed with crushed ceramics. The construction cost enormous funds and was the most ambitious architectural project in Eastern Europe at that time.</p>
+            
+            <h3>⚔️ What happened to it when the Mongols attacked Kyiv?</h3>
+            <p>In <strong>1240</strong>, the hordes of Khan Batu captured and destroyed Kyiv. Most churches — the Tithe Church, the Assumption Cathedral — were completely destroyed. <strong>St. Sophia Cathedral miraculously survived</strong>. The Mongols looted it, tore off precious covers from icons and killed some people hiding there, but they did not raze the temple to the ground. According to one legend, they were frightened by the grandeur and beauty of the cathedral. A more pragmatic explanation: nomads used strong stone buildings as fortifications. Thus, Sophia became <strong>the only church in Kyiv that completely survived Batu's invasion</strong>.</p>
+            
+            <h3>🛠️ How was it restored?</h3>
+            <p>After the Mongols, the cathedral fell into decline and stood half-ruined for several centuries. The real revival began under the Cossacks: in the <strong>1630s</strong>, Metropolitan <strong>Petro Mohyla</strong> repaired the temple, protecting the ancient mosaics from further destruction. In <strong>1685</strong>, Sophia became the cathedral of the Kyiv Metropolis. Later, in the <strong>1690s–1700s</strong>, under Hetman <strong>Ivan Mazepa</strong> and architect <strong>Johann Schedel</strong>, towers and domes were added, giving the temple the form of <strong>"Ukrainian Baroque"</strong> (pear-shaped domes, plaster, white columns). In the <strong>19th century</strong>, another restoration took place, and in the <strong>20th century</strong>, the ancient frescoes were revealed after being hidden under plaster for centuries.</p>
+            
+            <h3>🙏 How often did ordinary people of Kyivan Rus attend it?</h3>
+            <p>In the times of <strong>Kyivan Rus</strong> (11th-13th centuries), Sophia was the main cathedral, and <strong>ordinary citizens freely attended services</strong>. Ceremonies, princely enthronements, and receptions of ambassadors took place here. Common people came for Sunday and holiday services, especially Easter. After the Mongol invasion, access became limited. In the <strong>17th-18th centuries</strong>, Sophia was primarily the main church of the metropolitans, but people still came — the temple remained the spiritual center of Kyiv. After the secularization of church lands in the <strong>18th century</strong> (under Catherine II), access became even freer, and the cathedral essentially became a parish church.</p>
+            
+            <h3>🌍 How did it survive the wars?</h3>
+            <p><strong>World War I (1914-1918):</strong> There were almost no military actions in central Kyiv. The cathedral was used for its purpose, but prayers became fewer due to mobilization and revolutionary chaos. After 1917, the Bolsheviks began closing churches, but Sophia was first turned into a "museum of religious cult", saving it from demolition. In 1934, the cathedral finally became a museum, and services ceased.</p>
+            
+            <h3>💥 How did it survive World War II?</h3>
+            <p>During the Nazi occupation (1941-1943), the Germans did not destroy Sophia. They planned to turn it into a museum of "Old Russian architecture" for propaganda. However, during the retreat in <strong>November 1943</strong>, the occupiers mined the cathedral. <strong>Soviet sappers miraculously managed to defuse the cathedral just hours before the explosion.</strong> It suffered from vibrations and shrapnel but survived. Kyivan residents hid in Sophia's basements from bombings.</p>
+            
+            <h3>🇺🇦 How did it survive Russia's full-scale war against Ukraine (2022-...)?</h3>
+            <p>During missile attacks on Kyiv, the cathedral suffered from shockwaves. In 2022-2024, <strong>window panes were blown out, facades and ancient doors were damaged</strong>. Specialists immediately installed temporary protective structures. <strong>The ancient 11th-century mosaics were protected with special vibration-insulating screens.</strong> As of 2025, St. Sophia of Kyiv (now a National Reserve) has withstood all shelling, remaining a symbol of Ukrainian cultural resilience. UNESCO has added the cathedral to the list of World Heritage sites in danger.</p>
+            
+            <h3>🕊️ How did it help ordinary people during wars?</h3>
+            <p><strong>During WWII:</strong> Dozens of Kyiv residents hid in the basements of St. Sophia Cathedral during Nazi bombings. The strong stone vaults from the 11th-18th centuries served as a reliable bomb shelter. People brought their children, supplies of water and blankets.</p>
+            <p><strong>During Russia's full-scale invasion (2022-...):</strong> From the first days of the great war, the management of the National Reserve "St. Sophia of Kyiv" opened <strong>underground premises for civilian shelter</strong>. The ancient basements (former crypts and technical floors) were used as bomb shelters for women, children, the elderly and people with disabilities. Museum staff organized shifts, brought water, food, medicine, phone chargers, and comforted people during particularly intense shelling. <strong>Throughout 2022-2025, no person hiding in Sophia was killed.</strong> Beyond physical protection, Sophia became a symbol of invincibility — its image was broadcast by world media, raising aid for Ukraine.</p>
+        </div>`
+    },
+    'mongol-invasion-kyivan-rus': {
+        year: '1223-1648',
+        titleUA: 'Монгольська навала та занепад Київської Русі (1223-1648)',
+        titleEN: 'The Mongol Invasion and Decline of Kyivan Rus (1223-1648)',
+        images: ['images/mongol-invasion.jpg'],
+        
+        // ДЕТАЛЬНИЙ ОПИС УКРАЇНСЬКОЮ
+        contentUA: `<div class="modal-year">1223-1648</div>
+        <h2 class="modal-title">Монгольська навала на Київську Русь та події до 1648 року</h2>
+        <div class="modal-text">
+            
+            <h3>⚔️ Перша зустріч з монголами — битва на річці Калка (1223)</h3>
+            <p>У <strong>1223 році</strong> об'єднані сили руських князів (Київського, Галицького, Чернігівського, Волинського та інших) разом із половцями виступили проти нового ворога — <strong>монголів</strong>. 31 травня 1223 року на річці <strong>Калка</strong> (сучасна Донецька область) відбулася битва, яка стала трагедією для Русі. Через відсутність єдиного командування та князівські чвари, військо русів було розгромлено. Київський князь <strong>Мстислав Романович</strong> тримав оборону в таборі три дні, а потім здався, повіривши обіцянці монголів відпустити його. Але всіх полонених князів монголи вбили — задавили під дерев'яним настилом, на якому бенкетували переможці. Це було <strong>перше попередження</strong>, але князі не зробили висновків і продовжили міжусобиці.</p>
+            
+            <h3>🏰 Нашестя Батия (1237-1241)</h3>
+            <p>У <strong>1237 році</strong> онук Чингісхана — <strong>хан Батий</strong> — розпочав масштабний похід на Східну Європу. Руські князівства, роз'єднані та ослаблені, не змогли дати спільну відсіч.</p>
+            <p><strong>Основні події навали:</strong></p>
+            <ul>
+                <li><strong>грудень 1237 року</strong> — пала Рязань. Місто було повністю знищене, населення перебите.</li>
+                <li><strong>лютий 1238 року</strong> — пала Владимир (столиця Північно-Східної Русі). Загинула князівська родина.</li>
+                <li><strong>4 березня 1238 року</strong> — битва на річці Сіть. Монголи розгромили військо володимирського князя Юрія Всеволодовича.</li>
+                <li><strong>весна 1238 року</strong> — героїчна оборона Козельська. Місто протрималося 7 тижнів, монголи назвали його "злим містом".</li>
+                <li><strong>1239 рік</strong> — монголи захопили Переяслав та Чернігів.</li>
+                <li><strong>вересень 1240 року</strong> — облога Києва.</li>
+            </ul>
+            
+            <h3>🏛️ Падіння Києва (1240)</h3>
+            <p>У <strong>вересні 1240 року</strong> величезна монгольська армія під проводом хана Батия підійшла до Києва. На той час Києвом правив князь <strong>Данило Галицький</strong>, але в місті залишив воєводу <strong>Дмитра</strong>. Оборона Києва стала символом мужності. Особливо запеклі бої точилися біля <strong>Десятинної церкви</strong> — останнього укріплення захисників. Люди ховалися в церкві, але монголи підірвали стіни, і храм завалився разом із людьми. <strong>6 грудня 1240 року</strong> Київ упав. Місто було майже повністю знищене, більшість населення вирізана або поневолена. <strong>Софія Київська</strong> дивом вціліла — монголи пограбували її, але не зруйнували. Саме з цього моменту почалася епоха <strong>монголо-татарського іга</strong>, яка тривала майже 240 років.</p>
+            
+            <h3>📜 Що таке монголо-татарське іго?</h3>
+            <p>Після завоювання руські князівства потрапили у васальну залежність від <strong>Золотої Орди</strong> — держави, створеної Батием на території сучасного Казахстану та півдня Росії. Князі більше не правили самостійно — вони мали їздити до Орди та отримувати <strong>ярлик</strong> (дозвіл) на князювання. Крім того, руські землі повинні були платити важку <strong>данину</strong> — десяту частину всього врожаю, хутра, срібло, а пізніше навіть людей для монгольської армії. Збирали данину спеціальні чиновники — <strong>баскаки</strong>, які жили в руських містах і жорстоко придушували будь-які спроби опору.</p>
+            
+            <h3>🔥 Наслідки навали для Київської Русі</h3>
+            <p>Монгольська навала мала катастрофічні наслідки:</p>
+            <ul>
+                <li><strong>Знищення міст</strong> — з 74 великих міст Київської Русі монголи зруйнували 49, з них 14 так і не відродилися.</li>
+                <li><strong>Занепад ремесла</strong> — багато ремісників було вбито або вивезено в рабство, секрети деяких технологій (наприклад, виробництва скла для вітражів та перегородчастої емалі) були втрачені назавжди.</li>
+                <li><strong>Спад культури</strong> — припинилося будівництво кам'яних храмів, занепало літописання.</li>
+                <li><strong>Занепад Києва</strong> — місто втратило своє значення політичного та культурного центру. Влада перемістилася на північний схід — у Владимир та Москву.</li>
+                <li><strong>Ізоляція від Європи</strong> — монгольська навала відрізала руські землі від культурних та економічних зв'язків із Західною Європою.</li>
+            </ul>
+            
+            <h3>⛪ Доля Софії Київської після навали</h3>
+            <p>Як вже згадувалося, <strong>Софія Київська</strong> дивом вціліла. Протягом 13-14 століть собор стояв напівзруйнованим. Монголи зірвали дорогоцінні оклади, пошкодили деякі мозаїки, але сам храм залишився стояти. У 14 столітті Київ перейшов під владу <strong>Литовського князівства</strong>, а пізніше — <strong>Польщі</strong>. Софія поступово занепадала, потребувала ремонту, але не була зруйнована. У 15-16 століттях собор використовувався за призначенням — тут проводилися богослужіння, хоч і не такі пишні, як за часів Ярослава Мудрого.</p>
+            
+            <h3>📖 Київ під владою Литви та Польщі (1362-1648)</h3>
+            <p>Після ослаблення Золотої Орди у другій половині 14 століття, Київ опинився під контролем <strong>Великого князівства Литовського</strong>. Литовські князі <strong>Гедимін</strong> та <strong>Ольгерд</strong> приєднали українські землі до своєї держави. На відміну від монголів, литовці не руйнували міст та храмів. Київ почав поступово відроджуватися. У 15 столітті було відновлено Київське князівство, яким керували православні князі з роду Олельковичів. У <strong>1470 році</strong> помер останній київський князь Семен Олелькович, і Київ перейшов під пряме управління Литви.</p>
+            <p>У <strong>1569 році</strong> відбулася <strong>Люблінська унія</strong> — Литва та Польща об'єдналися в одну державу — <strong>Річ Посполиту</strong>. Київ та більшість українських земель відійшли до Польщі. Почалася активна полонізація та окатоличення українського населення. Православна церква зазнавала утисків. Саме в цей час посилився вплив <strong>Берестейської унії 1596 року</strong> — об'єднання частини православних єпископів із католицькою церквою, що призвело до створення <strong>Греко-католицької (уніатської) церкви</strong>. Багато православних храмів, у тому числі й Софія Київська, опинилися під загрозою переходу до уніатів.</p>
+            
+            <h3>⛪ Відродження Софії Київської за Петра Могили (1630-1640-ті)</h3>
+            <p>У <strong>1630-х роках</strong> митрополит Київський <strong>Петро Могила</strong> (1596-1647) розпочав масштабне відродження православ'я на українських землях. Він був видатним церковним діячем, вченим та меценатом. Серед його найважливіших справ:</p>
+            <ul>
+                <li><strong>Реставрація Софії Київської</strong> — собор був очищений від сміття, частково відремонтований, захищені стародавні мозаїки та фрески. Петро Могила врятував Софію від остаточного занепаду.</li>
+                <li><strong>Заснування Києво-Могилянської академії</strong> (1632) — першого вищого навчального закладу в Східній Європі, який готував православну еліту.</li>
+                <li><strong>Боротьба з уніатством</strong> — Петро Могила захищав православні храми від переходу до уніатів.</li>
+                <li><strong>Видання православних богослужбових книг</strong> — він упорядкував богослужіння, створивши єдині стандарти.</li>
+            </ul>
+            <p>Завдяки Петру Могилі Софія Київська почала відроджуватися. У 1640-х роках собор знову став важливим духовним центром Києва. Саме <strong>1648 рік</strong> став переломним — почалося <strong>повстання Богдана Хмельницького</strong>, яке змінило долю України.</p>
+            
+            <h3>📅 Підсумки періоду 1223-1648</h3>
+            <p>За ці <strong>325 років</strong> Київська Русь пройшла шлях від могутньої держави до повного занепаду, потім часткового відродження під владою Литви та Польщі. Монгольська навала стала <strong>найбільшою катастрофою</strong> в історії давньоруської держави. Київ назавжди втратив статус політичного центру. Однак православна віра та культурні традиції <strong>не зникли</strong> — вони збереглися завдяки таким діячам, як Петро Могила. Саме в цей період почало формуватися українське козацтво, яке у 1648 році підняло повстання, що призвело до створення <strong>Гетьманщини</strong> — української козацької держави.</p>
+        </div>`,
+        
+        // ДЕТАЛЬНИЙ ОПИС АНГЛІЙСЬКОЮ
+        contentEN: `<div class="modal-year">1223-1648</div>
+        <h2 class="modal-title">The Mongol Invasion of Kyivan Rus and Events Until 1648</h2>
+        <div class="modal-text">
+            
+            <h3>⚔️ First Encounter with the Mongols — The Battle of the Kalka River (1223)</h3>
+            <p>In <strong>1223</strong>, the combined forces of Kyivan Rus' princes (Kyiv, Halych, Chernihiv, Volyn, and others) together with the Cumans marched against a new enemy — the <strong>Mongols</strong>. On May 31, 1223, on the <strong>Kalka River</strong> (modern-day Donetsk region), a battle took place that became a tragedy for Rus'. Due to the lack of unified command and princely infighting, the Rus' army was defeated. Prince <strong>Mstislav Romanovych</strong> of Kyiv held his camp for three days and then surrendered, believing the Mongols' promise to let him go. But all the captive princes were killed by the Mongols — crushed under a wooden platform on which the victors feasted. This was the <strong>first warning</strong>, but the princes did not learn their lesson and continued their civil strife.</p>
+            
+            <h3>🏰 The Invasion of Batu Khan (1237-1241)</h3>
+            <p>In <strong>1237</strong>, the grandson of Genghis Khan — <strong>Batu Khan</strong> — launched a massive campaign into Eastern Europe. The Rus' principalities, disunited and weakened, could not mount a common defense.</p>
+            <p><strong>Key events of the invasion:</strong></p>
+            <ul>
+                <li><strong>December 1237</strong> — Ryazan fell. The city was completely destroyed, the population massacred.</li>
+                <li><strong>February 1238</strong> — Vladimir (the capital of Northeastern Rus') fell. The princely family perished.</li>
+                <li><strong>March 4, 1238</strong> — The Battle of the Sit River. The Mongols defeated the army of Vladimir Prince Yuri Vsevolodovych.</li>
+                <li><strong>Spring 1238</strong> — The heroic defense of Kozelsk. The city held out for 7 weeks; the Mongols called it the "evil city".</li>
+                <li><strong>1239</strong> — The Mongols captured Pereyaslav and Chernihiv.</li>
+                <li><strong>September 1240</strong> — The siege of Kyiv.</li>
+            </ul>
+            
+            <h3>🏛️ The Fall of Kyiv (1240)</h3>
+            <p>In <strong>September 1240</strong>, a massive Mongol army led by Batu Khan approached Kyiv. At that time, Prince <strong>Danylo of Halych</strong> ruled Kyiv, but he left the city under the command of voivode <strong>Dmytro</strong>. The defense of Kyiv became a symbol of courage. Particularly fierce fighting occurred around the <strong>Tithe Church</strong> — the last stronghold of the defenders. People hid in the church, but the Mongols brought down the walls, and the church collapsed with the people inside. On <strong>December 6, 1240</strong>, Kyiv fell. The city was almost completely destroyed, most of the population killed or enslaved. <strong>St. Sophia Cathedral</strong> miraculously survived — the Mongols looted it but did not destroy it. From this moment began the era of <strong>Mongol-Tatar Yoke</strong>, which lasted almost 240 years.</p>
+            
+            <h3>📜 What Was the Mongol-Tatar Yoke?</h3>
+            <p>After the conquest, the Rus' principalities became vassals of the <strong>Golden Horde</strong> — a state created by Batu Khan on the territory of modern-day Kazakhstan and southern Russia. Princes no longer ruled independently — they had to travel to the Horde and receive a <strong>yarlyk</strong> (permission) to rule. In addition, the Rus' lands had to pay heavy <strong>tribute</strong> — a tenth of all harvests, furs, silver, and later even people for the Mongol army. The tribute was collected by special officials — <strong>baskaks</strong> — who lived in Rus' cities and brutally suppressed any resistance.</p>
+            
+            <h3>🔥 Consequences of the Invasion for Kyivan Rus</h3>
+            <p>The Mongol invasion had catastrophic consequences:</p>
+            <ul>
+                <li><strong>Destruction of cities</strong> — of 74 large cities of Kyivan Rus, the Mongols destroyed 49, of which 14 never recovered.</li>
+                <li><strong>Decline of crafts</strong> — many artisans were killed or enslaved; the secrets of some technologies (such as glassmaking for stained glass and cloisonné enamel) were lost forever.</li>
+                <li><strong>Cultural decline</strong> — stone church construction ceased, chronicle writing declined.</li>
+                <li><strong>Decline of Kyiv</strong> — the city lost its status as a political and cultural center. Power shifted to the northeast — to Vladimir and Moscow.</li>
+                <li><strong>Isolation from Europe</strong> — the Mongol invasion cut off the Rus' lands from cultural and economic ties with Western Europe.</li>
+            </ul>
+            
+            <h3>⛪ The Fate of St. Sophia Cathedral After the Invasion</h3>
+            <p>As mentioned, <strong>St. Sophia Cathedral</strong> miraculously survived. During the 13th-14th centuries, the cathedral stood half-ruined. The Mongols tore off precious coverings, damaged some mosaics, but the temple itself remained standing. In the 14th century, Kyiv came under the control of the <strong>Grand Duchy of Lithuania</strong>, and later — <strong>Poland</strong>. Sophia gradually fell into decline, needed repairs, but was not destroyed. In the 15th-16th centuries, the cathedral continued to be used for services, though not as lavish as in the time of Yaroslav the Wise.</p>
+            
+            <h3>📖 Kyiv Under Lithuanian and Polish Rule (1362-1648)</h3>
+            <p>After the weakening of the Golden Horde in the second half of the 14th century, Kyiv came under the control of the <strong>Grand Duchy of Lithuania</strong>. Lithuanian princes <strong>Gediminas</strong> and <strong>Algirdas</strong> incorporated Ukrainian lands into their state. Unlike the Mongols, the Lithuanians did not destroy cities and churches. Kyiv gradually began to revive. In the 15th century, the Principality of Kyiv was restored, ruled by Orthodox princes of the Olelkovych family. In <strong>1470</strong>, the last Kyivan prince, Semen Olelkovych, died, and Kyiv came under direct Lithuanian rule.</p>
+            <p>In <strong>1569</strong>, the <strong>Union of Lublin</strong> took place — Lithuania and Poland united into one state — the <strong>Polish-Lithuanian Commonwealth (Rzeczpospolita)</strong>. Kyiv and most Ukrainian lands were transferred to Poland. Active Polonization and Catholicization of the Ukrainian population began. The Orthodox Church suffered oppression. At this time, the influence of the <strong>Union of Brest (1596)</strong> grew — the union of part of the Orthodox bishops with the Catholic Church, which led to the creation of the <strong>Greek Catholic (Uniate) Church</strong>. Many Orthodox churches, including St. Sophia of Kyiv, came under threat of being transferred to the Uniates.</p>
+            
+            <h3>⛪ The Revival of St. Sophia Cathedral under Petro Mohyla (1630s-1640s)</h3>
+            <p>In the <strong>1630s</strong>, Metropolitan of Kyiv <strong>Petro Mohyla</strong> (1596-1647) began a large-scale revival of Orthodoxy in Ukrainian lands. He was an outstanding church figure, scholar, and patron of the arts. Among his most important deeds:</p>
+            <ul>
+                <li><strong>Restoration of St. Sophia Cathedral</strong> — the cathedral was cleaned of debris, partially repaired, and ancient mosaics and frescoes were protected. Petro Mohyla saved Sophia from final ruin.</li>
+                <li><strong>Founding of the Kyivan Mohyla Academy (1632)</strong> — the first higher education institution in Eastern Europe, which trained the Orthodox elite.</li>
+                <li><strong>Struggle against Uniatism</strong> — Petro Mohyla defended Orthodox churches from being transferred to the Uniates.</li>
+                <li><strong>Publication of Orthodox liturgical books</strong> — he standardized worship services, creating unified standards.</li>
+            </ul>
+            <p>Thanks to Petro Mohyla, St. Sophia Cathedral began to revive. In the 1640s, the cathedral once again became an important spiritual center of Kyiv. The year <strong>1648</strong> was a turning point — the <strong>Khmelnytsky Uprising</strong> began, which changed the fate of Ukraine.</p>
+            
+            <h3>📅 Summary of the Period 1223-1648</h3>
+            <p>Over these <strong>325 years</strong>, Kyivan Rus traveled from a powerful state to complete decline, then partial revival under Lithuanian and Polish rule. The Mongol invasion was the <strong>greatest catastrophe</strong> in the history of the ancient Rus' state. Kyiv forever lost its status as a political center. However, the Orthodox faith and cultural traditions <strong>did not disappear</strong> — they were preserved thanks to figures like Petro Mohyla. It was during this period that the Ukrainian Cossacks began to form, who in 1648 launched an uprising that led to the creation of the <strong>Hetmanate</strong> — a Ukrainian Cossack state.</p>
+        </div>`
+},
+'cossack-era-1658-1709': {
+        year: '1658-1709',
+        titleUA: 'Козацька доба: Гетьманщина та Мазепа',
+        titleEN: 'The Cossack Era: Hetmanate and Mazepa',
+        images: ['images/cossack-era-1658-1709/cossack-era-01.jpg','images/cossack-era-1658-1709/cossack-era-02.jpg','images/cossack-era-1658-1709/cossack-era-03.jpg',],
+        
+        contentUA: `<div class="modal-year">1658-1709</div>
+        <h2 class="modal-title">Козацька доба: Гетьманщина та Мазепа (1658-1709)</h2>
+        <div class="modal-text">
+            
+            <h3>🌾 Зародження козацтва: як усе починалося</h3>
+            <p>Уявіть собі Україну кінця 15 століття. Південні степи — це дике, небезпечне місце. Тут немає ні кордонів, ні законів. Є тільки вітер, ковила, татари, які щороку приходять по ясир (полонених), і люди, яких це все втомило [citation:6].</p>
+            <p>Слово «козак» прийшло з тюркської мови — «kazak» означало «вільна людина», «шукач пригод», «вартовий» [citation:6]. Спочатку так називали чоловіків, які йшли в степ на сезонну роботу: рибалку, полювання, бортництво (збирання дикого меду). Вони йшли туди весною, а поверталися восени. Але що далі, то більше людей залишалося там назавжди.</p>
+            <p>Чому вони тікали? Бо на заході України, яка тоді належала Польщі, життя ставало нестерпним. Поляки запроваджували панщину — селяни працювали на пана по 5-6 днів на тиждень. Судів не було. Пан міг стратити, побити, забрати жінку — і ніхто не заступився. Тож люди брали сокиру, ножа, коня і йшли на південь, у ніщо. Краще померти вільним у степу, ніж жити рабом у пана.</p>
+            <p>Перші козаки були збірними з усіх: українці, білоруси, поляки, молдавани, навіть татари, які не хотіли воювати. Їх не об'єднувала мова чи походження — їх об'єднувала свобода [citation:6]. Вони створили військовий табір — Січ. Січ — це не місто в нашому розумінні. Це острів на Дніпрі (за порогами, звідси «Запорізька Січ»), обнесений валами з колод (засіками). Там стояли курені — довгі хатини, де жили козаки по 30-40 чоловік в одному приміщенні. Ніяких жінок на Січі не було. Це був чоловічий монастир війни, де кожен день міг стати останнім.</p>
+            
+            <h3>🏠 Як козаки жили: день, рік, життя</h3>
+            <p>Уявіть, що ви прокидаєтеся на Січі о 4-й ранку, ще до світанку. Ваш курінь — це довга дерев'яна споруда зі стріхою. Спить у ньому до 50 чоловік пліч-о-пліч на дерев'яних нарах, вкритих рядном або кожухом. У центрі куреня — величезна піч, яка топиться «по-чорному» (без димоходу — дим іде просто в кімнату, потім через отвір у стрісі). Так тепліше, але очі сльозяться весь час [citation:7].</p>
+            <p>Сніданок — сало, хліб і куліш (пшоно, заварене окропом із салом). Ложка у козака за халявою — дерев'яна або металева. Їдять із одного казанка всім куренем. Палиць і виделок немає — тільки ніж, завжди при собі.</p>
+            <p>Вдягнені ви в <strong>шаровари</strong> — величезні штани, такі широкі, що в них можна сховати двох курчат і шаблю. Шаровари підперезані широким поясом — чересом, куди затикають пістолі, люльку, кресало (пристрій для викрешування вогню) [citation:7]. За халявою чобота — завжди ніж або фляга з горілкою. Голова голена, але на маківці залишається довгий чуб — «оселедець» або «чуб». Легенда каже: коли козак помирає, Бог хапає його за цей чуб і витягує в рай [citation:2]. Збоку на голові — люлька за вухом. Козаки курили тютюн постійно, навіть у бою. Свою люльку не давали нікому — це була особиста річ, така ж сакральна, як зброя.</p>
+            <p>Кінь для козака — не просто транспорт. Кінь — це другий «я». Якщо кінь падав у бою, козак мусив його врятувати або добити, щоб не мучився. Кінь козака не тримали в стайні — він спав поруч, біля куреня. Хлопці вчилися їздити верхи з 5 років, спочатку голими ногами, щоб краще відчувати тваринне тіло.</p>
+            <p>У мирний час козаки займалися ремеслами. Січ була величезним економічним центром: там були рибні промисли, млини, кузні, броварні, винниці. Козаки продавали рибу, мед, віск, шкіру, зброю. Була навіть «торгівля з турками» — нелегальна, але всі знали. У Січі діяла своя пошта — гінці їздили по всій Україні з новинами [citation:1].</p>
+            
+            <h3>🍲 Козацька кухня: що їли та пили в степу та на Січі</h3>
+            <p>Козацька кухня — це не те, що ви бачите в ресторані. Це кухня людей, які не знають, коли наступного разу будуть їсти.</p>
+            <p><strong>Основа раціону — сало</strong>. Сало козаки солили, коптили, смажили, їли сирим. Чому? Бо воно не псувалося в походах, давало багато енергії, а головне — не треба було розводити багаття, щоб його приготувати. Відрізав шматок ножем — і в рот. Сало зберігали в дерев'яних бочках, пересипане сіллю. Бочку тягли за собою в поході на возі.</p>
+            <p><strong>Куліш</strong> — пшоно, залите кип'ятком або юшкою, часто зі шкварками. Це була «швидка їжа» того часу: закинув пшоно в казанок на вогнище, додав сала — через 20 хвилин готово. Ложкою. Із того самого казанка їли всім загоном. Ніяких індивідуальних тарілок.</p>
+            <p><strong>Вареники</strong> з'явилися дещо пізніше. А от <strong>борщ</strong> — це справжня козацька страва, але зовсім не така, як ми звикли. Козацький борщ варили на буряковому квасі (замість води), додавали кислицю (квас) і багато сала. М'яса майже не було — дорого. Картоплі теж не було (вона з'явиться в Україні лише в 19 столітті). Тому борщ був рідким, кислим, жирним — ідеальним для того, щоб зігрітися в степу.</p>
+            <p><strong>Горілка</strong> (самогон) — окрема історія. Козаки пили багато, але на Січі діяли суворі правила: пити можна було тільки в шинку (корчмі), а не в курені. Пияцтво в поході каралося смертю — п'яний козак не боєць. Хмельницький особисто розстрілював козаків, які напивалися перед боєм [citation:1]. Горілку робили з пшениці або жита, часто настоювали на перці, меді або травах. Вживали з люлькою: випив чарку, затягнувся димом, щоб «закусити».</p>
+            <p><strong>Кавун</strong> і <strong>дика груша</strong> — це десерт. У степу росли дикі груші — невеликі, тверді, кислі, але козаки їх сушили на зиму, додавали в борщ або просто гризли в поході. Кавуни з'явилися пізніше, але швидко стали улюбленою стравою: не треба варити, не треба солити, просто розбив — і їж.</p>
+            
+            <h3>⚔️ Боротьба: як воювали та вмирали козаки</h3>
+            <p>Уявіть, що ви в поході. Степ, вітер, ви їдете по 50-70 кілометрів на день. Ваш кінь втомився, ви втомилися, але треба. Спека — вас нудить від спраги. Раптом — дозорний кричить: «Татари!» У вас 30 секунд, щоб приготуватися до бою.</p>
+            <p>Козацька тактика — це не лінійний бій, як у європейців. Козаки воювали <strong>табором</strong>: ставили вози в коло, з'єднували їх ланцюгами, і всередину ховали піхоту. Зовні вози обкладали дошками з бійницями — виходила рухома фортеця. Табір міг рухатися — козаки їхали всередині, зовнішній периметр стріляв [citation:4].</p>
+            <p>Козаки першими в Європі почали масово використовувати <strong>вогнепальну зброю</strong> — самопали, пістолі. Але головною зброєю залишалася <strong>шабля</strong>. Шабля — не просто зброя. Шабля — це душа козака. Її передавали від батька до сина. Втратити шаблю в бою — ганьба гірша за смерть. Козаки володіли шаблею блискавично — могли рубати з коня, з землі, з води, навіть лежачи. Існує легенда, що козак міг зарубати ворога, тримаючи шаблю зубами.</p>
+            <p>Чайки — це козацькі кораблі, великі довбанки (видовбані з цілого дерева), обшиті дошками. Вони вміщували до 60 чоловік, були легкими (їх можна було переносити на руках через мілини) і швидкими. На чайках козаки робили неймовірні речі — плавали Чорним морем, грабували турецькі міста (Трапезунд, Синоп, навіть передмістя Стамбула). У 1615 році козаки спалили передмістя Стамбула — турецький султан був у шоці, як ці «голодранці» посміли [citation:4].</p>
+            <p>Але війна — це не тільки героїка. Це кров, бруд, смерть. Козаки вмирали від ран (тоді не було антибіотиків — поріж палець, і через тиждень можеш померти від сепсису), від хвороб (холера, тиф косила цілі загони), у полоні. Полонених козаків турки продавали на ринках рабів у Стамбулі. Жінок забирали в гареми. Чоловіків саджали на галери — гребти до смерті. Тому козаки билися до останнього. Здаватися в полон — означало погодитися на повільну смерть.</p>
+            
+            <h3>📜 Побут і традиції: закони, звичаї, воля</h3>
+            <p>Січ — це не анархія, як багато хто думає. У Січі були суворі закони, і порушення каралося жорстоко [citation:4].</p>
+            <ul>
+                <li><strong>Зрада</strong> — страта. Навіть підозра в зраді могла коштувати голови. Козака, якого спіймали на зв'язках із ворогом, прив'язували до стовпа і розстрілювали з самопалів.</li>
+                <li><strong>Крадіжка</strong> — биття киями до смерті або прив'язування до стовпа на площі, щоб кожен міг плюнути. Січ жила на спільному майні — красти в свого вважалося найнижчим злочином.</li>
+                <li><strong>Бійка без зброї</strong> — штраф на користь скарбниці. Але якщо зі зброєю — смерть. Січ не терпіла внутрішньої ворожнечі — всі кулі мали летіти у ворога, а не в побратима.</li>
+                <li><strong>Несплата боргу</strong> — прив'язували до гармати на три дні. Борги на Січі були суворою справою — слово козака важило більше ніж золото.</li>
+                <li><strong>Пияцтво в поході</strong> — смерть. П'яний козак — це загроза для всього загону. Хмельницький особисто розстрілював таких на місці.</li>
+            </ul>
+            <p>Жінок на Січі не було. Зовсім. Якщо козак приводив жінку — її топили в Дніпрі, а його били киями. Козаки могли мати сім'ї тільки поза Січчю — у містах, на хуторах. На Січ вони приходили як на роботу. Стосунки між козаками були суто чоловічими — братство, яке не передбачало нічого, крім війни. Багато дослідників пишуть, що козаки жили як у сучасному чоловічому монастирі або військовій частині [citation:4].</p>
+            <p>Козаки були дуже релігійними. На Січі була церква (Покровська), ікони стояли в кожному курені. Перед боєм козаки молилися, цілували хрест. Вважалося, що померлий у бою козак одразу потрапляє до раю, незалежно від гріхів. Але якщо козак гине від руки свого ж — його душа вічно блукає степом [citation:2].</p>
+            <p>Вибори гетьмана — це окрема вистава. Збиралася вся Січ на площі. Кричали, стріляли в повітря, били в литаври. Кожен міг запропонувати кандидата. Гетьмана обирали більшістю голосів, але якщо новий гетьман не справлявся — його могли скинути так само швидко. Демократія, але з кулаками [citation:1].</p>
+            
+            <h3>🏛️ Гетьманщина після Хмельницького: шлях до Полтави (1658-1709)</h3>
+            <p>Після смерті Хмельницького в 1657 році почався пекельний період, який назвали «Руїна». Країна розвалилася на шматки. Гетьмани змінювалися як рукавички: Іван Виговський (спробував повернутися до Польщі — не вийшло), Юрій Хмельницький (син Богдана — запив, з'їхав з глузду), Павло Тетеря, Петро Дорошенко [citation:1].</p>
+            <p>1667 рік — чорний рік для України. Польща та Росія підписали Андрусівське перемир'я. Поділили Україну навпіл по Дніпру. Лівобережжя (з Києвом) — Росії. Правобережжя — Польщі. І жодного козака за столом переговорів. Вирішували нашу долю без нас [citation:4]. Це зрада, яку козаки не забудуть ніколи.</p>
+            <p>У 1686 році — «Вічний мир» між Польщею та Росією. Закріпили поділ. Козацька держава, про яку мріяв Хмельницький, перестала існувати. Залишилася тільки автономія на Лівобережжі під протекторатом російського царя [citation:4].</p>
+            <p>І ось тут на сцену виходить <strong>Іван Мазепа</strong>. Він був гетьманом з 1687 по 1709 рік — довше за всіх після Хмельницького. Освічений, розумний, хитрий. Він знав латину, італійську, німецьку. Бував у Європі. Мріяв про незалежну Україну в межах від Сяну до Дону. За нього розквітла козацька культура — будувалися храми в стилі «козацьке бароко» (той самий стиль, у якому надбудували Софію Київську), друкувалися книги, відкривалися школи [citation:4].</p>
+            <p>Але головне — Мазепа зрозумів, що Росія не хоче союзника. Росія хоче раба. Петро I скасовував козацькі вольності одну за одною, забирав право обирати гетьмана, саджав своїх воєвод. Козаки більше не могли терпіти [citation:3].</p>
+            <p>Тоді Мазепа зробив відчайдушний крок: таємно домовився зі шведським королем Карлом XII і з польським королем Станіславом Лещинським. Якщо Швеція переможе Росію — Україна стане незалежною. Але Петро I дізнався про змову.</p>
+            <p>27 червня 1709 року — <strong>Полтавська битва</strong>. Уявіть: степ, ранок, туман. Шведи — професійна армія, найкраща в Європі. Їх 30 тисяч. Козаків Мазепи — 10-15 тисяч. Московитів — 60 тисяч. Петро I вишикував свою армію в лінію, як європейці. Шведи атакували, але росіяни мали перевагу в артилерії — 100 гармат проти 30 шведських.</p>
+            <p>Бій тривав кілька годин. Шведи билися як леви, але сили були нерівні. Карл XII був поранений у ногу, Мазепа рятував його на своїх руках. Коли стало зрозуміло, що все втрачено — залишки шведсько-козацького війська побігли до Дніпра. Петро I святкував перемогу. Україна програла [citation:4].</p>
+            <p>Після Полтави Петро I жорстоко покарав козаків. Батурин — столицю Мазепи — спалили вщент. 6 тисяч мирних жителів було вбито. Гетьманство зберегли, але обмежили до мінімуму. А в 1764 році Катерина II взагалі скасувала козацьку автономію [citation:3].</p>
+            
+            <h3>💔 Що залишилося після козаків?</h3>
+            <p>Козаки програли війну, але виграли пам'ять. Вони не збудували державу, яка проіснувала б довго. Але вони створили міф — міф про свободу, про те, що українець не може бути рабом. Цей міф надихав наступні покоління. І сьогодні, під час війни з Росією, українські солдати теж називають себе козаками. Бо козак — це не національність. Козак — це стан душі [citation:2].</p>
+            <p>Вони залишили нам шаблю, пісні, борщ, шаровари та ідею, що людина має бути вільною. І поки живе ця ідея — живі козаки.</p>
+        </div>`,
+        
+        contentEN: `<div class="modal-year">1658-1709</div>
+        <h2 class="modal-title">The Cossack Era: Hetmanate and Mazepa (1658-1709)</h2>
+        <div class="modal-text">
+            
+            <h3>🌾 The Origins of the Cossacks: How It All Began</h3>
+            <p>Imagine Ukraine at the end of the 15th century. The southern steppes are a wild, dangerous place. No borders, no laws. Only wind, feather grass, Tatars who come every year for captives, and people who are tired of it all [citation:6].</p>
+            <p>The word "Cossack" comes from Turkic — "kazak" meant "free person," "adventurer," "guard" [citation:6]. Initially, it referred to men who went into the steppe for seasonal work: fishing, hunting, beekeeping. They went in spring and returned in autumn. But more and more people stayed forever.</p>
+            <p>Why did they flee? Because in western Ukraine (then under Poland), life was unbearable. The Poles introduced serfdom — peasants worked for their lords 5-6 days a week. No courts. The lord could execute, beat, take your wife — and no one would intervene. So people took an axe, a knife, a horse, and went south into nothingness. Better to die free in the steppe than live as a slave under a lord [citation:6].</p>
+            <p>The first Cossacks were a mix of everyone: Ukrainians, Belarusians, Poles, Moldovans, even Tatars who didn't want to fight. They were united not by language or origin — but by freedom [citation:6]. They created a military camp — the Sich. The Sich was an island on the Dnipro River (beyond the rapids, hence "Zaporizhian Sich"), surrounded by log palisades. There stood kureni — long huts where 30-40 Cossacks lived in one room. No women in the Sich at all. It was a male monastery of war, where every day could be your last.</p>
+            
+            <h3>🏠 How the Cossacks Lived: A Day, A Year, A Life</h3>
+            <p>Imagine waking up in the Sich at 4 AM, before dawn. Your kuren is a long wooden structure with a thatched roof. Up to 50 people sleep side by side on wooden planks covered with coarse linen or sheepskin. In the center of the kuren is a massive stove that is fired "black" (no chimney — the smoke goes directly into the room, then out through a hole in the roof). It's warmer, but your eyes are constantly watering [citation:7].</p>
+            <p>Breakfast — salo (cured pork fat), bread, and kulish (millet boiled with salo). Your spoon is tucked behind your boot — wooden or metal. Everyone eats from a single pot. No forks — just a knife, always on you.</p>
+            <p>You wear <strong>sharovary</strong> — enormous pants so wide you could hide two chicks and a sabre in them. The sharovary are cinched with a wide belt — a cheres — where you tuck pistols, a pipe, a flint [citation:7]. Behind the boot — always a knife or a flask of horilka (moonshine). Your head is shaved, but a long lock remains on top — the "oseledets" or "chub." Legend says: when a Cossack dies, God grabs him by this lock and pulls him up to heaven [citation:2]. A pipe sits behind your ear. Cossacks smoked constantly, even in battle. They never lent their pipe to anyone — it was as sacred as their weapon.</p>
+            <p>A horse to a Cossack is not just transport. It's a second self. If a horse fell in battle, the Cossack had to save it or finish it off so it wouldn't suffer. Horses were not kept in stables — they slept next to the kuren. Boys learned to ride at age 5, first with bare feet to better feel the animal's body.</p>
+            <p>In peacetime, Cossacks practiced crafts. The Sich was a huge economic center: fisheries, mills, forges, breweries, distilleries. They sold fish, honey, wax, leather, weapons. There was even "trade with the Turks" — illegal, but everyone knew. The Sich had its own postal service — couriers rode across Ukraine with news [citation:1].</p>
+            
+            <h3>🍲 Cossack Cuisine: What They Ate and Drank in the Steppe and the Sich</h3>
+            <p>Cossack cuisine is not what you see in restaurants. It's the cuisine of people who don't know when their next meal will be.</p>
+            <p><strong>The foundation of their diet — salo.</strong> They salted it, smoked it, fried it, ate it raw. Why? Because it didn't spoil on campaigns, provided energy, and — most importantly — didn't require building a fire to prepare. Cut a piece with a knife and into your mouth. Salo was stored in wooden barrels layered with salt. The barrel was dragged behind them on campaign.</p>
+            <p><strong>Kulish</strong> — millet boiled in water or broth, often with cracklings. It was the "fast food" of that era: throw millet into a pot over a fire, add salo — ready in 20 minutes. With a spoon. Everyone ate from the same pot. No individual plates.</p>
+            <p><strong>Borshch</strong> — the real Cossack dish, but not the one we know. Cossack borshch was made with beet kvass (instead of water), added sour liquid, and lots of salo. Almost no meat — too expensive. No potatoes either (they didn't appear in Ukraine until the 19th century). So borshch was thin, sour, fatty — perfect for warming up in the steppe.</p>
+            <p><strong>Horilka</strong> (moonshine) — a separate story. Cossacks drank a lot, but the Sich had strict rules: you could only drink in the tavern, not in the kuren. Drinking during a campaign was punishable by death — a drunk Cossack is no soldier. Khmelnytsky personally shot Cossacks who got drunk before battle [citation:1]. Horilka was made from wheat or rye, often infused with pepper, honey, or herbs. Drunk with a pipe: drink a shot, take a drag of smoke to "chase" it.</p>
+            
+            <h3>⚔️ The Struggle: How Cossacks Fought and Died</h3>
+            <p>Imagine you're on campaign. The steppe, the wind, you ride 50-70 kilometers a day. Your horse is tired, you're tired, but you must go on. Heat — you're nauseous from thirst. Suddenly — a scout shouts: "Tatars!" You have 30 seconds to prepare for battle.</p>
+            <p>Cossack tactics were not linear battle like the Europeans. They fought using the <strong>tabor</strong> (wagon fort): put wagons in a circle, chain them together, hide infantry inside. Outside, the wagons are covered with planks with loopholes — a movable fortress. The tabor could move — Cossacks rode inside, the outer perimeter shot [citation:4].</p>
+            <p>Cossacks were the first in Europe to widely use <strong>firearms</strong> — matchlocks, pistols. But the primary weapon remained the <strong>sabre</strong>. The sabre was not just a weapon. It was a Cossack's soul. Passed from father to son. Losing a sabre in battle was worse than death. Cossacks wielded the sabre with lightning speed — could slash from horse, from the ground, from water, even lying down.</p>
+            <p><strong>Chaiky</strong> — Cossack ships, large dugouts (carved from a single tree), planked over. They held up to 60 men, were light (could be carried over shoals) and fast. On chaiky, Cossacks did incredible things — sailed the Black Sea, raided Turkish cities (Trebizond, Sinop, even the outskirts of Istanbul). In 1615, Cossacks burned the outskirts of Istanbul — the Sultan was shocked that these "ragamuffins" dared [citation:4].</p>
+            <p>But war is not only heroics. It's blood, mud, death. Cossacks died from wounds (no antibiotics — cut your finger, and a week later you could die from sepsis), from diseases (cholera, typhus wiped out entire detachments), in captivity. Captured Cossacks were sold as slaves in Istanbul markets. Women went to harems. Men were sent to galleys — to row until death. So Cossacks fought to the last. Surrendering meant accepting slow death.</p>
+            
+            <h3>📜 Daily Life and Traditions: Laws, Customs, Freedom</h3>
+            <p>The Sich was not anarchy, as many think. The Sich had strict laws, and violations were punished harshly [citation:4].</p>
+            <ul>
+                <li><strong>Betrayal</strong> — execution. Even suspicion of betrayal could cost your head.</li>
+                <li><strong>Theft</strong> — beating with sticks to death or tying to a pole in the square for public shaming.</li>
+                <li><strong>Fight without weapons</strong> — fine. With weapons — death.</li>
+                <li><strong>Unpaid debt</strong> — tied to a cannon for three days.</li>
+                <li><strong>Drinking during campaign</strong> — death.</li>
+            </ul>
+            <p>No women in the Sich. If a Cossack brought a woman — she was drowned, he was beaten with sticks [citation:4].</p>
+            <p>Cossacks were very religious. There was a church in the Sich, icons in every kuren. Before battle, they prayed, kissed the cross. Dying in battle guaranteed heaven [citation:2].</p>
+            <p>Hetman elections were a spectacle. The whole Sich gathered on the square. Shouting, shooting in the air, beating drums. Anyone could propose a candidate. Democracy — but with fists [citation:1].</p>
+            
+            <h3>🏛️ The Hetmanate After Khmelnytsky: The Path to Poltava (1658-1709)</h3>
+            <p>After Khmelnytsky's death in 1657, a hellish period began — "The Ruin." Hetmans changed like gloves: Ivan Vyhovsky, Yurii Khmelnytsky, Pavlo Teteria, Petro Doroshenko [citation:1].</p>
+            <p>1667 — a black year. Poland and Russia signed the Truce of Andrusovo. They divided Ukraine along the Dnipro. Left Bank (with Kyiv) — Russia. Right Bank — Poland. No Cossack at the negotiating table. Our fate decided without us [citation:4].</p>
+            <p>Then came <strong>Ivan Mazepa</strong>. Hetman from 1687 to 1709 — longer than anyone after Khmelnytsky. Educated, intelligent, cunning. He knew Latin, Italian, German. Traveled to Europe. Dreamed of an independent Ukraine within its ethnographic borders. Under him, Cossack culture flourished — churches were built in "Cossack Baroque" style, books were printed, schools opened [citation:4].</p>
+            <p>But Mazepa realized: Russia wants a slave, not an ally. Peter I abolished Cossack liberties one by one, took away the right to elect hetmans, installed his own governors [citation:3]. Mazepa made a desperate move: a secret alliance with Swedish King Charles XII and Polish King Stanisław Leszczyński.</p>
+            <p>June 27, 1709 — <strong>Battle of Poltava</strong>. Sweden vs. Russia. The Swedes attacked like lions, but Russia had artillery advantage — 100 cannons vs. 30. When all was lost — Mazepa saved the wounded Charles XII in his arms. Ukraine lost [citation:4].</p>
+            <p>After Poltava, Peter I brutally punished the Cossacks. Baturyn — Mazepa's capital — was burned to the ground. 6,000 civilians killed. Hetmanship survived but was severely restricted. In 1764, Catherine II abolished Cossack autonomy altogether [citation:3].</p>
+            
+            <h3>💔 What Remained After the Cossacks?</h3>
+            <p>The Cossacks lost the war — but won the memory. They didn't build a lasting state. But they created a myth — a myth of freedom, that a Ukrainian cannot be a slave. This myth inspired generations. Today, during the war with Russia, Ukrainian soldiers also call themselves Cossacks. Because Cossack — is not a nationality. It's a state of mind [citation:2].</p>
+            <p>They left us the sabre, songs, borshch, sharovary, and the idea that a person must be free. And as long as this idea lives — the Cossacks live.</p>
+        </div>`
+
+},
+'НАЗВА_ВАШОГО_ID3': {
+    year: '988',
+    titleUA: 'Хрещення Русі',
+    titleEN: 'Baptism of Rus',
+    images: ['images/baptism.jpg'], // ваше фото
+    contentUA: `<div class="modal-year">988</div><h2 class="modal-title">Хрещення Русі</h2><div class="modal-text"><p>Ваш детальний текст про хрещення...</p></div>`,
+    contentEN: `...`
+},'НАЗВА_ВАШОГО_ID4': {
+    year: '988',
+    titleUA: 'Хрещення Русі',
+    titleEN: 'Baptism of Rus',
+    images: ['images/baptism.jpg'], // ваше фото
+    contentUA: `<div class="modal-year">988</div><h2 class="modal-title">Хрещення Русі</h2><div class="modal-text"><p>Ваш детальний текст про хрещення...</p></div>`,
+    contentEN: `...`
+},
+'cossack-1648': {
+    year: '1648',
+    titleUA: 'Козацький Гетьманат',
+    titleEN: 'Cossack Hetmanate',
+    images: ['images/cossack.jpg'],
+    contentUA: `...`,
+    contentEN: `...`
+},
+
+        };
+
+        // ========== ФУНКЦІЇ ДЛЯ ГАЛЕРЕЇ (ТІ Ж САМІ) ==========
+        let currentLang = 'ua';
+        let currentEventId = null;
+        let currentImages = [];
+
+        const modal = document.getElementById('detailModal');
+        const modalBody = document.getElementById('modalBody');
+        const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+        const fullscreenImage = document.getElementById('fullscreenImage');
+
+        function createGallery(images) {
+            if (!images || images.length === 0) return '';
+            let html = '<div class="modal-gallery"><div class="main-image-container" id="mainImageContainer">';
+            html += `<img src="${images[0]}" alt="Gallery" class="main-image" id="mainGalleryImage" onerror="this.src='https://placehold.co/800x400/1a1a1a/ffd700?text=Image+Not+Found'"></div>`;
+            if (images.length > 1) {
+                html += '<div class="thumbnail-grid" id="thumbnailGrid">';
+                images.forEach((img, idx) => {
+                    html += `<img src="${img}" class="thumbnail ${idx === 0 ? 'active' : ''}" data-index="${idx}" onerror="this.src='https://placehold.co/80x80/1a1a1a/ffd700?text=No+Image'">`;
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function attachThumbnailEvents(images) {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.getElementById('mainGalleryImage');
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(thumb.getAttribute('data-index'));
+                    if (mainImage) mainImage.src = images[index];
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    const container = document.getElementById('mainImageContainer');
+                    if (container) container.onclick = () => openFullscreen(images[index]);
+                });
+            });
+        }
+
+        function openFullscreen(src) {
+            fullscreenImage.src = src;
+            fullscreenOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFullscreen() {
+            fullscreenOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openModal(eventId) {
+            const details = eventDetails[eventId];
+            if (!details) return;
+            currentEventId = eventId;
+            currentImages = details.images || [];
+            const content = currentLang === 'ua' ? details.contentUA : details.contentEN;
+            modalBody.innerHTML = createGallery(currentImages) + content;
+            if (currentImages.length > 1) attachThumbnailEvents(currentImages);
+            const mainContainer = document.getElementById('mainImageContainer');
+            if (mainContainer && currentImages[0]) {
+                mainContainer.onclick = () => openFullscreen(currentImages[0]);
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.event-card').forEach(card => {
+            const id = card.getAttribute('data-event-id');
+            if (id && eventDetails[id]) card.addEventListener('click', () => openModal(id));
+        });
+
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('fullscreenCloseBtn').addEventListener('click', closeFullscreen);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        fullscreenOverlay.addEventListener('click', (e) => { if (e.target === fullscreenOverlay) closeFullscreen(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (fullscreenOverlay.classList.contains('active')) closeFullscreen();
+                else if (modal.classList.contains('active')) closeModal();
+            }
+        });
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.card-title').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.card-description').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            if (currentEventId && modal.classList.contains('active')) {
+                const details = eventDetails[currentEventId];
+                if (details) {
+                    const content = lang === 'ua' ? details.contentUA : details.contentEN;
+                    modalBody.innerHTML = createGallery(currentImages) + content;
+                    if (currentImages.length > 1) attachThumbnailEvents(currentImages);
+                    const mainContainer = document.getElementById('mainImageContainer');
+                    if (mainContainer && currentImages[0]) mainContainer.onclick = () => openFullscreen(currentImages[0]);
+                }
+            }
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => updateLanguage(btn.getAttribute('data-lang')));
+        });
+
+        document.getElementById('backButton')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.history.back();
+        });
+
+        updateLanguage('ua');
+    </script>
+</body>
+</html>

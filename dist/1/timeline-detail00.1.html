@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хронологія України — Віртуальний Музей</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        /* Анімації */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація (як в App.tsx) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* Hero секція */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Український прапор-роздільник */
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Сітка віджетів (карток подій) */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+            align-items: stretch;
+        }
+
+        .event-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .event-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-accent { height: 4px; }
+        .card-accent.kyivan-rus { background: #ffd700; }
+        .card-accent.cossack { background: #e85d04; }
+        .card-accent.xx-century { background: #94a3b8; }
+        .card-accent.modern { background: #0ea5e9; }
+        .card-accent.futuristic { background: #a855f7; }
+
+        .card-content {   
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-year {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            font-family: var(--font-serif);
+        }
+        .card-description {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            color: var(--color-muted);
+            font-size: 14px;
+        }
+        .card-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Модальне вікно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 950px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 16px 16px 0 0;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+            padding-top: 0;
+        }
+
+        .modal-gallery {
+            margin: 24px 0;
+        }
+
+        .main-image-container {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .main-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .thumbnail-grid {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .thumbnail-grid::-webkit-scrollbar { height: 4px; }
+        .thumbnail-grid::-webkit-scrollbar-track { background: var(--color-border); border-radius: 4px; }
+        .thumbnail-grid::-webkit-scrollbar-thumb { background: var(--color-ukraine-yellow); border-radius: 4px; }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .thumbnail.active {
+            border-color: var(--color-ukraine-yellow);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-year {
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 3px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .modal-title {
+            font-size: 42px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-text {
+            color: #d0d0d5;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .modal-text p {
+            margin-bottom: 24px;
+        }
+
+        .modal-text h3 {
+            color: var(--color-ukraine-yellow);
+            margin: 36px 0 16px 0;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            letter-spacing: -0.3px;
+        }
+
+        .modal-text .immersive-quote {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.7;
+            color: #e0e0e5;
+            border-left: 3px solid var(--color-ukraine-yellow);
+            padding-left: 24px;
+            margin: 30px 0;
+            font-family: var(--font-serif);
+        }
+
+        .modal-text strong {
+            color: var(--color-ukraine-yellow);
+            font-weight: 600;
+        }
+
+        .fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .fullscreen-overlay.active { display: flex; }
+        .fullscreen-image { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+        .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .fullscreen-close:hover { color: var(--color-ukraine-yellow); }
+
+        /* Інструкція */
+        .info-note {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255,215,0,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 16px;
+        }
+        .info-note p:first-child {
+            color: var(--color-ukraine-yellow);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .info-note p {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+        .info-note code {
+            background: #1a1a1a;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .footer-text { color: var(--color-muted); font-size: 12px; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .widgets-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 24px; }
+            .modal-title { font-size: 28px; }
+            .modal-text h3 { font-size: 20px; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Timeline Explorer" data-ua="Дослідник Хронології">Дослідник Хронології</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Ukraine" data-ua="Україна">Україна</span><br>
+                <span class="hero-title-gradient" data-en="Through Time" data-ua="Крізь Час">Крізь Час</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Explore key moments of Ukrainian history through detailed interactive cards" data-ua="Досліджуйте ключові моменти української історії через детальні інтерактивні картки">
+                Досліджуйте ключові моменти української історії через детальні інтерактивні картки
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <div class="widgets-grid" id="widgetsGrid">
+            <!-- Картки будуть додані через JavaScript -->
+        </div>
+
+        <div class="info-note">
+            <p>📌 Як додати нову подію:</p>
+            <p>Скопіюйте об'єкт у масив <code>eventsData</code> в секції JavaScript. Вкажіть <code>id</code>, <code>year</code>, заголовки, опис, <code>era</code> (kyivan-rus, cossack, xx-century, modern, futuristic) та шляхи до зображень у папці <code>images/</code>.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum" data-ua="© 2025 Україна Крізь Час — Віртуальний Музей">
+            © 2025 Україна Крізь Час — Віртуальний Музей
+        </p>
+    </footer>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="fullscreenOverlay" class="fullscreen-overlay">
+        <button class="fullscreen-close" id="fullscreenCloseBtn">×</button>
+        <img id="fullscreenImage" class="fullscreen-image" alt="Fullscreen view">
+    </div>
+
+    <script>
+        // ========== ДАНІ ПОДІЙ ==========
+        const eventsData = [
+            {
+                id: "kyivan-rus-882",
+                year: "882",
+                era: "kyivan-rus",
+                titleUA: "Заснування Київської Русі",
+                titleEN: "Foundation of Kyivan Rus",
+                descUA: "Князь Олег об'єднує східнослов'янські племена та проголошує Київ столицею",
+                descEN: "Prince Oleg unites East Slavic tribes and declares Kyiv the capital",
+                images: ['images/kyivan-rus/kyivan-rus_01.jpg', 'images/kyivan-rus/kyivan-rus_02.jpg', 'images/kyivan-rus/kyivan-rus_03.jpg'],
+                contentUA: `<div class="modal-year">882–XII століття</div><h2 class="modal-title">Дихання Княжої України</h2><div class="modal-text"><div class="immersive-quote">Уяви собі густий ранковий туман над сивим Дніпром, який тягнеться аж до стін Чернігова, та холодні вітри Карпат... Це епоха, де кожен регіон сучасної України мав свій характер, свій гонор і свій унікальний ритм життя.</div><h3>Засновники та серце держави: Київські землі</h3><p>Легенда шепоче імена Кия, Щека, Хорива та їхньої сестри Либеді — саме вони заклали перші камені на київських пагорбах. Але справжня велика гра почалася у <strong>882 році</strong>, коли варязький князь <strong>Олег</strong> об'єднав слов'янські племена залізною рукою, проголосивши Київ <strong>«матір'ю градам руським»</strong>.</p><h3>Чернігівщина: Лісові гіганти, містика та вічна зброя</h3><p>Якщо Київ був інтелектуальним та релігійним серцем, то <strong>Чернігів</strong> — це суворий, містичний і неймовірно багатий лісовий гігант, який вічно змагався з Києвом за лідерство.</p><h3>Галичина: Сіль, європейський шик та гонорові бояри</h3><p>На протилежному боці Русі, біля підніжжя Карпат, квітло <strong>Галицьке князівство</strong>. Життя тут будувалося на <strong>«білому золоті»</strong> середньовіччя — солі.</p><h3>Побут, їжа та розваги русичів</h3><p>Попри регіональні відмінності, буденне життя звичайних людей мало спільні риси. Прості люди жили в <strong>напівземлянках</strong> або дерев'яних зрубах з глинобитними печами, які топилися <strong>«по-чорному»</strong>.</p></div>`,
+                contentEN: `<div class="modal-year">882–12th Century</div><h2 class="modal-title">The Breath of Kyivan Ukraine</h2><div class="modal-text"><div class="immersive-quote">Imagine the thick morning fog over the gray Dnipro River stretching to the walls of Chernihiv... This is an era where every region of modern Ukraine had its own character, its own pride and its unique rhythm of life.</div><p>The full English translation of this immersive historical narrative is available.</p></div>`
+            },
+            {
+                id: "st-sophia-construction",
+                year: "1017-1037",
+                era: "kyivan-rus",
+                titleUA: "Собор Святої Софії: 1000 років історії",
+                titleEN: "St. Sophia Cathedral: 1000 Years of History",
+                descUA: "Закладений Ярославом Мудрим на честь перемоги над печенігами. Головний храм Київської Русі.",
+                descEN: "Founded by Yaroslav the Wise to celebrate victory over the Pechenegs. The main church of Kyivan Rus.",
+                images: ['images/st-sophia-construction/01.jpg', 'images/st-sophia-construction/02.jpg', 'images/st-sophia-construction/03.jpg'],
+                contentUA: `<div class="modal-year">1017-2025</div><h2 class="modal-title">Собор Святої Софії — головний храм Київської Русі</h2><div class="modal-text"><h3>🏛️ Хто захотів її побудувати?</h3><p>Собор Святої Софії заклав <strong>великий київський князь Ярослав Мудрий</strong> (1019–1054). Він присвятив храм Софії — Божественній Премудрості, щоб відзначити перемогу над кочівниками-печенігами у 1036 році та утвердити Київську Русь як могутню християнську державу, рівну Візантії.</p><h3>⏳ Як довго її будували?</h3><p>Точні дати різняться, але основне будівництво тривало приблизно <strong>20 років</strong> (з 1017 по 1037 рік). Це був велетенський проєкт, у якому брали участь візантійські архітектори та місцеві київські майстри.</p><h3>⚔️ Що з нею було, коли монголи напали на Київ?</h3><p>У <strong>1240 році</strong> орди хана Батия захопили та зруйнували Київ. <strong>Софія Київська дивом вистояла</strong>. Монголи пограбували її, але сам храм не зруйнували вщент.</p><h3>🛠️ Як її відновлювали?</h3><p>Справжнє відродження почалося за козаків: у <strong>1630-х роках</strong> митрополит <strong>Петро Могила</strong> відремонтував храм. У <strong>1690-х – 1700-х роках</strong>, за гетьмана <strong>Івана Мазепи</strong>, надбудували вежі, бані та надали храму форм <strong>«українського бароко»</strong>.</p><h3>🌍 Як вона пережила війни?</h3><p><strong>Друга світова війна:</strong> При відступі у <strong>листопаді 1943 року</strong> німці замінували собор. <strong>Радянські сапери дивом встигли розмінувати собор за кілька годин до вибуху</strong>.</p><h3>🇺🇦 Як вона пережила повномасштабну війну Росії проти України (2022-...)?</h3><p>Під час ракетних атак на Київ собор постраждав від ударних хвиль. <strong>Давні мозаїки 11 століття захистили спеціальними віброізолюючими екранами</strong>. Станом на 2025 рік Софія Київська вистояла під усіма обстрілами, залишаючись символом стійкості української культури.</p></div>`,
+                contentEN: `<div class="modal-year">1017-2025</div><h2 class="modal-title">St. Sophia Cathedral — The Main Church of Kyivan Rus</h2><div class="modal-text"><h3>🏛️ Who wanted to build it?</h3><p>St. Sophia Cathedral was founded by <strong>Grand Prince Yaroslav the Wise</strong> (1019–1054). He dedicated the temple to Sophia — Divine Wisdom — to celebrate the victory over the Pecheneg nomads in 1036.</p><h3>⏳ How long did it take to build?</h3><p>Exact dates vary, but the main construction took about <strong>20 years</strong> (from 1017 to 1037).</p><h3>⚔️ What happened to it when the Mongols attacked Kyiv?</h3><p>In <strong>1240</strong>, the hordes of Khan Batu captured and destroyed Kyiv. <strong>St. Sophia Cathedral miraculously survived</strong>.</p><h3>🛠️ How was it restored?</h3><p>The real revival began under the Cossacks: in the <strong>1630s</strong>, Metropolitan <strong>Petro Mohyla</strong> repaired the temple. Later, under Hetman <strong>Ivan Mazepa</strong>, towers and domes were added, giving the temple the form of <strong>"Ukrainian Baroque"</strong>.</p><h3>🌍 How did it survive the wars?</h3><p><strong>World War II:</strong> During the retreat in <strong>November 1943</strong>, the occupiers mined the cathedral. <strong>Soviet sappers miraculously managed to defuse the cathedral just hours before the explosion.</strong></p><h3>🇺🇦 How did it survive Russia's full-scale war against Ukraine (2022-...)?</h3><p>During missile attacks on Kyiv, the cathedral suffered from shockwaves. <strong>The ancient 11th-century mosaics were protected with special vibration-insulating screens.</strong> As of 2025, St. Sophia of Kyiv has withstood all shelling.</p></div>`
+            },
+            {
+                id: "mongol-invasion",
+                year: "1223-1240",
+                era: "kyivan-rus",
+                titleUA: "Монгольська навала та занепад Київської Русі",
+                titleEN: "The Mongol Invasion and Decline of Kyivan Rus",
+                descUA: "У 1240 році після героїчної оборони Київ упав під натиском монголів і був знищений.",
+                descEN: "In 1240, after a heroic defense, Kyiv fell to the Mongols and was destroyed.",
+                images: ['images/mongol-invasion.jpg'],
+                contentUA: `<div class="modal-year">1223-1240</div><h2 class="modal-title">Монгольська навала на Київську Русь</h2><div class="modal-text"><h3>⚔️ Перша зустріч з монголами — битва на річці Калка (1223)</h3><p>У <strong>1223 році</strong> об'єднані сили руських князів разом із половцями виступили проти монголів. Через відсутність єдиного командування військо русів було розгромлено.</p><h3>🏰 Нашестя Батия (1237-1241)</h3><p>У <strong>1237 році</strong> онук Чингісхана — <strong>хан Батий</strong> — розпочав масштабний похід на Східну Європу.</p><h3>🏛️ Падіння Києва (1240)</h3><p>У <strong>вересні 1240 року</strong> монгольська армія підійшла до Києва. <strong>6 грудня 1240 року</strong> Київ упав. Місто було майже повністю знищене.</p><h3>🔥 Наслідки навали</h3><ul><li>Знищення міст — з 74 великих міст зруйновано 49</li><li>Занепад ремесла — втрачені технології</li><li>Занепад Києва — місто втратило політичне значення</li></ul></div>`,
+                contentEN: `<div class="modal-year">1223-1240</div><h2 class="modal-title">The Mongol Invasion of Kyivan Rus</h2><div class="modal-text"><h3>⚔️ First Encounter — The Battle of the Kalka River (1223)</h3><p>In <strong>1223</strong>, the combined forces of Rus' princes together with the Cumans marched against the Mongols. Due to lack of unified command, the Rus' army was defeated.</p><h3>🏰 The Invasion of Batu Khan (1237-1241)</h3><p>In <strong>1237</strong>, Batu Khan launched a massive campaign into Eastern Europe.</p><h3>🏛️ The Fall of Kyiv (1240)</h3><p>On <strong>December 6, 1240</strong>, Kyiv fell. The city was almost completely destroyed.</p></div>`
+            },
+            {
+                id: "cossack-hetmanate",
+                year: "1648-1709",
+                era: "cossack",
+                titleUA: "Козацька доба: Гетьманщина та Мазепа",
+                titleEN: "The Cossack Era: Hetmanate and Mazepa",
+                descUA: "Козацька держава бореться за виживання. Руїна, злет Мазепи та Полтавська битва.",
+                descEN: "The Cossack state fights for survival. The Ruin, Mazepa's rise, and the Battle of Poltava.",
+                images: ['images/cossack-era-1658-1709/cossack-era-01.jpg', 'images/cossack-era-1658-1709/cossack-era-02.jpg', 'images/cossack-era-1658-1709/cossack-era-03.jpg'],
+                contentUA: `<div class="modal-year">1658-1709</div><h2 class="modal-title">Козацька доба: Гетьманщина та Мазепа</h2><div class="modal-text"><h3>🌾 Зародження козацтва</h3><p>Слово «козак» прийшло з тюркської мови — «kazak» означало «вільна людина». Перші козаки втекли на південь від панщини та сваволі польської шляхти.</p><h3>🏠 Як козаки жили на Січі</h3><p>На Січі не було жінок. Козаки жили в куренях по 30-40 чоловік. Їх об'єднувала не мова чи походження — а свобода.</p><h3>⚔️ Битва під Полтавою (1709)</h3><p>27 червня 1709 року відбулася вирішальна битва між військами Петра I та шведського короля Карла XII, на боці якого виступив гетьман Іван Мазепа. Росіяни мали перевагу в артилерії. Україна програла.</p><h3>💔 Що залишилося після козаків?</h3><p>Вони не збудували державу, яка проіснувала б довго. Але вони створили міф — міф про свободу, про те, що українець не може бути рабом.</p></div>`,
+                contentEN: `<div class="modal-year">1658-1709</div><h2 class="modal-title">The Cossack Era: Hetmanate and Mazepa</h2><div class="modal-text"><h3>🌾 The Origins of the Cossacks</h3><p>The word "Cossack" comes from Turkic — "kazak" meant "free person." The first Cossacks fled south from serfdom and Polish tyranny.</p><h3>🏠 How the Cossacks Lived</h3><p>There were no women in the Sich. Cossacks lived in kurens of 30-40 men. They were united not by language or origin — but by freedom.</p><h3>⚔️ The Battle of Poltava (1709)</h3><p>On June 27, 1709, the decisive battle took place between Peter I's army and Swedish King Charles XII, on whose side Hetman Ivan Mazepa fought. Russia had artillery superiority. Ukraine lost.</p><h3>💔 What Remained?</h3><p>They didn't build a lasting state. But they created a myth — a myth of freedom, that a Ukrainian cannot be a slave.</p></div>`
+            }
+        ];
+
+        // ========== ФУНКЦІЇ ДЛЯ РЕНДЕРИНГУ ТА ГАЛЕРЕЇ ==========
+        let currentLang = 'ua';
+        let currentEventId = null;
+        let currentImages = [];
+
+        const modal = document.getElementById('detailModal');
+        const modalBody = document.getElementById('modalBody');
+        const widgetsGrid = document.getElementById('widgetsGrid');
+        const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+        const fullscreenImage = document.getElementById('fullscreenImage');
+
+        function renderCards() {
+            widgetsGrid.innerHTML = eventsData.map(event => `
+                <div class="event-card" data-event-id="${event.id}">
+                    <div class="card-accent ${event.era}"></div>
+                    <div class="card-content">
+                        <div class="card-year">${event.year}</div>
+                        <h3 class="card-title" data-en="${event.titleEN}" data-ua="${event.titleUA}">${currentLang === 'ua' ? event.titleUA : event.titleEN}</h3>
+                        <p class="card-description" data-en="${event.descEN}" data-ua="${event.descUA}">${currentLang === 'ua' ? event.descUA : event.descEN}</p>
+                        <div class="card-footer">
+                            <span>📖</span>
+                            <span data-en="Read more" data-ua="Детальніше">Детальніше</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.event-card').forEach(card => {
+                const id = card.getAttribute('data-event-id');
+                if (id) card.addEventListener('click', () => openModal(id));
+            });
+        }
+
+        function createGallery(images) {
+            if (!images || images.length === 0) return '';
+            let html = '<div class="modal-gallery"><div class="main-image-container" id="mainImageContainer">';
+            html += `<img src="${images[0]}" alt="Gallery" class="main-image" id="mainGalleryImage" onerror="this.src='https://placehold.co/800x400/1a1a1a/ffd700?text=Image+Not+Found'"></div>`;
+            if (images.length > 1) {
+                html += '<div class="thumbnail-grid" id="thumbnailGrid">';
+                images.forEach((img, idx) => {
+                    html += `<img src="${img}" class="thumbnail ${idx === 0 ? 'active' : ''}" data-index="${idx}" onerror="this.src='https://placehold.co/80x80/1a1a1a/ffd700?text=No+Image'">`;
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function attachThumbnailEvents(images) {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.getElementById('mainGalleryImage');
+            if (!mainImage) return;
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const index = parseInt(thumb.getAttribute('data-index'));
+                    mainImage.src = images[index];
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    const container = document.getElementById('mainImageContainer');
+                    if (container) container.onclick = () => openFullscreen(images[index]);
+                });
+            });
+        }
+
+        function openFullscreen(src) {
+            fullscreenImage.src = src;
+            fullscreenOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFullscreen() {
+            fullscreenOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openModal(eventId) {
+            const event = eventsData.find(e => e.id === eventId);
+            if (!event) return;
+            currentEventId = eventId;
+            currentImages = event.images || [];
+            const content = currentLang === 'ua' ? event.contentUA : event.contentEN;
+            modalBody.innerHTML = createGallery(currentImages) + content;
+            if (currentImages.length > 1) attachThumbnailEvents(currentImages);
+            const mainContainer = document.getElementById('mainImageContainer');
+            if (mainContainer && currentImages[0]) {
+                mainContainer.onclick = () => openFullscreen(currentImages[0]);
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll('.card-title').forEach(el => {
+                const enText = el.getAttribute('data-en');
+                const uaText = el.getAttribute('data-ua');
+                if (enText && uaText) el.innerText = lang === 'ua' ? uaText : enText;
+            });
+            document.querySelectorAll('.card-description').forEach(el => {
+                const enText = el.getAttribute('data-en');
+                const uaText = el.getAttribute('data-ua');
+                if (enText && uaText) el.innerText = lang === 'ua' ? uaText : enText;
+            });
+            if (currentEventId && modal.classList.contains('active')) {
+                const event = eventsData.find(e => e.id === currentEventId);
+                if (event) {
+                    const content = lang === 'ua' ? event.contentUA : event.contentEN;
+                    modalBody.innerHTML = createGallery(currentImages) + content;
+                    if (currentImages.length > 1) attachThumbnailEvents(currentImages);
+                    const mainContainer = document.getElementById('mainImageContainer');
+                    if (mainContainer && currentImages[0]) mainContainer.onclick = () => openFullscreen(currentImages[0]);
+                }
+            }
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        // Події
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('fullscreenCloseBtn').addEventListener('click', closeFullscreen);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        fullscreenOverlay.addEventListener('click', (e) => { if (e.target === fullscreenOverlay) closeFullscreen(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (fullscreenOverlay.classList.contains('active')) closeFullscreen();
+                else if (modal.classList.contains('active')) closeModal();
+            }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => updateLanguage(btn.getAttribute('data-lang')));
+        });
+
+        renderCards();
+        updateLanguage('ua');
+    </script>
+</body>
+</html>

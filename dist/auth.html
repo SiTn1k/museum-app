@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід та реєстрація — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Перемикач форми */
+        .auth-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .auth-toggle-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-toggle-btn.active {
+            color: var(--color-ukraine-yellow);
+            border-bottom-color: var(--color-ukraine-yellow);
+        }
+
+        .auth-toggle-btn:hover:not(.active) {
+            color: white;
+        }
+
+        /* Картка форми */
+        .auth-card {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 32px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-card:hover {
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--color-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .form-group input::placeholder {
+            color: var(--color-muted);
+        }
+
+        /* Перевірка пароля */
+        .password-strength {
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: var(--color-border);
+            border-radius: 2px;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .strength-fill {
+            height: 100%;
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .strength-fill.weak { background: #ff4444; width: 33%; }
+        .strength-fill.medium { background: #ffa500; width: 66%; }
+        .strength-fill.strong { background: #00ff00; width: 100%; }
+
+        /* Чекбокс */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 12px;
+            color: var(--color-muted);
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--color-ukraine-yellow);
+            text-decoration: none;
+        }
+
+        /* Кнопка */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 87, 183, 0.4);
+        }
+
+        /* Роздільник */
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 24px 0;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .divider span {
+            background: var(--color-card-bg);
+            padding: 0 16px;
+            position: relative;
+            font-size: 12px;
+            color: var(--color-muted);
+        }
+
+        /* Соціальні кнопки */
+        .social-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        /* Повідомлення */
+        .message {
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .message.error {
+            display: block;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: #ff4444;
+        }
+
+        .message.success {
+            display: block;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            color: #00ff00;
+        }
+
+        /* Посилання */
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .auth-footer a {
+            color: var(--color-ukraine-yellow);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .auth-card { padding: 24px; margin: 0 16px; }
+            .social-buttons { flex-direction: column; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Account" data-ua="Акаунт">Акаунт</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Welcome" data-ua="Ласкаво">Ласкаво</span><br>
+                <span class="hero-title-gradient" data-en="Back" data-ua="просимо">просимо</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Sign in to access your saved artifacts, favorites, and personalized experience" data-ua="Увійдіть, щоб отримати доступ до збережених артефактів, обраного та персоналізованого досвіду">
+                Увійдіть, щоб отримати доступ до збережених артефактів, обраного та персоналізованого досвіду
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Перемикач -->
+        <div class="auth-toggle">
+            <button class="auth-toggle-btn active" id="loginTabBtn" data-en="Sign In" data-ua="Вхід">Вхід</button>
+            <button class="auth-toggle-btn" id="registerTabBtn" data-en="Sign Up" data-ua="Реєстрація">Реєстрація</button>
+        </div>
+
+        <!-- Форма входу -->
+        <div id="loginForm" class="auth-card animate-slide-in">
+            <div id="loginMessage" class="message"></div>
+            <form id="loginFormElement">
+                <div class="form-group">
+                    <label data-en="Email" data-ua="Електронна пошта">Електронна пошта</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Password" data-ua="Пароль">Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label data-en="Remember me" data-ua="Запам'ятати мене">Запам'ятати мене</label>
+                </div>
+                <button type="submit" class="submit-btn" data-en="Sign In" data-ua="Увійти">Увійти</button>
+            </form>
+            <div class="divider"><span data-en="or continue with" data-ua="або продовжити з">або продовжити з</span></div>
+            <div class="social-buttons">
+                <button class="social-btn" onclick="socialLogin('google')">G Google</button>
+                <button class="social-btn" onclick="socialLogin('facebook')">f Facebook</button>
+            </div>
+            <div class="auth-footer">
+                <a href="#" id="forgotPasswordLink" data-en="Forgot password?" data-ua="Забули пароль?">Забули пароль?</a>
+            </div>
+        </div>
+
+        <!-- Форма реєстрації -->
+        <div id="registerForm" class="auth-card" style="display: none;">
+            <div id="registerMessage" class="message"></div>
+            <form id="registerFormElement">
+                <div class="form-group">
+                    <label data-en="Full Name" data-ua="Повне ім'я">Повне ім'я</label>
+                    <input type="text" id="registerName" placeholder="Іван Петренко" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Email" data-ua="Електронна пошта">Електронна пошта</label>
+                    <input type="email" id="registerEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label data-en="Password" data-ua="Пароль">Пароль</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-en="Confirm Password" data-ua="Підтвердіть пароль">Підтвердіть пароль</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <label data-en="I agree to the" data-ua="Я погоджуюся з">Я погоджуюся з <a href="/terms.html" target="_blank" data-en="Terms of Use" data-ua="Умовами використання">Умовами використання</a> та <a href="/privacy.html" target="_blank" data-en="Privacy Policy" data-ua="Політикою конфіденційності">Політикою конфіденційності</a></label>
+                </div>
+                <button type="submit" class="submit-btn" data-en="Create Account" data-ua="Створити акаунт">Створити акаунт</button>
+            </form>
+            <div class="divider"><span data-en="or continue with" data-ua="або продовжити з">або продовжити з</span></div>
+            <div class="social-buttons">
+                <button class="social-btn" onclick="socialLogin('google')">G Google</button>
+                <button class="social-btn" onclick="socialLogin('facebook')">f Facebook</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Account" data-ua="© 2025 Україна Крізь Час — Акаунт">
+            © 2025 Україна Крізь Час — Акаунт
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+        let currentMode = "login";
+
+        // Перемикання між формами
+        const loginTab = document.getElementById('loginTabBtn');
+        const registerTab = document.getElementById('registerTabBtn');
+        const loginFormDiv = document.getElementById('loginForm');
+        const registerFormDiv = document.getElementById('registerForm');
+
+        loginTab.addEventListener('click', () => {
+            currentMode = "login";
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginFormDiv.style.display = 'block';
+            registerFormDiv.style.display = 'none';
+            loginFormDiv.classList.add('animate-slide-in');
+        });
+
+        registerTab.addEventListener('click', () => {
+            currentMode = "register";
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerFormDiv.style.display = 'block';
+            loginFormDiv.style.display = 'none';
+            registerFormDiv.classList.add('animate-slide-in');
+        });
+
+        // Перевірка сили пароля
+        const passwordInput = document.getElementById('registerPassword');
+        const strengthFill = document.getElementById('strengthFill');
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            strengthFill.className = 'strength-fill';
+            if (strength <= 2) strengthFill.classList.add('weak');
+            else if (strength <= 3) strengthFill.classList.add('medium');
+            else strengthFill.classList.add('strong');
+            
+            return strength;
+        }
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', (e) => {
+                checkPasswordStrength(e.target.value);
+            });
+        }
+
+        // Обробка входу
+        const loginForm = document.getElementById('loginFormElement');
+        const loginMessage = document.getElementById('loginMessage');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            if (!email || !password) {
+                loginMessage.className = 'message error';
+                loginMessage.textContent = currentLang === 'ua' ? 'Будь ласка, заповніть всі поля' : 'Please fill in all fields';
+                return;
+            }
+            
+            // Імітація успішного входу
+            loginMessage.className = 'message success';
+            loginMessage.textContent = currentLang === 'ua' ? 'Вхід виконано успішно! Перенаправлення...' : 'Login successful! Redirecting...';
+            
+            if (rememberMe) {
+                localStorage.setItem('rememberedEmail', email);
+            }
+            
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1500);
+        });
+
+        // Обробка реєстрації
+        const registerForm = document.getElementById('registerFormElement');
+        const registerMessage = document.getElementById('registerMessage');
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const termsChecked = document.getElementById('termsCheckbox').checked;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                registerMessage.className = 'message error';
+                registerMessage.textContent = currentLang === 'ua' ? 'Будь ласка, заповніть всі поля' : 'Please fill in all fields';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                registerMessage.className = 'message error';
+                registerMessage.textContent = currentLang === 'ua' ? 'Паролі не співпадають' : 'Passwords do not match';
+                return;
+            }
+            
+            if (!termsChecked) {
+                registerMessage.className = 'message error';
+                registerMessage.textContent = currentLang === 'ua' ? 'Будь ласка, прийміть умови використання' : 'Please accept the Terms of Use';
+                return;
+            }
+            
+            const strength = checkPasswordStrength(password);
+            if (strength < 2) {
+                registerMessage.className = 'message error';
+                registerMessage.textContent = currentLang === 'ua' ? 'Будь ласка, використовуйте надійніший пароль' : 'Please use a stronger password';
+                return;
+            }
+            
+            // Імітація успішної реєстрації
+            registerMessage.className = 'message success';
+            registerMessage.textContent = currentLang === 'ua' ? 'Реєстрація успішна! Перенаправлення...' : 'Registration successful! Redirecting...';
+            
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1500);
+        });
+
+        // Соціальний вхід (демо)
+        function socialLogin(provider) {
+            alert(currentLang === 'ua' 
+                ? `🔐 Вхід через ${provider === 'google' ? 'Google' : 'Facebook'}\n\n(У реальному проєкті тут буде інтеграція з OAuth)`
+                : `🔐 Sign in with ${provider === 'google' ? 'Google' : 'Facebook'}\n\n(In a real project, OAuth integration would be here)`);
+        }
+
+        // Забули пароль
+        document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert(currentLang === 'ua' 
+                ? '📧 Інструкції для відновлення пароля надіслано на вашу пошту\n\n(Демонстрація)' 
+                : '📧 Password reset instructions have been sent to your email\n\n(Demo)');
+        });
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            // Оновлення кнопок перемикача
+            loginTab.innerText = lang === 'ua' ? 'Вхід' : 'Sign In';
+            registerTab.innerText = lang === 'ua' ? 'Реєстрація' : 'Sign Up';
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        // Перевірка запам'ятованого email
+        const rememberedEmail = localStorage.getItem('rememberedEmail');
+        if (rememberedEmail) {
+            document.getElementById('loginEmail').value = rememberedEmail;
+            document.getElementById('rememberMe').checked = true;
+        }
+
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

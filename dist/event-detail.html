@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подія — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1000px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        /* Хлібні крихти */
+        .breadcrumb {
+            margin-bottom: 30px;
+            font-size: 13px;
+            color: var(--color-muted);
+        }
+
+        .breadcrumb a {
+            color: var(--color-muted);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-ukraine-yellow);
+        }
+
+        .breadcrumb span {
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Герой події */
+        .event-hero {
+            margin-bottom: 40px;
+        }
+
+        .event-category {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 16px;
+        }
+
+        .event-title {
+            font-size: 48px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--color-muted);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin: 24px 0;
+        }
+
+        /* Кнопки дій */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #0057b7, #003d82);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 32px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 87, 183, 0.4);
+        }
+
+        .save-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 14px 32px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        /* Опис події */
+        .event-description {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+
+        .event-description h2 {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .event-description p {
+            color: var(--color-muted);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        /* Секція спікера */
+        .speaker-section {
+            background: linear-gradient(135deg, rgba(0, 87, 183, 0.1), rgba(0, 87, 183, 0.05));
+            border: 1px solid rgba(0, 87, 183, 0.3);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+
+        .speaker-title {
+            font-size: 20px;
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+        }
+
+        .speaker-info {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .speaker-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0057b7, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .speaker-details h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .speaker-details p {
+            color: var(--color-muted);
+            font-size: 14px;
+        }
+
+        /* Програма */
+        .schedule-section {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 40px;
+        }
+
+        .schedule-title {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .schedule-time {
+            min-width: 100px;
+            font-weight: 600;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .schedule-content h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .schedule-content p {
+            font-size: 13px;
+            color: var(--color-muted);
+        }
+
+        /* Інформаційна картка */
+        .info-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .info-label {
+            color: var(--color-muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-weight: 500;
+        }
+
+        /* Схожі події */
+        .related-events {
+            margin-top: 40px;
+        }
+
+        .related-title {
+            font-size: 24px;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .related-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .related-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-3px);
+        }
+
+        .related-card .date {
+            font-size: 11px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .related-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .related-card p {
+            font-size: 12px;
+            color: var(--color-muted);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .event-title { font-size: 32px; }
+            .event-image { height: 250px; }
+            .schedule-item { flex-direction: column; gap: 8px; }
+            .action-buttons { flex-direction: column; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="/" data-en="Home" data-ua="Головна">Головна</a> / 
+            <a href="/news.html" data-en="News" data-ua="Новини">Новини</a> / 
+            <span id="breadcrumbTitle">Лекція «Козацька доба: Міфи та реальність»</span>
+        </div>
+
+        <div class="event-hero animate-fade-in">
+            <div class="event-category" id="eventCategory">🎪 Подія</div>
+            <h1 class="event-title" id="eventTitle">Лекція «Козацька доба: Міфи та реальність»</h1>
+            <div class="event-meta">
+                <div class="meta-item">📅 <span id="eventDate">20 червня 2025</span></div>
+                <div class="meta-item">⏰ <span id="eventTime">18:00 - 20:00</span></div>
+                <div class="meta-item">📍 <span id="eventLocation" data-en="Online (Zoom)" data-ua="Онлайн (Zoom)">Онлайн (Zoom)</span></div>
+                <div class="meta-item">👥 <span id="eventAttendees">47 учасників</span></div>
+            </div>
+            <img id="eventImage" class="event-image" src="https://images.unsplash.com/photo-1631461698264-3bab5be9a674?w=1000&h=400&fit=crop&auto=format" alt="Event image">
+        </div>
+
+        <div class="action-buttons">
+            <button class="register-btn" id="registerBtn" data-en="Register Now" data-ua="Зареєструватися">Зареєструватися</button>
+            <button class="save-btn" id="saveBtn" data-en="Save to Calendar" data-ua="Додати в календар">📅 <span data-en="Save to Calendar" data-ua="Додати в календар">Додати в календар</span></button>
+        </div>
+
+        <div class="event-description">
+            <h2 data-en="About the Event" data-ua="Про подію">Про подію</h2>
+            <p id="eventDescription">Запрошуємо на онлайн-лекцію відомого історика, доктора історичних наук, професора Андрія Мельника. На лекції ви дізнаєтеся про справжню історію козацтва, розвінчання популярних міфів та цікаві факти про життя на Січі.</p>
+            <p id="eventDescription2">Лекція складається з двох частин: теоретичної (1 година) та сесії питань-відповідей (30 хвилин). Учасники отримають сертифікати про проходження лекції.</p>
+        </div>
+
+        <div class="speaker-section">
+            <h3 class="speaker-title" data-en="🎤 Speaker" data-ua="🎤 Спікер">🎤 Спікер</h3>
+            <div class="speaker-info">
+                <div class="speaker-avatar">👨‍🏫</div>
+                <div class="speaker-details">
+                    <h4>Андрій Мельник</h4>
+                    <p data-en="Doctor of Historical Sciences, Professor, author of 50+ scientific works on Ukrainian history" data-ua="Доктор історичних наук, професор, автор понад 50 наукових праць з історії України">Доктор історичних наук, професор, автор понад 50 наукових праць з історії України</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-section">
+            <h3 class="schedule-title" data-en="📋 Program" data-ua="📋 Програма">📋 Програма</h3>
+            <div class="schedule-item">
+                <div class="schedule-time">17:45 - 18:00</div>
+                <div class="schedule-content">
+                    <h4 data-en="Registration and technical check" data-ua="Реєстрація та технічна перевірка">Реєстрація та технічна перевірка</h4>
+                    <p data-en="Welcome and connection setup" data-ua="Привітання та налаштування зв'язку">Привітання та налаштування зв'язку</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">18:00 - 19:00</div>
+                <div class="schedule-content">
+                    <h4 data-en="Lecture: Myths and Reality of the Cossack Era" data-ua="Лекція: Козацька доба — міфи та реальність">Лекція: Козацька доба — міфи та реальність</h4>
+                    <p data-en="The true history of the Cossacks, debunking popular myths" data-ua="Справжня історія козацтва, розвінчання популярних міфів">Справжня історія козацтва, розвінчання популярних міфів</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">19:00 - 19:30</div>
+                <div class="schedule-content">
+                    <h4 data-en="Q&A Session" data-ua="Сесія питань-відповідей">Сесія питань-відповідей</h4>
+                    <p data-en="Audience questions and discussion" data-ua="Питання від аудиторії та обговорення">Питання від аудиторії та обговорення</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">19:30 - 19:45</div>
+                <div class="schedule-content">
+                    <h4 data-en="Closing and certificates" data-ua="Закриття та сертифікати">Закриття та сертифікати</h4>
+                    <p data-en="Final words and certificate distribution" data-ua="Підсумки та роздача сертифікатів">Підсумки та роздача сертифікатів</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3 data-en="ℹ️ Important Information" data-ua="ℹ️ Важлива інформація">ℹ️ Важлива інформація</h3>
+            <div class="info-row">
+                <span class="info-label" data-en="Platform" data-ua="Платформа">Платформа:</span>
+                <span class="info-value">Zoom (посилання надійде на email після реєстрації)</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label" data-en="Language" data-ua="Мова">Мова:</span>
+                <span class="info-value">Українська</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label" data-en="Recording" data-ua="Запис">Запис:</span>
+                <span class="info-value" data-en="Available for registered participants" data-ua="Доступний для зареєстрованих учасників">Доступний для зареєстрованих учасників</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label" data-en="Certificate" data-ua="Сертифікат">Сертифікат:</span>
+                <span class="info-value" data-en="Electronic certificate of attendance" data-ua="Електронний сертифікат учасника">Електронний сертифікат учасника</span>
+            </div>
+        </div>
+
+        <div class="related-events">
+            <h3 class="related-title" data-en="🔗 You might also like" data-ua="🔗 Вас також може зацікавити">🔗 Вас також може зацікавити</h3>
+            <div class="related-grid" id="relatedEventsGrid"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Event Details" data-ua="© 2025 Україна Крізь Час — Деталі події">
+            © 2025 Україна Крізь Час — Деталі події
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+        
+        // Дані події (можна отримати з URL параметра id)
+        const eventData = {
+            id: 1,
+            category: "event",
+            categoryIcon: "🎪",
+            categoryUA: "Подія",
+            categoryEN: "Event",
+            titleUA: "Лекція «Козацька доба: Міфи та реальність»",
+            titleEN: "Lecture 'Cossack Era: Myths and Reality'",
+            date: "2025-06-20",
+            time: "18:00 - 20:00",
+            locationUA: "Онлайн (Zoom)",
+            locationEN: "Online (Zoom)",
+            attendees: 47,
+            image: "https://images.unsplash.com/photo-1631461698264-3bab5be9a674?w=1000&h=400&fit=crop&auto=format",
+            descriptionUA: "Запрошуємо на онлайн-лекцію відомого історика, доктора історичних наук, професора Андрія Мельника. На лекції ви дізнаєтеся про справжню історію козацтва, розвінчання популярних міфів та цікаві факти про життя на Січі.",
+            descriptionEN: "Join an online lecture by a renowned historian, Doctor of Historical Sciences, Professor Andriy Melnyk. During the lecture, you will learn about the true history of the Cossacks, debunking popular myths, and interesting facts about life in the Sich.",
+            speakerName: "Андрій Мельник",
+            speakerTitleUA: "Доктор історичних наук, професор, автор понад 50 наукових праць з історії України",
+            speakerTitleEN: "Doctor of Historical Sciences, Professor, author of 50+ scientific works on Ukrainian history"
+        };
+
+        // Схожі події
+        const relatedEvents = [
+            {
+                id: 2,
+                date: "2025-07-15",
+                titleUA: "Майстер-клас з петриківського розпису",
+                titleEN: "Petrykivka Painting Workshop",
+                descUA: "Опануйте традиційну техніку українського розпису",
+                descEN: "Master the traditional technique of Ukrainian painting"
+            },
+            {
+                id: 3,
+                date: "2025-07-28",
+                titleUA: "Відкриття виставки «Скарби Київської Русі»",
+                titleEN: "Opening of 'Treasures of Kyivan Rus' Exhibition",
+                descUA: "Унікальні артефакти та віртуальна реальність",
+                descEN: "Unique artifacts and virtual reality"
+            },
+            {
+                id: 4,
+                date: "2025-08-10",
+                titleUA: "Квіз: Що ти знаєш про Україну?",
+                titleEN: "Quiz: What do you know about Ukraine?",
+                descUA: "Перевірте свої знання та виграйте призи",
+                descEN: "Test your knowledge and win prizes"
+            }
+        ];
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString(currentLang === "ua" ? "uk-UA" : "en-US", {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function renderPage() {
+            // Оновлення заголовків
+            document.getElementById('eventCategory').innerHTML = `${eventData.categoryIcon} ${currentLang === 'ua' ? eventData.categoryUA : eventData.categoryEN}`;
+            document.getElementById('eventTitle').innerText = currentLang === 'ua' ? eventData.titleUA : eventData.titleEN;
+            document.getElementById('breadcrumbTitle').innerText = currentLang === 'ua' ? eventData.titleUA : eventData.titleEN;
+            document.getElementById('eventDate').innerText = formatDate(eventData.date);
+            document.getElementById('eventTime').innerText = eventData.time;
+            document.getElementById('eventLocation').innerText = currentLang === 'ua' ? eventData.locationUA : eventData.locationEN;
+            document.getElementById('eventAttendees').innerText = `${eventData.attendees} ${currentLang === 'ua' ? 'учасників' : 'participants'}`;
+            document.getElementById('eventDescription').innerText = currentLang === 'ua' ? eventData.descriptionUA : eventData.descriptionEN;
+            
+            // Спікер
+            const speakerTitle = document.querySelector('.speaker-details p');
+            speakerTitle.innerText = currentLang === 'ua' ? eventData.speakerTitleUA : eventData.speakerTitleEN;
+            
+            // Схожі події
+            const relatedGrid = document.getElementById('relatedEventsGrid');
+            relatedGrid.innerHTML = relatedEvents.map(event => `
+                <div class="related-card" onclick="window.location.href='/event-detail.html?id=${event.id}'">
+                    <div class="date">${formatDate(event.date)}</div>
+                    <h4>${currentLang === 'ua' ? event.titleUA : event.titleEN}</h4>
+                    <p>${currentLang === 'ua' ? event.descUA : event.descEN}</p>
+                </div>
+            `).join('');
+        }
+
+        // Реєстрація
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            alert(currentLang === 'ua' 
+                ? '✅ Ви успішно зареєстровані на подію! Посилання на Zoom надіслано на вашу електронну пошту.' 
+                : '✅ You have successfully registered for the event! The Zoom link has been sent to your email.');
+        });
+
+        // Додати в календар
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const eventTitle = currentLang === 'ua' ? eventData.titleUA : eventData.titleEN;
+            const eventDate = new Date(eventData.date);
+            const startDate = eventDate.toISOString().replace(/-|:|\.\d+/g, '');
+            const endDate = new Date(eventDate.getTime() + 2*60*60*1000).toISOString().replace(/-|:|\.\d+/g, '');
+            
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(currentLang === 'ua' ? eventData.descriptionUA : eventData.descriptionEN)}`;
+            window.open(calendarUrl, '_blank');
+        });
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            renderPage();
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        renderPage();
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

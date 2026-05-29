@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 24px;
+            color: var(--color-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Галерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-ukraine-yellow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .gallery-era {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-family: var(--font-serif);
+        }
+
+        .gallery-desc {
+            font-size: 13px;
+            color: var(--color-muted);
+            line-height: 1.5;
+        }
+
+        /* Модальне вікно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--color-ukraine-yellow);
+            transform: rotate(90deg);
+        }
+
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 id="brandTitle" data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p id="brandSubtitle" data-en="Virtual Museum Gallery" data-ua="Галерея Віртуального Музею">Галерея Віртуального Музею</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span id="backBtnText" data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Gallery" data-ua="Галерея">Галерея</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Gallery" data-ua="Галерея">Галерея</span><br>
+                <span class="hero-title-gradient" data-en="of Ukraine" data-ua="України">України</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Explore historical and cultural photographs through the ages" data-ua="Досліджуйте історичні та культурні світлини крізь віки">
+                Досліджуйте історичні та культурні світлини крізь віки
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-era="all" id="filterAll">Всі Епохи</button>
+            <button class="filter-btn" data-era="kyivan-rus" id="filterKyivanRus">Київська Русь</button>
+            <button class="filter-btn" data-era="cossack" id="filterCossack">Козацька Доба</button>
+            <button class="filter-btn" data-era="modern" id="filterModern">Сучасна Україна</button>
+            <button class="filter-btn" data-era="future" id="filterFuture">Майбутнє</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <button class="modal-close" id="modalCloseBtn">×</button>
+        <img id="modalImg" class="modal-img" alt="Повноекранний перегляд">
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text" id="footerText" data-en="© 2025 Ukraine Through Time — Virtual Museum Gallery" data-ua="© 2025 Україна Крізь Час — Галерея Віртуального Музею">
+            © 2025 Україна Крізь Час — Галерея Віртуального Музею
+        </p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ ГАЛЕРЕЇ ==========
+        const galleryData = [
+            // Київська Русь
+            { era: "kyivan-rus", eraNameUA: "Київська Русь", eraNameEN: "Kyivan Rus", titleUA: "Собор Святої Софії", titleEN: "St. Sophia Cathedral", descUA: "Величний собор, закладений Ярославом Мудрим у 1037 році", descEN: "The magnificent cathedral founded by Yaroslav the Wise in 1037", image: "/images/st-sophia-construction/01.jpg" },
+            { era: "kyivan-rus", eraNameUA: "Київська Русь", eraNameEN: "Kyivan Rus", titleUA: "Золоті Ворота", titleEN: "Golden Gate", descUA: "Головна брама Києва часів Ярослава Мудрого", descEN: "The main gate of Kyiv from the time of Yaroslav the Wise", image: "/images/golden-gate-1.jpg" },
+            { era: "kyivan-rus", eraNameUA: "Київська Русь", eraNameEN: "Kyivan Rus", titleUA: "Мозаїка Оранти", titleEN: "Oranta Mosaic", descUA: "Нерушима стіна — головна святиня Софії Київської", descEN: "The Unbreakable Wall — the main shrine of St. Sophia Cathedral", image: "/images/oranta-mosaic.jpg" },
+            // Козацька Доба
+            { era: "cossack", eraNameUA: "Козацька Доба", eraNameEN: "Cossack Era", titleUA: "Запорозька Січ", titleEN: "Zaporizhian Sich", descUA: "Козацька фортеця на острові Хортиця", descEN: "Cossack fortress on Khortytsia Island", image: "/images/zaporizhian-sich.jpg" },
+            { era: "cossack", eraNameUA: "Козацька Доба", eraNameEN: "Cossack Era", titleUA: "Козак Мамай", titleEN: "Cossack Mamai", descUA: "Легендарний образ українського козака", descEN: "The legendary image of a Ukrainian Cossack", image: "/images/cossack-mamai.jpg" },
+            { era: "cossack", eraNameUA: "Козацька Доба", eraNameEN: "Cossack Era", titleUA: "Гетьман Іван Мазепа", titleEN: "Hetman Ivan Mazepa", descUA: "Портрет видатного гетьмана України", descEN: "Portrait of the famous Hetman of Ukraine", image: "/images/mazepa-portrait.jpg" },
+            // Сучасна Україна
+            { era: "modern", eraNameUA: "Сучасна Україна", eraNameEN: "Modern Ukraine", titleUA: "Київ сьогодні", titleEN: "Kyiv Today", descUA: "Сучасний мегаполіс на Дніпрі", descEN: "Modern metropolis on the Dnipro", image: "/images/kyiv-today.jpg" },
+            { era: "modern", eraNameUA: "Сучасна Україна", eraNameEN: "Modern Ukraine", titleUA: "Вишиванка", titleEN: "Vyshyvanka", descUA: "Традиційна українська вишита сорочка", descEN: "Traditional Ukrainian embroidered shirt", image: "/images/vyshyvanka.jpg" },
+            { era: "modern", eraNameUA: "Сучасна Україна", eraNameEN: "Modern Ukraine", titleUA: "Львівська Ратуша", titleEN: "Lviv Town Hall", descUA: "Історичний центр Львова — спадщина ЮНЕСКО", descEN: "Lviv historic center — UNESCO heritage", image: "/images/lviv-ratusha.jpg" },
+            // Майбутнє
+            { era: "future", eraNameUA: "Майбутнє", eraNameEN: "Future", titleUA: "Хмарочоси Києва 2050", titleEN: "Kyiv Skyscrapers 2050", descUA: "Футуристичний погляд на столицю майбутнього", descEN: "Futuristic view of the future capital", image: "/images/kyiv-future.jpg" },
+            { era: "future", eraNameUA: "Майбутнє", eraNameEN: "Future", titleUA: "Зелені технології", titleEN: "Green Technologies", descUA: "Вітряки та сонячні електростанції в степу", descEN: "Wind turbines and solar power plants in the steppe", image: "/images/green-energy.jpg" },
+            { era: "future", eraNameUA: "Майбутнє", eraNameEN: "Future", titleUA: "Український космос", titleEN: "Ukrainian Space", descUA: "Перша українська місія на Місяць", descEN: "First Ukrainian mission to the Moon", image: "/images/ukraine-space.jpg" }
+        ];
+
+        let currentLang = "ua";
+        let currentFilter = "all";
+
+        function getEraName(era, lang) {
+            const eras = {
+                "kyivan-rus": { ua: "Київська Русь", en: "Kyivan Rus" },
+                "cossack": { ua: "Козацька Доба", en: "Cossack Era" },
+                "modern": { ua: "Сучасна Україна", en: "Modern Ukraine" },
+                "future": { ua: "Майбутнє", en: "Future" }
+            };
+            return eras[era]?.[lang] || era;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("galleryGrid");
+            const filtered = galleryData.filter(item => currentFilter === "all" || item.era === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; grid-column: 1/-1; padding: 60px; color: var(--color-muted);">Немає фото для цієї епохи.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, index) => {
+                const eraName = getEraName(item.era, currentLang);
+                const title = currentLang === "ua" ? item.titleUA : item.titleEN;
+                const desc = currentLang === "ua" ? item.descUA : item.descEN;
+                return `
+                    <div class="gallery-item" data-fullimage="${item.image}">
+                        <img src="${item.image}" alt="${title}" class="gallery-img" onerror="this.src='https://placehold.co/600x400/1a1a1a/ffd700?text=No+Image'">
+                        <div class="gallery-info">
+                            <div class="gallery-era">${eraName}</div>
+                            <div class="gallery-title">${title}</div>
+                            <div class="gallery-desc">${desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".gallery-item").forEach(item => {
+                item.addEventListener("click", (e) => {
+                    const fullImage = item.getAttribute("data-fullimage");
+                    openModal(fullImage);
+                });
+            });
+        }
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            renderGallery();
+        }
+
+        // Модальне вікно
+        const modal = document.getElementById("modalOverlay");
+        const modalImg = document.getElementById("modalImg");
+
+        function openModal(src) {
+            modalImg.src = src;
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+        });
+
+        // Фільтри
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-era");
+                renderGallery();
+            });
+        });
+
+        // Перемикач мови
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                updateLanguage(btn.getAttribute("data-lang"));
+            });
+        });
+
+        renderGallery();
+    </script>
+</body>
+</html>

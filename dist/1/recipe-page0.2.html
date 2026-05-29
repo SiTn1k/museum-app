@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулінарна спадщина — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 24px;
+            color: var(--color-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Сітка рецептів */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .recipe-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .recipe-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.05);
+        }
+
+        .recipe-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-era {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .recipe-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: var(--font-serif);
+        }
+
+        .recipe-desc {
+            font-size: 13px;
+            color: var(--color-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .recipe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 10px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            color: var(--color-muted);
+        }
+
+        /* Модальне вікно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 16px 16px 0 0;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--color-ukraine-yellow);
+            color: #050505;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 32px;
+            padding-top: 0;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        .modal-era {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin: 20px 0 8px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 16px;
+        }
+
+        .modal-section {
+            margin: 24px 0;
+        }
+
+        .modal-section h3 {
+            color: var(--color-ukraine-yellow);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-family: var(--font-serif);
+        }
+
+        .ingredients-list, .steps-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ingredients-list li, .steps-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .ingredients-list li:before {
+            content: "🍽️";
+            color: var(--color-ukraine-yellow);
+        }
+
+        .steps-list li:before {
+            content: "🍳";
+            color: var(--color-ukraine-yellow);
+        }
+
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .recipes-grid { grid-template-columns: 1fr; }
+            .modal-body { padding: 20px; }
+            .modal-title { font-size: 24px; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 id="brandTitle" data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p id="brandSubtitle" data-en="Culinary Heritage" data-ua="Кулінарна Спадщина">Кулінарна Спадщина</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span id="backBtnText" data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Culinary Heritage" data-ua="Кулінарна Спадщина">Кулінарна Спадщина</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Culinary Heritage" data-ua="Кулінарна спадщина">Кулінарна спадщина</span><br>
+                <span class="hero-title-gradient" data-en="of Ukraine" data-ua="України">України</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Traditional dishes prepared by our ancestors — from Kyivan Rus to the present" data-ua="Традиційні страви, які готували наші предки — від Київської Русі до сучасності">
+                Традиційні страви, які готували наші предки — від Київської Русі до сучасності
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-era="all" id="filterAll">Всі страви</button>
+            <button class="filter-btn" data-era="kyivan-rus" id="filterKyivanRus">Київська Русь</button>
+            <button class="filter-btn" data-era="cossack" id="filterCossack">Козацька Доба</button>
+            <button class="filter-btn" data-era="modern" id="filterModern">Сучасна Україна</button>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid"></div>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text" id="footerText" data-en="© 2025 Ukraine Through Time — Culinary Heritage of Ukraine" data-ua="© 2025 Україна Крізь Час — Кулінарна спадщина України">
+            © 2025 Україна Крізь Час — Кулінарна спадщина України
+        </p>
+    </footer>
+
+    <script>
+        // ========== ДАНІ ПРО СТРАВИ ==========
+        const recipesData = [
+            // Київська Русь
+            {
+                id: "wild-boar",
+                era: "kyivan-rus",
+                eraNameUA: "Київська Русь",
+                eraNameEN: "Kyivan Rus",
+                titleUA: "Дикий кабан із лісовими травами",
+                titleEN: "Wild Boar with Forest Herbs",
+                shortDescUA: "М'ясо дикого кабана, запечене з медом та лісовими травами",
+                shortDescEN: "Wild boar meat baked with honey and forest herbs",
+                image: "/images/recipes/wild-boar.jpg",
+                tagsUA: ["М'ясна страва", "Давня", "Святкова"],
+                tagsEN: ["Meat Dish", "Ancient", "Festive"],
+                ingredientsUA: ["М'ясо дикого кабана — 1 кг", "Цибуля — 2 шт", "Мед — 2 ст. ложки", "Чебрець — 1 ч. ложка", "Ялівець — 6 ягід", "Часник — 4 зубчики", "Сіль — 1 ч. ложка", "Вода — 200 мл"],
+                ingredientsEN: ["Wild boar meat — 1 kg", "Onion — 2 pcs", "Honey — 2 tbsp", "Thyme — 1 tsp", "Juniper — 6 berries", "Garlic — 4 cloves", "Salt — 1 tsp", "Water — 200 ml"],
+                stepsUA: ["М'ясо промити та нарізати великими шматками", "Натерти сіллю, медом і подрібненим часником", "Додати чебрець та ягоди ялівцю", "Залишити маринуватись на 3-4 години", "Обсмажити м'ясо до золотистої скоринки", "Перекласти у форму, додати цибулю та воду", "Запікати 2 години при 180°C"],
+                stepsEN: ["Wash and cut meat into large pieces", "Rub with salt, honey and chopped garlic", "Add thyme and juniper berries", "Leave to marinate for 3-4 hours", "Fry meat until golden brown", "Transfer to a pan, add onion and water", "Bake for 2 hours at 180°C"]
+            },
+            {
+                id: "medovukha",
+                era: "kyivan-rus",
+                eraNameUA: "Київська Русь",
+                eraNameEN: "Kyivan Rus",
+                titleUA: "Медовуха",
+                titleEN: "Medovukha (Honey Drink)",
+                shortDescUA: "Хмільний медовий напій, яким славилася Київська Русь",
+                shortDescEN: "Honey drink that Kyivan Rus was famous for",
+                image: "/images/recipes/medovukha.jpg",
+                tagsUA: ["Напій", "Традиційний", "Святковий"],
+                tagsEN: ["Drink", "Traditional", "Festive"],
+                ingredientsUA: ["Мед — 500 г", "Вода — 2 л", "Дріжджі — 10 г", "Хміль — 10 г", "Імбир — 10 г", "Кориця — паличка"],
+                ingredientsEN: ["Honey — 500 g", "Water — 2 L", "Yeast — 10 g", "Hops — 10 g", "Ginger — 10 g", "Cinnamon — 1 stick"],
+                stepsUA: ["Мед розчинити у воді, довести до кипіння", "Зняти піну, додати хміль та спеції", "Варити 1 годину", "Охолодити до 40°C, додати дріжджі", "Залишити блукати на 5-7 днів", "Розлити в пляшки", "Подавати охолодженим"],
+                stepsEN: ["Dissolve honey in water, bring to a boil", "Remove foam, add hops and spices", "Simmer for 1 hour", "Cool to 40°C, add yeast", "Leave to ferment for 5-7 days", "Bottle", "Serve chilled"]
+            },
+            // Козацька Доба
+            {
+                id: "kulish",
+                era: "cossack",
+                eraNameUA: "Козацька Доба",
+                eraNameEN: "Cossack Era",
+                titleUA: "Козацький куліш",
+                titleEN: "Cossack Kulish",
+                shortDescUA: "Польова каша, яку готували козаки в походах",
+                shortDescEN: "Field porridge that Cossacks cooked on campaigns",
+                image: "/images/recipes/kulish.jpg",
+                tagsUA: ["Основна страва", "Польова кухня", "Козацька"],
+                tagsEN: ["Main Dish", "Field Kitchen", "Cossack"],
+                ingredientsUA: ["Пшоно — 200 г", "Сало — 100 г", "Цибуля — 2 шт", "Картопля — 3 шт", "Часник — 3 зубчики", "Сіль, перець — за смаком", "Зелень петрушки та кропу"],
+                ingredientsEN: ["Millet — 200 g", "Salo — 100 g", "Onion — 2 pcs", "Potatoes — 3 pcs", "Garlic — 3 cloves", "Salt, pepper — to taste", "Parsley and dill — for serving"],
+                stepsUA: ["Пшоно перебрати, промити гарячою водою", "Картоплю очистити, нарізати кубиками", "У казані розігріти сало", "Додати цибулю, обсмажити", "Залити водою, довести до кипіння", "Додати пшоно та картоплю, варити 20 хвилин", "Посолити, поперчити, додати часник", "Подавати із зеленню"],
+                stepsEN: ["Sort millet, rinse with hot water", "Peel potatoes, cut into cubes", "Heat salo in a cauldron", "Add onion, fry", "Add water, bring to a boil", "Add millet and potatoes, cook for 20 minutes", "Add salt, pepper, garlic", "Serve with herbs"]
+            },
+            {
+                id: "dumplings",
+                era: "cossack",
+                eraNameUA: "Козацька Доба",
+                eraNameEN: "Cossack Era",
+                titleUA: "Вареники з вишнями",
+                titleEN: "Cherry Varenyky",
+                shortDescUA: "Солодкі вареники — улюблена страва козаків на свята",
+                shortDescEN: "Sweet dumplings — Cossacks' favorite holiday dish",
+                image: "/images/recipes/dumplings.jpg",
+                tagsUA: ["Десерт", "Святковий", "Традиційний"],
+                tagsEN: ["Dessert", "Festive", "Traditional"],
+                ingredientsUA: ["Борошно — 500 г", "Яйце — 1 шт", "Вода — 200 мл", "Сіль — 1 ч.л", "Вишні — 400 г", "Цукор — 100 г", "Сметана — для подачі"],
+                ingredientsEN: ["Flour — 500 g", "Egg — 1 pc", "Water — 200 ml", "Salt — 1 tsp", "Cherries — 400 g", "Sugar — 100 g", "Sour cream — for serving"],
+                stepsUA: ["Замісити тісто", "Розкачати тісто, вирізати кружечки", "Покласти вишні, посипати цукром", "Защипати краї", "Варити в підсоленій воді 3-5 хвилин", "Подавати гарячими зі сметаною"],
+                stepsEN: ["Knead dough", "Roll out dough, cut into circles", "Place cherries, sprinkle with sugar", "Pinch edges", "Boil in salted water for 3-5 minutes", "Serve hot with sour cream"]
+            },
+            // Сучасна Україна
+            {
+                id: "borscht",
+                era: "modern",
+                eraNameUA: "Сучасна Україна",
+                eraNameEN: "Modern Ukraine",
+                titleUA: "Червоний борщ",
+                titleEN: "Red Borscht",
+                shortDescUA: "Візитівка української кухні, внесена до списку ЮНЕСКО",
+                shortDescEN: "The hallmark of Ukrainian cuisine, UNESCO listed",
+                image: "/images/recipes/borscht.jpg",
+                tagsUA: ["Основна страва", "ЮНЕСКО", "Символ України"],
+                tagsEN: ["Main Dish", "UNESCO", "Symbol of Ukraine"],
+                ingredientsUA: ["Яловичина — 500 г", "Буряк — 2 шт", "Капуста — 300 г", "Картопля — 4 шт", "Морква — 1 шт", "Цибуля — 2 шт", "Томатна паста — 2 ст.л", "Часник — 3 зубчики", "Сало — 50 г", "Сметана та зелень — для подачі"],
+                ingredientsEN: ["Beef — 500 g", "Beets — 2 pcs", "Cabbage — 300 g", "Potatoes — 4 pcs", "Carrot — 1 pc", "Onion — 2 pcs", "Tomato paste — 2 tbsp", "Garlic — 3 cloves", "Salo — 50 g", "Sour cream and herbs — for serving"],
+                stepsUA: ["Зварити бульйон з яловичини", "Буряк натерти, тушкувати 15 хвилин", "Обсмажити цибулю та моркву", "Додати капусту, варити 10 хвилин", "Додати картоплю, варити 10 хвилин", "Додати засмажку та буряк", "Часник натерти з салом, додати в борщ", "Дати настоятися 30 хвилин", "Подавати зі сметаною"],
+                stepsEN: ["Cook beef broth", "Grate beets, stew for 15 minutes", "Fry onion and carrot", "Add cabbage, cook for 10 minutes", "Add potatoes, cook for 10 minutes", "Add sautéed vegetables and beets", "Mash garlic with salo, add to borscht", "Let steep for 30 minutes", "Serve with sour cream"]
+            },
+            {
+                id: "varenyky-potato",
+                era: "modern",
+                eraNameUA: "Сучасна Україна",
+                eraNameEN: "Modern Ukraine",
+                titleUA: "Вареники з картоплею",
+                titleEN: "Varenyky with Potatoes",
+                shortDescUA: "Традиційні вареники з картоплею та смаженою цибулею",
+                shortDescEN: "Traditional varenyky with potatoes and fried onions",
+                image: "/images/recipes/varenyky-potato.jpg",
+                tagsUA: ["Основна страва", "Традиційна", "Українська"],
+                tagsEN: ["Main Dish", "Traditional", "Ukrainian"],
+                ingredientsUA: ["Борошно — 500 г", "Вода — 250 мл", "Яйце — 1 шт", "Сіль — 1 ч. ложка", "Картопля — 600 г", "Цибуля — 2 шт", "Масло — 40 г"],
+                ingredientsEN: ["Flour — 500 g", "Water — 250 ml", "Egg — 1 pc", "Salt — 1 tsp", "Potatoes — 600 g", "Onion — 2 pcs", "Butter — 40 g"],
+                stepsUA: ["Замісити тісто", "Відварити картоплю", "Обсмажити цибулю", "Зробити пюре", "Розкачати тісто", "Вирізати кружечки", "Покласти начинку", "Варити 4-5 хвилин після спливання"],
+                stepsEN: ["Knead dough", "Boil potatoes", "Fry onions", "Make puree", "Roll out dough", "Cut circles", "Add filling", "Boil for 4-5 minutes after floating"]
+            }
+        ];
+
+        // ========== ПЕРЕКЛАДИ ==========
+        const translations = {
+            ua: {
+                filterAll: "Всі страви",
+                filterKyivanRus: "Київська Русь",
+                filterCossack: "Козацька Доба",
+                filterModern: "Сучасна Україна",
+                noRecipes: "Немає страв для цієї епохи. Додайте свої рецепти!",
+                modalIngredients: "📝 Інгредієнти",
+                modalSteps: "👩‍🍳 Метод приготування"
+            },
+            en: {
+                filterAll: "All Dishes",
+                filterKyivanRus: "Kyivan Rus",
+                filterCossack: "Cossack Era",
+                filterModern: "Modern Ukraine",
+                noRecipes: "No dishes for this era. Add your recipes!",
+                modalIngredients: "📝 Ingredients",
+                modalSteps: "👩‍🍳 Cooking Method"
+            }
+        };
+
+        let currentLang = "ua";
+        let currentFilter = "all";
+
+        function updateInterfaceLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.innerText = text;
+            });
+            document.getElementById("filterAll").textContent = t.filterAll;
+            document.getElementById("filterKyivanRus").textContent = t.filterKyivanRus;
+            document.getElementById("filterCossack").textContent = t.filterCossack;
+            document.getElementById("filterModern").textContent = t.filterModern;
+            
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === currentLang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const grid = document.getElementById("recipesGrid");
+            const filtered = recipesData.filter(item => currentFilter === "all" || item.era === currentFilter);
+            const t = translations[currentLang];
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; grid-column: 1/-1; padding: 60px; color: var(--color-muted);">${t.noRecipes}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((recipe) => {
+                const eraName = currentLang === "ua" ? recipe.eraNameUA : recipe.eraNameEN;
+                const title = currentLang === "ua" ? recipe.titleUA : recipe.titleEN;
+                const shortDesc = currentLang === "ua" ? recipe.shortDescUA : recipe.shortDescEN;
+                const tags = currentLang === "ua" ? recipe.tagsUA : recipe.tagsEN;
+                
+                return `
+                    <div class="recipe-card" data-id="${recipe.id}">
+                        <img src="${recipe.image}" alt="${title}" class="recipe-img" onerror="this.src='https://placehold.co/600x400/1a1a1a/ffd700?text=No+Image'">
+                        <div class="recipe-info">
+                            <div class="recipe-era">${eraName}</div>
+                            <div class="recipe-title">${title}</div>
+                            <div class="recipe-desc">${shortDesc}</div>
+                            <div class="recipe-tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".recipe-card").forEach(card => {
+                card.addEventListener("click", () => {
+                    const id = card.getAttribute("data-id");
+                    const recipe = recipesData.find(r => r.id === id);
+                    if (recipe) openModal(recipe);
+                });
+            });
+        }
+
+        function openModal(recipe) {
+            const modalBody = document.getElementById("modalBody");
+            const title = currentLang === "ua" ? recipe.titleUA : recipe.titleEN;
+            const shortDesc = currentLang === "ua" ? recipe.shortDescUA : recipe.shortDescEN;
+            const eraName = currentLang === "ua" ? recipe.eraNameUA : recipe.eraNameEN;
+            const ingredients = currentLang === "ua" ? recipe.ingredientsUA : recipe.ingredientsEN;
+            const steps = currentLang === "ua" ? recipe.stepsUA : recipe.stepsEN;
+            const t = translations[currentLang];
+            
+            modalBody.innerHTML = `
+                <img src="${recipe.image}" alt="${title}" class="modal-img" onerror="this.src='https://placehold.co/800x400/1a1a1a/ffd700?text=No+Image'">
+                <div class="modal-era">${eraName}</div>
+                <h2 class="modal-title">${title}</h2>
+                <p style="color: var(--color-muted); margin-bottom: 20px;">${shortDesc}</p>
+                <div class="modal-section"><h3>${t.modalIngredients}</h3><ul class="ingredients-list">${ingredients.map(ing => `<li>${ing}</li>`).join("")}</ul></div>
+                <div class="modal-section"><h3>${t.modalSteps}</h3><ul class="steps-list">${steps.map(step => `<li>${step}</li>`).join("")}</ul></div>
+            `;
+            document.getElementById("modalOverlay").classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            document.getElementById("modalOverlay").classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Події
+        document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+        document.getElementById("modalOverlay").addEventListener("click", (e) => { if (e.target === document.getElementById("modalOverlay")) closeModal(); });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentFilter = btn.getAttribute("data-era");
+                renderRecipes();
+            });
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentLang = btn.getAttribute("data-lang");
+                updateInterfaceLanguage();
+            });
+        });
+
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("modalOverlay").classList.contains("active")) closeModal(); });
+
+        updateInterfaceLanguage();
+    </script>
+</body>
+</html>

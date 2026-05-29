@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календар подій — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1400px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Перемикач режиму */
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 10px 24px;
+            color: var(--color-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Календар (сітка) */
+        .calendar-grid {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .calendar-weekday {
+            padding: 16px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day {
+            min-height: 120px;
+            padding: 12px;
+            border-right: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .day-number {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .day-event {
+            background: rgba(0, 87, 183, 0.3);
+            border-left: 2px solid var(--color-ukraine-yellow);
+            padding: 4px 6px;
+            border-radius: 6px;
+            font-size: 10px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .day-event:hover {
+            background: rgba(0, 87, 183, 0.5);
+            transform: translateX(2px);
+        }
+
+        /* Список подій */
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .event-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(5px);
+        }
+
+        .event-category {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-ukraine-yellow);
+            margin-bottom: 8px;
+        }
+
+        .event-title {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            margin-bottom: 12px;
+        }
+
+        .event-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .event-description {
+            color: var(--color-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .register-badge {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 12px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Фільтри */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: var(--color-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            color: var(--color-ukraine-yellow);
+        }
+
+        /* Навігація місяця */
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .month-nav button {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 8px 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .month-nav button:hover {
+            border-color: var(--color-ukraine-yellow);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .current-month {
+            font-size: 24px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+        }
+
+        /* Модальне вікно події */
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .event-modal.active {
+            display: flex;
+        }
+
+        .event-modal-content {
+            background: #0a0a0c;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .event-modal-close {
+            position: sticky;
+            top: 16px;
+            right: 16px;
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--color-muted);
+            background: rgba(0, 0, 0, 0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 16px 0 0;
+        }
+
+        .event-modal-close:hover {
+            color: var(--color-ukraine-yellow);
+        }
+
+        .event-modal-body {
+            padding: 40px;
+            padding-top: 0;
+        }
+
+        .event-modal-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 968px) {
+            .hero-title { font-size: 32px; }
+            .calendar-day { min-height: 80px; padding: 8px; }
+            .day-number { font-size: 12px; }
+            .day-event { font-size: 8px; white-space: normal; }
+            .month-nav { flex-wrap: wrap; gap: 12px; }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-weekday { font-size: 10px; padding: 10px; }
+            .calendar-day { min-height: 60px; }
+            .filters { flex-direction: column; align-items: stretch; }
+            .filter-buttons { justify-content: center; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+            .event-modal-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back" data-ua="Назад">Назад</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="Calendar" data-ua="Календар">Календар</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="Events" data-ua="Події">Події</span><br>
+                <span class="hero-title-gradient" data-en="Calendar" data-ua="та заходи">та заходи</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Stay updated with upcoming lectures, exhibitions, and cultural events" data-ua="Будьте в курсі майбутніх лекцій, виставок та культурних подій">
+                Будьте в курсі майбутніх лекцій, виставок та культурних подій
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Перемикач вигляду -->
+        <div class="view-toggle">
+            <button class="toggle-btn active" data-view="calendar" data-en="Calendar View" data-ua="Календар">📅 Календар</button>
+            <button class="toggle-btn" data-view="list" data-en="List View" data-ua="Список">📋 Список</button>
+        </div>
+
+        <!-- Фільтри -->
+        <div class="filters">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all" data-en="All" data-ua="Всі">Всі</button>
+                <button class="filter-btn" data-filter="lecture" data-en="Lectures" data-ua="Лекції">🎓 Лекції</button>
+                <button class="filter-btn" data-filter="exhibition" data-en="Exhibitions" data-ua="Виставки">🖼️ Виставки</button>
+                <button class="filter-btn" data-filter="workshop" data-en="Workshops" data-ua="Майстер-класи">🎨 Майстер-класи</button>
+                <button class="filter-btn" data-filter="holiday" data-en="Holidays" data-ua="Свята">🎉 Свята</button>
+            </div>
+        </div>
+
+        <!-- Календар -->
+        <div id="calendarView"></div>
+
+        <!-- Список подій -->
+        <div id="listView" style="display: none;"></div>
+    </main>
+
+    <!-- Модальне вікно події -->
+    <div id="eventModal" class="event-modal">
+        <div class="event-modal-content">
+            <div class="event-modal-close" id="eventModalClose">×</div>
+            <div class="event-modal-body" id="eventModalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Events Calendar" data-ua="© 2025 Україна Крізь Час — Календар подій">
+            © 2025 Україна Крізь Час — Календар подій
+        </p>
+    </footer>
+
+    <script>
+        // ========== БАЗА ПОДІЙ ==========
+        const eventsData = [
+            {
+                id: 1,
+                titleUA: "Лекція «Козацька доба: Міфи та реальність»",
+                titleEN: "Lecture 'Cossack Era: Myths and Reality'",
+                descriptionUA: "Запрошуємо на онлайн-лекцію відомого історика, доктора історичних наук, професора Андрія Мельника. На лекції ви дізнаєтеся про справжню історію козацтва, розвінчання популярних міфів та цікаві факти про життя на Січі.",
+                descriptionEN: "Join an online lecture by a renowned historian, Doctor of Historical Sciences, Professor Andriy Melnyk. During the lecture, you will learn about the true history of the Cossacks, debunking popular myths, and interesting facts about life in the Sich.",
+                category: "lecture",
+                categoryIcon: "🎓",
+                startDate: "2025-06-20",
+                endDate: "2025-06-20",
+                time: "18:00",
+                locationUA: "Онлайн (Zoom)",
+                locationEN: "Online (Zoom)",
+                image: "https://images.unsplash.com/photo-1631461698264-3bab5be9a674?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 2,
+                titleUA: "Відкриття виставки «Скарби Київської Русі»",
+                titleEN: "Opening of 'Treasures of Kyivan Rus' Exhibition",
+                descriptionUA: "Нова віртуальна виставка про золоту добу Київської Русі. Унікальні артефакти, 3D-моделі та інтерактивні інсталяції.",
+                descriptionEN: "New virtual exhibition about the golden age of Kyivan Rus. Unique artifacts, 3D models, and interactive installations.",
+                category: "exhibition",
+                categoryIcon: "🖼️",
+                startDate: "2025-06-15",
+                endDate: "2025-07-15",
+                time: "10:00",
+                locationUA: "Віртуальна галерея",
+                locationEN: "Virtual Gallery",
+                image: "https://images.unsplash.com/photo-1561542320-ec5c88087ab4?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 3,
+                titleUA: "Майстер-клас з петриківського розпису",
+                titleEN: "Petrykivka Painting Workshop",
+                descriptionUA: "Опануйте традиційну техніку українського народного розпису. Майстер-клас проводить відома художниця Оксана Петренко.",
+                descriptionEN: "Master the traditional technique of Ukrainian folk painting. The workshop is conducted by famous artist Oksana Petrenko.",
+                category: "workshop",
+                categoryIcon: "🎨",
+                startDate: "2025-06-25",
+                endDate: "2025-06-25",
+                time: "15:00",
+                locationUA: "Київ, вул. Хрещатик, 22",
+                locationEN: "Kyiv, Khreshchatyk St, 22",
+                image: "https://images.unsplash.com/photo-1705769945723-10ecbe1f7df8?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 4,
+                titleUA: "День вишиванки",
+                titleEN: "Vyshyvanka Day",
+                descriptionUA: "Всеукраїнське свято української вишиванки. Запрошуємо долучитися до флешмобу та поділитися своїми фото у вишиванках.",
+                descriptionEN: "All-Ukrainian celebration of Ukrainian embroidered shirts. Join the flash mob and share your photos in vyshyvankas.",
+                category: "holiday",
+                categoryIcon: "🎉",
+                startDate: "2025-05-21",
+                endDate: "2025-05-21",
+                time: "00:00",
+                locationUA: "Вся Україна",
+                locationEN: "All Ukraine",
+                image: "https://images.unsplash.com/photo-1655678204995-0e1eb3d2fdbc?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 5,
+                titleUA: "Лекція «Володимир Великий: творець держави»",
+                titleEN: "Lecture 'Volodymyr the Great: State Builder'",
+                descriptionUA: "Лекція про життя та діяльність князя Володимира, який охрестив Русь та заклав основи державності.",
+                descriptionEN: "Lecture about the life and work of Prince Volodymyr, who baptized Rus and laid the foundations of statehood.",
+                category: "lecture",
+                categoryIcon: "🎓",
+                startDate: "2025-07-10",
+                endDate: "2025-07-10",
+                time: "17:00",
+                locationUA: "Онлайн (YouTube)",
+                locationEN: "Online (YouTube)",
+                image: "https://images.unsplash.com/photo-1590073242678-3f63e6a9f5d8?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 6,
+                titleUA: "Майстер-клас з виготовлення писанок",
+                titleEN: "Pysanka Making Workshop",
+                descriptionUA: "Навчіться створювати традиційні українські писанки. Всі матеріали надаються.",
+                descriptionEN: "Learn to create traditional Ukrainian pysanky. All materials are provided.",
+                category: "workshop",
+                categoryIcon: "🎨",
+                startDate: "2025-07-05",
+                endDate: "2025-07-05",
+                time: "14:00",
+                locationUA: "Львів, Музей народної архітектури",
+                locationEN: "Lviv, Museum of Folk Architecture",
+                image: "https://images.unsplash.com/photo-1617191574040-c57e8af59ddb?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 7,
+                titleUA: "Виставка «Сучасне українське мистецтво»",
+                titleEN: "Exhibition 'Contemporary Ukrainian Art'",
+                descriptionUA: "Роботи молодих українських художників у жанрах живопису, графіки та скульптури.",
+                descriptionEN: "Works of young Ukrainian artists in painting, graphics, and sculpture.",
+                category: "exhibition",
+                categoryIcon: "🖼️",
+                startDate: "2025-07-20",
+                endDate: "2025-08-20",
+                time: "11:00",
+                locationUA: "Київ, Мистецький арсенал",
+                locationEN: "Kyiv, Mystetskyi Arsenal",
+                image: "https://images.unsplash.com/photo-1535391879778-3bae11d29a24?w=600&h=300&fit=crop&auto=format"
+            },
+            {
+                id: 8,
+                titleUA: "День Незалежності України",
+                titleEN: "Independence Day of Ukraine",
+                descriptionUA: "Святкування 34-ї річниці незалежності України. Концерти, виставки та фестивалі по всій країні.",
+                descriptionEN: "Celebration of the 34th anniversary of Ukraine's independence. Concerts, exhibitions, and festivals across the country.",
+                category: "holiday",
+                categoryIcon: "🎉",
+                startDate: "2025-08-24",
+                endDate: "2025-08-24",
+                time: "10:00",
+                locationUA: "Вся Україна",
+                locationEN: "All Ukraine",
+                image: "https://images.unsplash.com/photo-1605991362090-47188b84d40a?w=600&h=300&fit=crop&auto=format"
+            }
+        ];
+
+        // ========== ЗМІННІ ==========
+        let currentLang = "ua";
+        let currentView = "calendar";
+        let currentFilter = "all";
+        let currentDate = new Date(2025, 5, 1); // Червень 2025
+
+        const monthNamesUA = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+        const monthNamesEN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const weekDaysUA = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "НД"];
+        const weekDaysEN = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+
+        function getFilteredEvents() {
+            let events = [...eventsData];
+            if (currentFilter !== "all") {
+                events = events.filter(e => e.category === currentFilter);
+            }
+            return events;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString(currentLang === "ua" ? "uk-UA" : "en-US", {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function getEventsForDay(year, month, day) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            return getFilteredEvents().filter(event => {
+                const start = event.startDate;
+                const end = event.endDate;
+                return dateStr >= start && dateStr <= end;
+            });
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const firstDayOfMonth = new Date(year, month, 1);
+            const startDayOfWeek = firstDayOfMonth.getDay() || 7; // Понеділок як перший день
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const prevMonthDays = new Date(year, month, 0).getDate();
+            
+            let calendarDays = [];
+            
+            // Дні попереднього місяця
+            for (let i = startDayOfWeek - 1; i > 0; i--) {
+                const day = prevMonthDays - i + 1;
+                calendarDays.push({ day, isCurrentMonth: false, date: new Date(year, month - 1, day) });
+            }
+            
+            // Дні поточного місяця
+            for (let i = 1; i <= daysInMonth; i++) {
+                calendarDays.push({ day: i, isCurrentMonth: true, date: new Date(year, month, i) });
+            }
+            
+            // Дні наступного місяця (щоб заповнити сітку до 42)
+            const remainingCells = 42 - calendarDays.length;
+            for (let i = 1; i <= remainingCells; i++) {
+                calendarDays.push({ day: i, isCurrentMonth: false, date: new Date(year, month + 1, i) });
+            }
+            
+            const weekDays = currentLang === "ua" ? weekDaysUA : weekDaysEN;
+            const monthName = currentLang === "ua" ? monthNamesUA[month] : monthNamesEN[month];
+            
+            document.getElementById('calendarView').innerHTML = `
+                <div class="calendar-grid">
+                    <div class="month-nav">
+                        <button id="prevMonthBtn">← ${currentLang === "ua" ? "Попередній" : "Previous"}</button>
+                        <span class="current-month">${monthName} ${year}</span>
+                        <button id="nextMonthBtn">${currentLang === "ua" ? "Наступний" : "Next"} →</button>
+                    </div>
+                    <div class="calendar-header">
+                        ${weekDays.map(day => `<div class="calendar-weekday">${day}</div>`).join('')}
+                    </div>
+                    <div class="calendar-days">
+                        ${calendarDays.map(day => {
+                            const events = getEventsForDay(day.date.getFullYear(), day.date.getMonth(), day.day);
+                            return `
+                                <div class="calendar-day ${!day.isCurrentMonth ? 'other-month' : ''}">
+                                    <div class="day-number">${day.day}</div>
+                                    ${events.slice(0, 2).map(event => `
+                                        <div class="day-event" onclick="openEventModal(${event.id})">
+                                            ${event.categoryIcon} ${currentLang === "ua" ? event.titleUA : event.titleEN}
+                                        </div>
+                                    `).join('')}
+                                    ${events.length > 2 ? `<div class="day-event" style="opacity:0.7;">+${events.length - 2} more</div>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('prevMonthBtn').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            document.getElementById('nextMonthBtn').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+        }
+
+        function renderListView() {
+            const events = getFilteredEvents();
+            const container = document.getElementById('listView');
+            
+            if (events.length === 0) {
+                container.innerHTML = `<div style="text-align: center; padding: 60px; color: var(--color-muted);">
+                    ${currentLang === 'ua' ? 'Немає подій у вибраній категорії' : 'No events in selected category'}
+                </div>`;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="events-list">
+                    ${events.map(event => `
+                        <div class="event-card" onclick="openEventModal(${event.id})">
+                            <div class="event-category">${event.categoryIcon} ${currentLang === "ua" ? event.category : event.category}</div>
+                            <div class="event-title">${currentLang === "ua" ? event.titleUA : event.titleEN}</div>
+                            <div class="event-date">
+                                <span>📅</span> ${formatDate(event.startDate)}${event.startDate !== event.endDate ? ` — ${formatDate(event.endDate)}` : ''} • ⏰ ${event.time}
+                            </div>
+                            <div class="event-description">
+                                ${currentLang === "ua" ? event.descriptionUA.substring(0, 150) : event.descriptionEN.substring(0, 150)}${(currentLang === "ua" ? event.descriptionUA : event.descriptionEN).length > 150 ? '...' : ''}
+                            </div>
+                            <div class="event-footer">
+                                <span class="register-badge">📍 ${currentLang === "ua" ? event.locationUA : event.locationEN}</span>
+                                <span class="register-badge">🔗 ${currentLang === "ua" ? "Детальніше" : "Details"} →</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function openEventModal(id) {
+            const event = eventsData.find(e => e.id === id);
+            if (!event) return;
+            
+            const modal = document.getElementById('eventModal');
+            const body = document.getElementById('eventModalBody');
+            const title = currentLang === "ua" ? event.titleUA : event.titleEN;
+            const description = currentLang === "ua" ? event.descriptionUA : event.descriptionEN;
+            const location = currentLang === "ua" ? event.locationUA : event.locationEN;
+            
+            body.innerHTML = `
+                <img src="${event.image}" alt="${title}" class="event-modal-image" onerror="this.src='https://placehold.co/600x300/1a1a1a/ffd700?text=Event'">
+                <div class="event-category">${event.categoryIcon} ${currentLang === "ua" ? event.category : event.category}</div>
+                <h2 style="font-size: 24px; font-family: var(--font-serif); margin: 12px 0;">${title}</h2>
+                <div class="event-date" style="margin-bottom: 16px;">
+                    <span>📅</span> ${formatDate(event.startDate)}${event.startDate !== event.endDate ? ` — ${formatDate(event.endDate)}` : ''} • ⏰ ${event.time}
+                </div>
+                <div style="color: var(--color-muted); margin-bottom: 16px;">📍 ${location}</div>
+                <p style="color: var(--color-muted); line-height: 1.7;">${description}</p>
+                <button onclick="window.location.href='/event-detail.html?id=${event.id}'" style="margin-top: 24px; background: linear-gradient(135deg, #0057b7, #003d82); border: none; border-radius: 40px; padding: 12px 24px; color: white; font-weight: 600; cursor: pointer;">
+                    ${currentLang === "ua" ? "📝 Зареєструватися" : "📝 Register"}
+                </button>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEventModal() {
+            document.getElementById('eventModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Перемикання вигляду
+        function setView(view) {
+            currentView = view;
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                if (btn.getAttribute('data-view') === view) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            
+            if (view === 'calendar') {
+                document.getElementById('calendarView').style.display = 'block';
+                document.getElementById('listView').style.display = 'none';
+                renderCalendar();
+            } else {
+                document.getElementById('calendarView').style.display = 'none';
+                document.getElementById('listView').style.display = 'block';
+                renderListView();
+            }
+        }
+
+        // Фільтри
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                if (currentView === 'calendar') renderCalendar();
+                else renderListView();
+            });
+        });
+
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => setView(btn.getAttribute('data-view')));
+        });
+
+        document.getElementById('eventModalClose').addEventListener('click', closeEventModal);
+        document.getElementById('eventModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('eventModal')) closeEventModal();
+        });
+
+        window.openEventModal = openEventModal;
+
+        // Мова
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+            
+            if (currentView === 'calendar') renderCalendar();
+            else renderListView();
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        renderCalendar();
+        updateLanguage("ua");
+    </script>
+</body>
+</html>

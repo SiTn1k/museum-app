@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про музей — Україна Крізь Час</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        :root {
+            --color-ukraine-blue: #0057b7;
+            --color-ukraine-yellow: #ffd700;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-card-bg: rgba(20, 20, 22, 0.8);
+            --color-muted: #a0a0a5;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Навігація */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flag-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flag-blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            font-family: var(--font-serif);
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: var(--color-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--color-ukraine-yellow);
+            border-color: var(--color-ukraine-yellow);
+            color: #050505;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--color-ukraine-yellow);
+            color: white;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 40px;
+            padding: 6px 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--color-ukraine-yellow);
+            transform: translateX(-3px);
+        }
+
+        /* Основний контент */
+        .main-content {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 6px 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+            line-height: 1.1;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--color-ukraine-blue), var(--color-ukraine-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--color-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flag-divider {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .flag-line {
+            width: 120px;
+            height: 4px;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .flag-line .blue { flex: 1; background: var(--color-ukraine-blue); }
+        .flag-line .yellow { flex: 1; background: var(--color-ukraine-yellow); }
+
+        /* Секції */
+        .about-section {
+            margin-bottom: 80px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            font-family: var(--font-serif);
+            margin-bottom: 24px;
+            color: var(--color-ukraine-yellow);
+        }
+
+        .about-text p {
+            color: var(--color-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .about-image {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Місія картки */
+        .mission-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .mission-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-5px);
+        }
+
+        .mission-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h3 {
+            font-size: 20px;
+            font-family: var(--font-serif);
+            margin-bottom: 12px;
+        }
+
+        .mission-card p {
+            color: var(--color-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Команда */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .team-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            border-color: var(--color-ukraine-yellow);
+            transform: translateY(-5px);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 20px;
+        }
+
+        .team-info h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .team-role {
+            font-size: 12px;
+            color: var(--color-ukraine-yellow);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .team-desc {
+            font-size: 12px;
+            color: var(--color-muted);
+            line-height: 1.5;
+        }
+
+        /* Статистика */
+        .stats-about {
+            background: rgba(0, 87, 183, 0.1);
+            border-radius: 24px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+            border: 1px solid rgba(0, 87, 183, 0.3);
+        }
+
+        .stats-about-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-ukraine-yellow);
+            font-family: var(--font-serif);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        /* Партнери */
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .partner-logo {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 20px 40px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            border-color: var(--color-ukraine-yellow);
+        }
+
+        .partner-logo span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-muted);
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 40px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--color-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 968px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .mission-cards { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-about-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { font-size: 36px; }
+        }
+
+        @media (max-width: 768px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; }
+            .nav-buttons { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="flag-icon">
+                    <div class="flag-blue"></div>
+                    <div class="flag-yellow"></div>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Ukraine Through Time" data-ua="Україна Крізь Час">Україна Крізь Час</h1>
+                    <p data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="ua">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="back-btn" onclick="history.back()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    <span data-en="Back to Museum" data-ua="Назад до музею">Назад до музею</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-section animate-fade-in">
+            <div class="hero-badge">
+                <span data-en="About Us" data-ua="Про нас">Про нас</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-en="About the" data-ua="Про">Про</span><br>
+                <span class="hero-title-gradient" data-en="Virtual Museum" data-ua="Віртуальний Музей">Віртуальний Музей</span>
+            </h1>
+            <p class="hero-subtitle" data-en="Learn about our mission, team, and the story behind Ukraine Through Time" data-ua="Дізнайтеся про нашу місію, команду та історію створення проєкту «Україна Крізь Час»">
+                Дізнайтеся про нашу місію, команду та історію створення проєкту «Україна Крізь Час»
+            </p>
+        </div>
+
+        <div class="flag-divider">
+            <div class="flag-line">
+                <div class="blue"></div>
+                <div class="yellow"></div>
+            </div>
+        </div>
+
+        <!-- Хто ми -->
+        <div class="about-section">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 data-en="Who We Are" data-ua="Хто ми">Хто ми</h2>
+                    <p data-en="Ukraine Through Time is a virtual museum project created to preserve, promote, and celebrate Ukraine's rich cultural heritage. Our team of historians, designers, and developers have come together to create an immersive digital experience that brings Ukrainian history to life." data-ua="«Україна Крізь Час» — це віртуальний музейний проєкт, створений для збереження, популяризації та прославлення багатої культурної спадщини України. Наша команда істориків, дизайнерів та розробників об'єдналася, щоб створити захопливий цифровий досвід, який оживляє українську історію.">
+                        «Україна Крізь Час» — це віртуальний музейний проєкт, створений для збереження, популяризації та прославлення багатої культурної спадщини України. Наша команда істориків, дизайнерів та розробників об'єдналася, щоб створити захопливий цифровий досвід, який оживляє українську історію.
+                    </p>
+                    <p data-en="The project was born from a desire to make Ukrainian culture accessible to everyone, anywhere in the world. Through immersive storytelling, high-quality visuals, and interactive features, we invite you to explore Ukraine's journey from Kyivan Rus to the present day and beyond." data-ua="Проєкт народився з бажання зробити українську культуру доступною для кожного, де б він не знаходився. Завдяки захопливому сторітелінгу, високоякісним візуальним елементам та інтерактивним функціям, ми запрошуємо вас дослідити подорож України від Київської Русі до сьогодення та майбутнього.">
+                        Проєкт народився з бажання зробити українську культуру доступною для кожного, де б він не знаходився. Завдяки захопливому сторітелінгу, високоякісним візуальним елементам та інтерактивним функціям, ми запрошуємо вас дослідити подорож України від Київської Русі до сьогодення та майбутнього.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1561542320-ec5c88087ab4?w=600&h=500&fit=crop&auto=format" alt="Kyiv Pechersk Lavra" onerror="this.src='https://placehold.co/600x500/1a1a1a/ffd700?text=Kyiv'">
+                </div>
+            </div>
+        </div>
+
+        <!-- Місія -->
+        <div class="mission-cards">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h3 data-en="Our Mission" data-ua="Наша місія">Наша місія</h3>
+                <p data-en="To preserve, digitize, and share Ukrainian cultural heritage with the world, making it accessible to future generations." data-ua="Зберігати, оцифровувати та ділитися українською культурною спадщиною зі світом, роблячи її доступною для майбутніх поколінь.">
+                    Зберігати, оцифровувати та ділитися українською культурною спадщиною зі світом, роблячи її доступною для майбутніх поколінь.
+                </p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">🌟</div>
+                <h3 data-en="Our Vision" data-ua="Наше бачення">Наше бачення</h3>
+                <p data-en="To become the world's leading digital platform for Ukrainian history and culture, inspiring curiosity and fostering global understanding." data-ua="Стати провідною світовою цифровою платформою з історії та культури України, надихаючи допитливість та сприяючи глобальному взаєморозумінню.">
+                    Стати провідною світовою цифровою платформою з історії та культури України, надихаючи допитливість та сприяючи глобальному взаєморозумінню.
+                </p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">💛💙</div>
+                <h3 data-en="Our Values" data-ua="Наші цінності">Наші цінності</h3>
+                <p data-en="Authenticity, accessibility, innovation, and respect for Ukraine's diverse cultural traditions and historical memory." data-ua="Автентичність, доступність, інноваційність та повага до різноманітних культурних традицій та історичної пам'яті України.">
+                    Автентичність, доступність, інноваційність та повага до різноманітних культурних традицій та історичної пам'яті України.
+                </p>
+            </div>
+        </div>
+
+        <!-- Команда -->
+        <div class="about-section">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: 36px; font-family: var(--font-serif);" data-en="Our Team" data-ua="Наша команда">Наша команда</h2>
+                <p style="color: var(--color-muted); margin-top: 12px;" data-en="The passionate people behind Ukraine Through Time" data-ua="Люди, які стоять за проєктом «Україна Крізь Час»">
+                    Люди, які стоять за проєктом «Україна Крізь Час»
+                </p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://placehold.co/400x280/1a1a1a/ffd700?text=Photo" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h4>Олександр Коваленко</h4>
+                        <div class="team-role" data-en="Founder & Creative Director" data-ua="Засновник та креативний директор">Засновник та креативний директор</div>
+                        <p class="team-desc" data-en="Historian with 15+ years of experience in digital heritage projects" data-ua="Історик з 15+ роками досвіду в цифрових спадщинних проєктах">
+                            Історик з 15+ роками досвіду в цифрових спадщинних проєктах
+                        </p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://placehold.co/400x280/1a1a1a/ffd700?text=Photo" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h4>Марія Шевченко</h4>
+                        <div class="team-role" data-en="Lead Curator" data-ua="Головний куратор">Головний куратор</div>
+                        <p class="team-desc" data-en="Art historian specializing in Ukrainian folk art and textiles" data-ua="Мистецтвознавець, спеціаліст з українського народного мистецтва та текстилю">
+                            Мистецтвознавець, спеціаліст з українського народного мистецтва та текстилю
+                        </p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://placehold.co/400x280/1a1a1a/ffd700?text=Photo" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h4>Андрій Мельник</h4>
+                        <div class="team-role" data-en="Lead Developer" data-ua="Головний розробник">Головний розробник</div>
+                        <p class="team-desc" data-en="Full-stack developer with passion for interactive web experiences" data-ua="Full-stack розробник із пристрастю до інтерактивних веб-досвідів">
+                            Full-stack розробник із пристрастю до інтерактивних веб-досвідів
+                        </p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://placehold.co/400x280/1a1a1a/ffd700?text=Photo" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h4>Олена Бондаренко</h4>
+                        <div class="team-role" data-en="Content Strategist" data-ua="Контент-стратег">Контент-стратег</div>
+                        <p class="team-desc" data-en="Writer and researcher focused on Ukrainian historical narratives" data-ua="Письменниця та дослідниця українських історичних наративів">
+                            Письменниця та дослідниця українських історичних наративів
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-about">
+            <div class="stats-about-grid">
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label" data-en="Historical Eras" data-ua="Історичних епох">Історичних епох</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label" data-en="Cultural Artifacts" data-ua="Культурних артефактів">Культурних артефактів</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label" data-en="Timeline Events" data-ua="Історичних подій">Історичних подій</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label" data-en="Languages" data-ua="Мови">Мови</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Партнери -->
+        <div class="about-section">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: 32px; font-family: var(--font-serif);" data-en="Our Partners" data-ua="Наші партнери">Наші партнери</h2>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-logo"><span>🏛️ Національний заповідник "Софія Київська"</span></div>
+                <div class="partner-logo"><span>📚 Інститут історії України</span></div>
+                <div class="partner-logo"><span>🎨 Український культурний фонд</span></div>
+                <div class="partner-logo"><span>🌍 UNESCO Ukraine</span></div>
+                <div class="partner-logo"><span>💻 Українська IT-спільнота</span></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-text" data-en="© 2025 Ukraine Through Time — Virtual Museum Experience" data-ua="© 2025 Україна Крізь Час — Досвід Віртуального Музею">
+            © 2025 Україна Крізь Час — Досвід Віртуального Музею
+        </p>
+    </footer>
+
+    <script>
+        let currentLang = "ua";
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ua]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                if (btn.getAttribute("data-lang") === lang) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => updateLanguage(btn.getAttribute("data-lang")));
+        });
+
+        updateLanguage("ua");
+    </script>
+</body>
+</html>
